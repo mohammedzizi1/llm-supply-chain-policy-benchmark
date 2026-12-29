@@ -1,0 +1,5 @@
+model,n,same_letter,same_policy,correct_1,correct_2,tie_2,top_letter_2,A,B,C,D
+ALL,192,89,63,46,46,2,192,115,39,5,33
+Qwen/Qwen2.5-1.5B-Instruct,64,8,47,16,13,0,64,24,10,5,25
+HuggingFaceTB/SmolLM2-1.7B-Instruct,64,25,8,14,19,1,64,35,29,0,0
+Qwen/Qwen2.5-0.5B-Instruct,64,56,8,16,14,1,64,56,0,0,8

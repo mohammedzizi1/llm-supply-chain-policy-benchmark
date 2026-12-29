@@ -1,0 +1,13 @@
+model,arm,n,correct,accuracy_pct,blocks,always_right,same_rule,same_letter,mean_regret_pct,top_is_letter,top_ties,A,B,C,D,PFA,CFA,VFA,DLA
+ALL,hidden,192,46,23.958,48,0,0,24,11.4568,192,0,83,66,18,25,50,85,29,28
+ALL,shown,192,49,25.521,48,0,0,21,9.6691,192,2,66,21,28,77,53,65,24,50
+ALL,numbers,192,59,30.729,48,0,0,24,7.3132,192,3,72,12,99,9,42,43,59,48
+Qwen/Qwen2.5-1.5B-Instruct,hidden,64,16,25.0,16,0,0,0,13.3025,64,0,19,12,12,21,21,43,0,0
+Qwen/Qwen2.5-1.5B-Instruct,shown,64,21,32.812,16,0,0,0,11.5831,64,0,2,13,16,33,20,37,1,6
+Qwen/Qwen2.5-1.5B-Instruct,numbers,64,26,40.625,16,0,0,2,5.9192,64,0,5,11,46,2,14,11,23,16
+HuggingFaceTB/SmolLM2-1.7B-Instruct,hidden,64,14,21.875,16,0,0,8,11.9694,64,0,0,54,6,4,13,26,13,12
+HuggingFaceTB/SmolLM2-1.7B-Instruct,shown,64,12,18.75,16,0,0,5,8.3258,64,2,0,8,12,44,17,12,7,28
+HuggingFaceTB/SmolLM2-1.7B-Instruct,numbers,64,17,26.562,16,0,0,6,6.922,64,3,3,1,53,7,12,16,20,16
+Qwen/Qwen2.5-0.5B-Instruct,hidden,64,16,25.0,16,0,0,16,9.0985,64,0,64,0,0,0,16,16,16,16
+Qwen/Qwen2.5-0.5B-Instruct,shown,64,16,25.0,16,0,0,16,9.0985,64,0,64,0,0,0,16,16,16,16
+Qwen/Qwen2.5-0.5B-Instruct,numbers,64,16,25.0,16,0,0,16,9.0985,64,0,64,0,0,0,16,16,16,16
