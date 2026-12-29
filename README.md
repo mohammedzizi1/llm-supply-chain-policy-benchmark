@@ -1,6 +1,4 @@
-![Open proposal classification and policy selection accuracy, calculated from the published experimental data](research-cover.jpg)
-
-[Figure reproduction script](plot_cover.py) · Data: [classification.csv](classification.csv) and [comparison.csv](comparison.csv).
+![Generating and comparing decision policies with language models — Mohammed Zizi, research in progress](research-cover.jpg)
 
 # Generating and comparing decision policies with language models
 
@@ -73,6 +71,8 @@ These experiments cannot settle the universal coverage claim of the four policy 
 - **Benchmarks:** Exact finite-horizon dynamic programming and a conventional policy minimizing expected immediate cost. The guided CFA, VFA and DLA experiments supply optimization routines.
 
 ## Reproduction and evidence
+
+Optional [result-figure plotting script](plot_cover.py). It uses [classification.csv](classification.csv) and [comparison.csv](comparison.csv).
 
 **[Download the complete reproducibility archive (ZIP)](llm-supply-chain-policy-benchmark.zip)** — contains all 126 original research and analysis files, with their directory structure preserved: scripts, notebooks, scenario definitions, prompts, raw outputs, both reviews, transfer simulations, confirmation data and detailed reports.
 

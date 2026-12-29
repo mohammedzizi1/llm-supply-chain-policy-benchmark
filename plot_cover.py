@@ -1,4 +1,4 @@
-"""Render the repository cover from classification.csv and comparison.csv."""
+"""Render a benchmark results figure from classification.csv and comparison.csv."""
 from pathlib import Path
 import csv
 import matplotlib
@@ -85,7 +85,7 @@ fig.text(.055, .079, 'Classification uses two blinded AI reviewers; repeated eva
          fontsize=10.5, color='#50616B')
 fig.text(.055, .046, 'Source: classification.csv and comparison.csv. Frequencies and accuracies calculated from counts.',
          fontsize=10.5, color='#50616B')
-fig.savefig(ROOT / 'research-cover.jpg', dpi=100, facecolor='white',
+fig.savefig(ROOT / 'benchmark-results.jpg', dpi=100, facecolor='white',
             pil_kwargs={'quality': 95, 'subsampling': 0})
 print(f'Classification counts: {counts}; total {N}')
 print(f'Correct choices: {list(zip(conditions, correct, trials))}')
