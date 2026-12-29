@@ -3,3 +3,4 @@ experiments/** -text
 archive/*.zip binary
 *.png binary
 *.pdf binary
+figures/data/*.csv -text

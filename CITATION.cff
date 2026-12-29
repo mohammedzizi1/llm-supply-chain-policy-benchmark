@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite the version of the software and data used in your analysis."
+message: "Please cite Mohammed Zizi as the author of this software and record the version used in your analysis."
 title: "Supply chain policy benchmark for small language models"
 type: software
 authors:
