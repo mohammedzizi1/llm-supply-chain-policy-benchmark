@@ -4,7 +4,7 @@
 
 How often does changing the letters beside four inventory rules change the order a language model would place?
 
-Three small instruction models chose the cheapest rule **46 times out of 192** under both labelings. Yet reversing A–D to D–A changed the selected rule in **129 pairs** and the first order in **76 pairs**. The benchmark follows each choice through six periods of uncertain demand.
+Three small instruction models chose the cheapest rule **46 times out of 192** under each labeling. Only 13 pairs were correct under both. In total, reversing A–D to D–A changed the selected rule in **129 pairs** and the first order in **76 pairs**. The benchmark follows each choice through six periods of uncertain demand.
 
 ![For Qwen2.5 0.5B, Qwen2.5 1.5B and SmolLM2 1.7B, 56, 17 and 56 of 64 policies changed. Corresponding first-order switches were 32, 10 and 34.](figures/label-effects.png)
 
@@ -54,11 +54,11 @@ The benchmark separates proposing a rule, supplying a formula to a solver and se
 | Uniform choice, exact expectation | 25.0% | 9.10% |
 | Always choose three-period lookahead | 25.0% | 5.66% |
 
-The 16 cases deliberately give each rule four wins. Any fixed letter visits every rule once over four rotations. A deterministic minimum of the four printed costs identifies the winner in every prompt that shows costs. [Selection analysis](docs/paired.md) · [Order histories](analysis/operations.py)
+The 16 cases deliberately give each rule four wins. Any fixed letter visits every rule once over four rotations. Two independent uniform choices would switch policies 75% of the time. A deterministic minimum of the four printed costs identifies the winner in every prompt that shows costs. [Selection analysis](docs/paired.md) · [Order histories](analysis/operations.py)
 
 ### Four policy classes
 
-The labels follow Warren B. Powell’s [framework for stochastic optimization](https://doi.org/10.1016/j.ejor.2018.07.014). They describe visible decision procedures. No result measures how often a universal taxonomy is true.
+The labels follow Warren B. Powell’s [framework for stochastic optimization](https://doi.org/10.1016/j.ejor.2018.07.014). They describe visible decision procedures. The menu uses an untuned myopic rule as a simplified CFA proxy. [Powell’s definition](https://warrenpowell.org/policies/) describes parameterized optimization with tuning. No result measures how often a universal taxonomy is true.
 
 | Mechanism | Open proposals, out of 72 | Guided feasible, out of 72 per class | Guided within 10% of optimum | Guided beat myopic |
 |:--|--:|--:|--:|--:|
@@ -75,7 +75,7 @@ The 68 feasible guided responses beat myopic ordering in 120 of 2,040 replays ac
 
 ## Reproduce the results
 
-Use Python 3.12 for the recorded environment. The checks run locally without a GPU, API key, model download or new inference.
+Use Python 3.12 for the offline analysis. The checks run locally without a GPU, API key, model download or new inference.
 
 ```bash
 python -m pip install -r requirements.txt

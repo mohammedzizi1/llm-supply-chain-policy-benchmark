@@ -109,5 +109,28 @@
       -2.2611207482514066,
       0.21372320383843624
     ]
+  },
+  "references": {
+    "independent_uniform": {
+      "first_order_switches": 110,
+      "higher": 96,
+      "lower": 96,
+      "mean_absolute_change_pp": 8.60302691249999,
+      "mean_change_pp": 0.0,
+      "mean_divergence_pct_by_period": [
+        42.96875,
+        55.208333333333314,
+        58.420138888888886,
+        61.22685185185186,
+        63.31018518518518,
+        67.28716563786008
+      ],
+      "n": 256,
+      "unchanged": 64
+    },
+    "printed_argmin_correct": {
+      "numbers": 64,
+      "shown": 64
+    }
   }
 }

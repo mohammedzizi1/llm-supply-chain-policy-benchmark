@@ -8,6 +8,7 @@ import csv
 from functools import cache
 import json
 from pathlib import Path
+import re
 import sys
 
 import numpy as np
@@ -97,12 +98,41 @@ def bootstrap(rows, seed=47119):
     return dict(zip(("signed_pp", "absolute_pp", "first_order_pct", "any_order_pct"), bounds))
 
 
+def reference_checks(book):
+    """Enumerate independent uniform choices and read printed costs literally."""
+    simulations = []
+    for key, item in book.items():
+        case = Case(**item["case"])
+        policies = rules(case)
+        costs = item["costs"]
+        for left, a in policies.items():
+            for right, b in policies.items():
+                simulations.append(dict(
+                    change_pp=100 * (costs[right] - costs[left]) / min(costs.values()),
+                    divergence=divergence(case, a, b)))
+    prompts = json.loads((SOURCE / "prompts.json").read_text())
+    correct = Counter()
+    for record in prompts:
+        if record["arm"] not in ("shown", "numbers"):
+            continue
+        displayed = re.findall(r"Expected total cost = ([0-9]+[.][0-9]{4})", record["prompt"])
+        if len(set(displayed)) != 4 or len(displayed) != 4:
+            raise ValueError("Expected four distinct printed costs")
+        cheapest = min(range(4), key=lambda i: float(displayed[i]))
+        if record["order"][cheapest] != book[record["case"]]["best"]:
+            raise ValueError("Rounding changed the identity of the winner")
+        correct[record["arm"]] += 1
+    if correct != {"shown": 64, "numbers": 64}:
+        raise ValueError("Incomplete printed-cost control")
+    return {"independent_uniform": summary(simulations), "printed_argmin_correct": dict(correct)}
+
+
 def run():
     rows = list(pairs())
     book = json.loads((SOURCE / "selection_costs.json").read_text())
     fixed = {k: 100 * np.mean([v["costs"][k]/min(v["costs"].values()) - 1
                                for v in book.values()]) for k in ("PFA","CFA","VFA","DLA")}
-    return dict(overall=summary(rows), paired_95pct=bootstrap(rows),
+    return dict(references=reference_checks(book), overall=summary(rows), paired_95pct=bootstrap(rows),
                 excluding_reversed_ties=summary([r for r in rows if not r["tie"]]),
                 by_model={m: summary([r for r in rows if r["model"] == m])
                           for m in sorted({r["model"] for r in rows})},

@@ -94,5 +94,16 @@ class OperationsTests(unittest.TestCase):
         self.assertAlmostEqual(summary["mean_absolute_change_pp"], float(mean(map(abs, changes))), places=10)
 
 
+class ReferenceTests(unittest.TestCase):
+    def test_displayed_minimum_and_independent_choice(self):
+        controls = operations.run()["references"]
+        self.assertEqual(controls["printed_argmin_correct"], {"shown": 64, "numbers": 64})
+        ref = controls["independent_uniform"]
+        self.assertEqual((ref["n"], ref["unchanged"]), (256, 64))
+        self.assertEqual(ref["first_order_switches"], 110)
+        self.assertAlmostEqual(ref["mean_change_pp"], 0.0)
+        self.assertEqual(ref["lower"], ref["higher"])
+
+
 if __name__ == "__main__":
     unittest.main()
