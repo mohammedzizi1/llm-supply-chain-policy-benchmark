@@ -1,4 +1,6 @@
-![LLM Decision Policy Benchmark — supply chain optimization and the four policy classes PFA, CFA, VFA, DLA](research-cover.jpg)
+![Open proposal classification and policy selection accuracy, calculated from the published experimental data](research-cover.jpg)
+
+[Figure reproduction script](plot_cover.py) · Data: [classification.csv](classification.csv) and [comparison.csv](comparison.csv).
 
 # Generating and comparing decision policies with language models
 
