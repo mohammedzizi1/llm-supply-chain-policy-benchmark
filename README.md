@@ -1,3 +1,5 @@
+![LLM Decision Policy Benchmark — supply chain optimization and the four policy classes PFA, CFA, VFA, DLA](research-cover.jpg)
+
 # Generating and comparing decision policies with language models
 
 **An exploratory supply chain benchmark informed by Warren B. Powell’s four-class policy taxonomy**
