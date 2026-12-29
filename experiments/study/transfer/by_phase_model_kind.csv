@@ -1,0 +1,10 @@
+phase,model,kind,pairs,n_candidates,n_holdout_cases,feasible_n,feasible_pct,near_n,near_pct,win_n,win_pct,tie_n,tie_pct,loss_n,loss_pct,failure_n,failure_pct,myopic_near_n,myopic_near_pct,mean_gap_pct_feasible,mean_cost_change_pct_vs_myopic_feasible
+followup,HuggingFaceTB/SmolLM2-1.7B-Instruct,CFA,270,9,90,270,100.0,252,93.333333,0,0.0,270,100.0,0,0.0,0,0.0,252,93.333333,3.339011,-0.0
+followup,HuggingFaceTB/SmolLM2-1.7B-Instruct,PFA,120,4,90,120,100.0,0,0.0,0,0.0,0,0.0,120,100.0,0,0.0,102,85.0,356.451848,321.917144
+followup,Qwen/Qwen2.5-1.5B-Instruct,CFA,360,12,90,360,100.0,20,5.555556,16,4.444444,0,0.0,344,95.555556,0,0.0,288,80.0,205.484748,184.049212
+followup,Qwen/Qwen2.5-1.5B-Instruct,VFA,90,3,60,90,100.0,54,60.0,0,0.0,90,100.0,0,0.0,0,0.0,54,60.0,13.890677,-0.0
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,CFA,120,4,90,120,100.0,0,0.0,0,0.0,0,0.0,120,100.0,0,0.0,102,85.0,356.451848,321.917144
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,DLA,120,4,90,120,100.0,33,27.5,14,11.666667,0,0.0,106,88.333333,0,0.0,102,85.0,63.835515,57.65344
+primary,Qwen/Qwen2.5-0.5B-Instruct,DLA,360,12,90,360,100.0,135,37.5,27,7.5,0,0.0,333,92.5,0,0.0,288,80.0,26.663085,18.373263
+primary,Qwen/Qwen2.5-1.5B-Instruct,CFA,270,9,90,270,100.0,5,1.851852,7,2.592593,0,0.0,263,97.407407,0,0.0,198,73.333333,375.204577,328.431204
+primary,Qwen/Qwen2.5-1.5B-Instruct,DLA,330,11,90,330,100.0,49,14.848485,56,16.969697,0,0.0,274,83.030303,0,0.0,258,78.181818,55.252942,47.585357

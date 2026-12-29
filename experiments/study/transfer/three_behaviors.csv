@@ -1,0 +1,4 @@
+behavior,original_answer_ids,original_win_count,pairs,n_candidates,n_holdout_cases,feasible_n,feasible_pct,near_n,near_pct,win_n,win_pct,tie_n,tie_pct,loss_n,loss_pct,failure_n,failure_pct,myopic_near_n,myopic_near_pct,mean_gap_pct_feasible,mean_cost_change_pct_vs_myopic_feasible,n_cases_paired,mean_cost,mean_myopic_cost,ratio_of_mean_costs_pct_change
+DLA starting-stock stage score,P032,1,30,1,30,30,100.0,0,0.0,3,10.0,0,0.0,27,90.0,0,0.0,12,40.0,61.27635,37.563388,30,145.20981,111.124214,30.67342
+DLA end-stock stage score,P068 P080,2,30,1,30,30,100.0,7,23.333333,14,46.666667,0,0.0,16,53.333333,0,0.0,12,40.0,22.396807,4.957009,30,109.730738,111.124214,-1.25398
+CFA always at capacity,F066 F074,2,30,1,30,30,100.0,8,26.666667,8,26.666667,0,0.0,22,73.333333,0,0.0,12,40.0,47.439068,26.752861,30,124.669097,111.124214,12.188958

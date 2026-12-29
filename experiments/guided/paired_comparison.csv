@@ -1,0 +1,9 @@
+policy,metric,failed_both,original_only,plain_only,passed_both
+PFA,feasible,32,0,4,0
+PFA,near,36,0,0,0
+CFA,feasible,15,0,8,13
+CFA,near,27,0,9,0
+VFA,feasible,33,0,3,0
+VFA,near,35,0,1,0
+DLA,feasible,9,27,0,0
+DLA,near,30,6,0,0

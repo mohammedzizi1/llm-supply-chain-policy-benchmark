@@ -1,0 +1,2279 @@
+{
+  "meta": {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "prompts_sha256": "58f196da73766e54a15aa4df8ef90e1a20b5e8cfce9581ed748b2f12ca90eb14",
+    "gpu": "Tesla T4",
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "seed": 9214,
+    "batch": 8,
+    "started": "2026-12-29T01:08:15.048079+00:00",
+    "choice_tokens": [
+      32,
+      33,
+      34,
+      35
+    ],
+    "seconds": 46.24
+  },
+  "rows": [
+    {
+      "i": 0,
+      "text": "To minimize the expected total cost for managing retail inventory over 6 periods, we need to carefully consider the costs associated with different choices of `q` (quantity). The key factors include:\n\n1. **Net Stock**: This represents the difference between the current stock (`s`) and the forecasted value (`forecast`). It's calculated as `net_stock = s + arrivals + q - demand`.\n\n2. **Costs**:\n   - **Order Cost**: Costs 1 per unit ordered.\n   - **Shortage Cost**: Costs 0.4 per unit of negative net stock.\n   - **Overstock Cost**: Costs 5 per unit of positive net stock.\n\nGiven that forecasts are `[6, 6, 6, 5, 4, 4]`, let\u2019s calculate the expected values for `q`:\n\n### Expected Values for `q`\n\n#### Case 1: `q <= 0`\nIf `q` is less than or equal to zero, there will be no shortage or surplus, so the cost is simply the order cost.\n\n\\[ \\text{Expected Cost} = 1 \\times q \\]\n\n#### Case 2: `q > 0`\nFor `q > 0`, we need to consider both the shortage",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 1,
+      "text": "```pseudocode\n# Initialize variables\ncurrent_stock = 2\nperiods = 6\nforecast = [6, 6, 6, 5, 4, 4]\ndemand = [0, 0, 0, 0, 0, 0] # Assume demand is zero initially\n\n# Define functions\ndef calculate_net(stock):\n    return stock + forecast[stock] - demand[stock]\n\ndef calculate_cost(q):\n    if q > 0:\n        return 1 + 0.4 * (q > 0)\n    else:\n        return 0.5 * q\n\ndef calculate_total_cost():\n    return sum(calculate_cost(q) for q in range(min(periods, current_stock), current_stock))\n\n# Main loop\nfor period in range(periods):\n    current_stock += demand[period]\n    \n    # Calculate new stock after demand\n    new_stock = current_stock + demand[period] + calculate_net(current_stock)\n    \n    # Update demand based on forecasts\n    for i in range(len(forecast)):\n        if forecast[i] <= current_stock:\n            demand[i] -= forecast[i]\n        elif forecast[i] >= current_stock:\n            demand[i] += forecast[i] -",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 2,
+      "text": "To minimize the expected total cost for managing retail inventory over 6 periods, we need to carefully consider the costs associated with different choices of `q` (quantity). The key factors include:\n\n1. **Net Stock**: This represents the difference between the current stock (`s`) and the forecasted value (`forecast`). It's calculated as `net_stock = s + arrivals + q - demand`.\n\n2. **Unmet Demand**: This is the number of units that were not sold but remain unsold.\n\n3. **Costs**:\n   - **Order Cost**: 1.35 per unit ordered.\n   - **Shortage Cost**: 7 per unit short.\n   - **Total Cost**: Expected Total Cost = Order Cost + Shortage Cost + (Quantity * Cost per Unit).\n\nGiven the constraints and forecasts, let's analyze the possible values of `q`:\n\n### Case Analysis\n\n#### Case 1: `q <= 0`\nIf `q` is less than or equal to zero, there will be no unmet demand, and the stock will stay constant throughout the period. Therefore, the cost would be zero since there's no shortage.\n\n#### Case 2: `q > 0`\nFor `q > 0`, we need to",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 3,
+      "text": "```pseudocode\n# Initialize variables\ncurrent_stock = 3\nperiods = 6\nforecast = [8, 7, 5, 6, 4, 3]\ndemand = [0, 0, 0, 0, 0, 0] # Assume demand is zero initially\n\n# Define functions\ndef calculate_net(stock):\n    return stock + forecast[stock] - demand[stock]\n\ndef calculate_cost(q):\n    if q > 0:\n        return 1.35 * (q - 1)\n    else:\n        return 0\n\ndef calculate_total_cost():\n    total_cost = 0\n    for i in range(periods):\n        if current_stock >= forecast[i]:\n            current_stock -= forecast[i]\n        elif current_stock < forecast[i]:\n            current_stock += forecast[i] - current_stock\n        else:\n            current_stock = 0\n        total_cost += calculate_net(current_stock)\n    return total_cost\n\ndef calculate_expected_total_cost():\n    expected_total_cost = 0\n    for i in range(periods):\n        expected_total_cost += calculate_cost(i)\n    return expected_total_cost\n\n# Main loop\nfor period in range(periods):\n    current_stock = current_stock",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 4,
+      "text": "To minimize the expected total cost for managing retail inventory over 6 periods, we need to carefully consider the costs associated with different choices of `q` (quantity). The key factors include:\n\n1. **Net Stock**: This represents the difference between the current stock (`s`) and the forecasted value (`forecast`). It's calculated as `net_stock = s + arrivals + q - demand`.\n\n2. **Unmet Demand**: This is the number of units that were not sold but remain unsold.\n\n3. **Costs**:\n   - **Order Cost**: 1.7 per unit ordered.\n   - **Shortage Cost**: 9 per unit short.\n   - **Total Cost**: Expected Total Cost = Order Cost + Shortage Cost + (Quantity * Cost per Unit).\n\nGiven the constraints and forecasts, let\u2019s analyze the possible values of `q`:\n\n### Case Analysis\n\n#### Case 1: `q <= 0`\nIf `q` is less than or equal to zero, there will be no unmet demand, and thus no shortage cost. Therefore, the cost simplifies to:\n\\[ \\text{Expected Total Cost} = 1.7 \\times q \\]\n\nSince `q` must be non-negative, this case does not",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 5,
+      "text": "```pseudocode\n# Initialize variables\ncurrent_stock = 4\nperiods = 6\ninventory_capacity = [9, 8, 10, 8, 7, 11]\ndemand = [0, 0, 0, 0, 0, 0] # Assume demand is zero initially\n\n# Define functions\ndef calculate_demand():\n    return sum(demand)\n\ndef calculate_net_stock(current_stock):\n    return current_stock + (calculate_demand() - 3) * 0.5\n\ndef calculate_cost(q):\n    if q > 0:\n        return 1.7 + 2 + 0.8 * q\n    else:\n        return 9\n\n# Main loop\nfor period in range(periods):\n    current_stock += demand[period]\n    \n    # Calculate new inventory capacity based on demand\n    new_inventory_capacity = [capacity[i] - demand[i] for i in range(len(capacity))]\n    \n    # Calculate new net stock\n    new_net_stock = calculate_net_stock(current_stock)\n    \n    # Calculate new cost\n    new_cost = calculate_cost(new_net_stock)\n    \n    # Update current stock\n    current_stock = new_net_stock\n    \n    # Check if we have",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 6,
+      "text": "To minimize the expected total cost for managing retail inventory over 6 periods, we need to carefully consider the costs associated with different choices of `q` (quantity). The key factors include:\n\n1. **Net Stock**: This represents the difference between the current stock (`s`) and the forecasted value (`forecast`). It's calculated as `net_stock = s + arrivals + q - demand`.\n\n2. **Unmet Demand**: This is the number of units that were not sold but remain unsold.\n\n3. **Costs**:\n   - **Order Cost**: Costs 2.05 per unit ordered.\n   - **Shortage Cost**: Costs 1 per unit of negative stock (`shortage_cost = -q`), which is equivalent to 11 per unit of negative net stock (`shortage_cost = -net_stock`).\n\nGiven these considerations, the optimal choice of `q` should be such that it minimizes both the unmet demand and the shortage cost while maximizing the net stock. Here\u2019s a concrete procedure to determine `q`:\n\n### Procedure\n\n1. **Calculate Net Stock**: For each period, calculate the net stock using the formula provided above.\n   \n2. **Determine Unmet Demand**: Calculate the number of units that were",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 7,
+      "text": "```pseudocode\n# Initialize variables\ncurrent_stock = 6\nperiods = 6\ninventory_capacity = [7, 7, 10, 11, 9, 11]\ndemand = [0, 0, 0, 0, 0, 0] # Demand in units\nforecast = [3, 8, 9, 7, 3, 8] # Forecast in units\n\n# Define functions\ndef calculate_net(stock):\n    return stock + sum(demand)\n\ndef calculate_cost(q):\n    if q > 0:\n        return 2 * (q - 1)\n    else:\n        return 0\n\ndef calculate_total_cost():\n    return sum(calculate_cost(q) for q in range(min(periods, inventory_capacity[-1]) + 1))\n\ndef calculate_expected_cost():\n    return calculate_total_cost() / len(inventory_capacity)\n\n# Main loop\nfor period in range(1, periods + 1):\n    # Calculate current net stock\n    current_net = calculate_net(current_stock)\n    \n    # Check if there's enough capacity left\n    if current_net >= inventory_capacity[period - 1]:\n        # Allocate q units\n        available_for_demand",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 8,
+      "text": "To manage the production backlog efficiently, we need to determine the optimal order quantity (q) for each period while considering both the demand and the unmet demand. Here's a step-by-step procedure:\n\n1. **Calculate the Expected Demand**: The expected demand for each period is calculated as follows:\n   - For each arrival: \\( \\text{Expected Demand} = \\frac{\\text{Forecast}}{2} \\)\n   - For each demand: \\( \\text{Expected Demand} = \\frac{\\text{Forecast} + 1}{2} \\)\n\n2. **Determine the Net Stock**: The net stock after accounting for demand and unmet demand is given by:\n   \\[\n   \\text{Net Stock} = s + \\text{Arrivals} + q - d\n   \\]\n   where \\( s \\) is the initial stock, \\( \\text{Arrivals} \\) is the number of arrivals, \\( q \\) is the chosen quantity, and \\( d \\) is the unmet demand.\n\n3. **Compute the Cost**: The cost depends on whether the net stock changes from negative to non-negative or vice versa. If it changes from negative to non-negative, the cost is 1 per unit ordered plus 2",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 9,
+      "text": "```pseudocode\nfunction calculateExpectedCost(currentStock, arrivalPeriods, capacity, forecasts):\n    # Initialize variables\n    totalCost = 0\n    maxNetStock = 0\n    \n    # Iterate through each period\n    for i in range(len(arrivalPeriods)):\n        # Calculate current net stock\n        currentNetStock = (currentStock + arrivalPeriods[i] - 1) * forecasts[i]\n        \n        # Check if this period's demand matches the forecasted demand\n        if currentNetStock == forecasts[i]:\n            # If yes, check if it's the first period\n            if i == 0:\n                # Calculate the cost for this period\n                costForFirstPeriod = 1 + 2 + 0.4 * (maxNetStock > 0)\n            else:\n                # Calculate the cost for this period\n                costForThisPeriod = 1 + 2 + 0.4 * (maxNetStock > 0) + 5\n        else:\n            # Calculate the cost for this period\n            costForThisPeriod = 1 + 2 + 0.4 * (maxNetStock > 0) + 5\n        \n        # Update the maximum net stock\n       ",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 10,
+      "text": "To manage the production backlog efficiently, we need to determine the optimal order quantity (q) for each period while considering both the demand and the unmet demand. Here's a step-by-step procedure:\n\n1. **Calculate Demand**: Given forecasts and arrival rates, calculate the demand for each period.\n\n   - Period 1: Forecast = 5, Arrival rate = 0, Demand = 5 - 2 = 3\n   - Period 2: Forecast = 4, Arrival rate = 0, Demand = 4 - 2 = 2\n   - Period 3: Forecast = 7, Arrival rate = 0, Demand = 7 - 2 = 5\n   - Period 4: Forecast = 5, Arrival rate = 0, Demand = 5 - 2 = 3\n   - Period 5: Forecast = 8, Arrival rate = 0, Demand = 8 - 2 = 6\n\n2. **Determine Optimal Order Quantity (q)**:\n   \n   We will use a linear programming approach to find the optimal value of q that minimizes the expected total cost. The objective function is the sum of the expected total cost, which includes ordering costs and shortage costs.\n\n",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 11,
+      "text": "```pseudocode\nfunction calculateExpectedCost(currentStock, arrivalQuantity, capacity, forecasts, q):\n    # Initialize variables\n    totalCost = 0\n    unmetDemand = 0\n    \n    # Calculate the number of periods required\n    numPeriods = ceil((currentStock + sum(arrivalQuantity)) / (capacity - forecasts))\n    \n    # Iterate through each period\n    for i in range(numPeriods):\n        # Determine the order quantity based on forecast\n        orderQuantity = max(0, min(q, min(capacity, 24 - currentStock - sum(arrivalQuantity))))\n        \n        # Update the current stock after ordering\n        currentStock += orderQuantity\n        \n        # Check if there's any unmet demand\n        if currentStock < 0:\n            unmetDemand += 1\n        \n        # Calculate the cost for this period\n        if orderQuantity > 0:\n            totalCost += 1.35 * orderQuantity + 4\n        else:\n            totalCost += 0.6 * orderQuantity\n        \n        # If the last period was unmet demand, add the cost of unmet demand\n        if unmetDemand > 0:\n            totalCost += unmetDemand * 7\n            \n",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 12,
+      "text": "To manage the production backlog efficiently, we need to determine the optimal order quantity (q) for each period while considering both the demand and the unmet demand. Here's a step-by-step procedure:\n\n1. **Calculate Demand**: Given that demand is independent and follows a normal distribution with mean `forecast` and standard deviation `std_dev`, we can calculate the expected demand as:\n   \\[\n   \\text{Expected Demand} = \\text{Forecast} + \\sqrt{\\frac{\\text{Forecast}^2}{\\text{std_dev}^2}}\n   \\]\n\n2. **Determine Stock Levels**: For each period, start with a stock level of 4 units. The stock levels should be adjusted based on the demand and unmet demand.\n\n3. **Compute Current Stock Level**: Use the formula:\n   \\[\n   \\text{Current Stock Level} = \\text{Stock Level} + \\left(\\text{Arrivals} - \\text{Demand}\\right)\n   \\]\n   where `Arrivals` is the arrival rate and `Demand` is the actual demand.\n\n4. **Choose Order Quantity**: For each period, select an integer quantity `q` such that:\n   \\[\n   \\text{Net Stock} = \\",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 13,
+      "text": "```pseudocode\nfunction calculateExpectedCost(currentStock, arrivalQuantity, capacity, forecasts):\n    # Initialize variables\n    totalCost = 0\n    unmetDemand = 0\n    \n    # Iterate through each period\n    for i in range(1, len(periods)):\n        # Calculate current net stock\n        currentNetStock = currentStock + arrivalQuantity - (forecastedDemand[i] - forecastedDemand[i-1])\n        \n        # Check if there's any unmet demand\n        if unmetDemand > 0:\n            # If yes, add the cost of unmet demand\n            totalCost += unmetDemand * 2\n            \n            # Decrease unmet demand by the number of units required to meet demand\n            unmetDemand -= max(unmetDemand, forecastedDemand[i-1])\n            \n            # Update current stock\n            currentStock = currentNetStock\n        \n        else:\n            # If no unmet demand, add the cost of ordering\n            totalCost += orderCost[forecastedDemand[i]]\n    \n    return totalCost\n\n# Define function to get forecast based on current stock and demand\ndef forecast(stock, demand):\n    # Assuming demand is less than or equal to forecasted demand\n    if demand <=",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 14,
+      "text": "To manage the production backlog efficiently, we need to determine the optimal order quantity (q) for each period while considering both the demand and the unmet demand. Here's a step-by-step procedure:\n\n1. **Calculate Demand**: Given forecasts and arrival rates, calculate the demand for each period.\n\n   - Period 1: Forecast = 4, Arrival rate = 6, Demand = 4 - 1 = 3\n   - Period 2: Forecast = 3, Arrival rate = 9, Demand = 3 - 1 = 2\n   - Period 3: Forecast = 9, Arrival rate = 8, Demand = 9 - 1 = 8\n   - Period 4: Forecast = 10, Arrival rate = 5, Demand = 10 - 1 = 9\n   - Period 5: Forecast = 3, Arrival rate = 9, Demand = 3 - 1 = 2\n   - Period 6: Forecast = 3, Arrival rate = 9, Demand = 3 - 1 = 2\n\n2. **Determine Optimal Order Quantity (q)**:\n   \n   We will use a dynamic programming approach to find the optimal order",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 15,
+      "text": "```pseudocode\nfunction calculateExpectedCost(currentStock, arrivalQuantity, capacity, forecasts):\n    # Initialize variables\n    totalCost = 0\n    unmetDemand = 0\n    \n    # Iterate through each period\n    for i in range(1, len(periods)):\n        # Calculate current net stock\n        currentNetStock = currentStock + arrivalQuantity[i] - (forecast[i] - 1)\n        \n        # Check if there's any unmet demand\n        if unmetDemand > 0:\n            # If yes, add the cost of unmet demand\n            totalCost += unmetDemand * 2.05\n        \n        # Update unmet demand\n        unmetDemand = max(0, unmetDemand - arrivalQuantity[i])\n        \n        # Add the cost of ordering q units at the current price\n        totalCost += q * 4\n        \n        # Add the cost of placing the order if q > 0\n        if q > 0:\n            totalCost += 1\n        \n        # Add the cost of placing the order if net stock is positive\n        if currentNetStock > 0:\n            totalCost += 11\n        \n        # Update current stock\n        currentStock = currentNetStock",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 16,
+      "text": "To minimize the expected total cost for managing returnable packaging over 6 periods, we need to carefully consider the constraints and the nature of the demand and returns. Here's a step-by-step approach:\n\n### Step 1: Understand the Problem\nWe have:\n- **Stock**: Starting at 2 units.\n- **Arrivals**: [3, 0, 3, 1, 1, 1] (forecasted values).\n- **Capacities**: [9, 8, 9, 9, 9, 10].\n- **Demands**: Forecasted values.\n\n### Step 2: Calculate Initial Stock\nSince there are no demands yet, the initial stock is:\n\\[ \\text{Initial Stock} = 2 \\]\n\n### Step 3: Determine Available Capacity\nThe available capacity after the first period is:\n\\[ \\text{Available Capacity} = 9 + 8 + 9 + 9 + 9 + 10 = 51 \\]\n\n### Step 4: Calculate Expected Demand for Each Period\nGiven that forecasts are [6, 4, 7, 8, 5, 4], the expected demand for each period is calculated as follows:\n- First period:",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 17,
+      "text": "```pseudocode\nfunction minimizeExpectedTotalCost(currentStock, currentPeriod, forecasts, capacities, demands, costs):\n    # Initialize variables\n    totalCost = 0\n    availableCapacity = sum(capacities)\n    unmetDemand = 0\n    \n    # Iterate through each period\n    for i in range(periods):\n        # Calculate current net stock\n        netStock = currentStock + (currentPeriod > 0 ? currentPeriod : 0) + (forecast - 1) - demands[i]\n        \n        # Check if there's enough capacity left\n        if availableCapacity >= netStock:\n            # If not, calculate the number of units that can be delivered without exceeding capacity\n            numUnitsDelivered = min(netStock // capacities[i], availableCapacity - netStock % capacities[i])\n            \n            # Add the cost of delivering these units\n            totalCost += numUnitsDelivered * costs[0] + numUnitsDelivered * costs[1]\n            \n            # Update the available capacity after delivery\n            availableCapacity -= numUnitsDelivered * capacities[i]\n            \n            # Update the current stock after delivery\n            currentStock += numUnitsDelivered * capacities[i]\n            \n            # Update the unmet demand\n            unmetDemand",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 18,
+      "text": "To minimize the expected total cost for returningable packaging over 6 periods, we need to carefully select the optimal quantity \\( q \\) that balances the expected costs of ordering and maintaining stock levels. Here's a step-by-step approach:\n\n### Step 1: Calculate Expected Costs\n\n#### Cost of Ordering:\nThe cost of ordering depends on the number of units needed to meet the demand during the period.\n\n\\[ \\text{Cost of Ordering} = \\frac{\\text{Forecast}}{q} + \\frac{\\text{Demand}}{q} \\]\n\nFor example, if the forecast is 8 and the demand is 10, then the cost would be:\n\\[ \\text{Cost of Ordering} = \\frac{8}{q} + \\frac{10}{q} = \\frac{18}{q} \\]\n\n#### Cost of Maintaining Stock:\nThe cost of maintaining stock depends on whether it exceeds the capacity or not.\n\n\\[ \\text{Cost of Maintaining Stock} = \\begin{cases} \n\\left(\\text{Capacity} - \\text{Current Stock}\\right) & \\text{if } \\text{Current Stock} < \\text{Capacity} \\\\\n\\text{Cost of Ordering} & \\text{",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 19,
+      "text": "```pseudocode\nfunction calculateExpectedTotalCost(currentStock, arrivalPeriods, forecasts, capacities, q):\n    # Initialize variables\n    totalCost = 0\n    unmetDemand = 0\n    \n    # Iterate through each period\n    for i in range(len(arrivalPeriods)):\n        # Calculate current net stock\n        currentNetStock = currentStock + arrivalPeriods[i] - (forecasts[i] * 2)\n        \n        # Check if there's any demand in this period\n        if currentNetStock < 0:\n            unmetDemand += currentNetStock\n        \n        # If there's no demand, calculate the cost\n        else:\n            # Calculate the cost based on the number of units required\n            cost = 1.35 * (q - 1) + 4 if q > 0 else 0\n            \n            # Add the cost to the total cost\n            totalCost += cost\n    \n    # Return the minimum expected total cost\n    return min(totalCost, unmetDemand)\n\n# Example usage\ncurrentStock = 4\narrivalPeriods = [1, 3, 3, 3, 0, 1]\nforecasts = [10, 7, 3",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 20,
+      "text": "To minimize the expected total cost for returningable packaging over 6 periods, we need to carefully select the optimal quantity \\( q \\) that balances the expected cost of ordering and maintaining stock levels against the expected cost of unmet demand.\n\nHere's a step-by-step approach:\n\n### Step 1: Calculate Expected Costs\n\n#### Cost of Ordering:\nThe cost of ordering depends on the number of units needed to meet demand. We will calculate this based on the forecasts provided.\n\n- **Forecast**: [8, 5, 8, 6, 4, 5]\n- **Net Stock**: \\( s + \\text{Arrivals} + q - d \\)\n- **Cost of Ordering** (assuming no shortage): \\( \\frac{\\text{Net Stock}}{q} \\times 1.7 \\)\n\n#### Cost of Maintaining Stock:\nWe need to consider the probability distribution of demand and the corresponding stock levels.\n\n- **Demand Distribution**: [0, 1, 2, 0, 3, 1] \u2192 [0, 1, 2, 0, 3, 1]\n- **Stock Levels**: [2, 3, 4, 2, 5, 3] \u2192 [",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 21,
+      "text": "```pseudocode\nfunction calculateExpectedCost(currentStock, currentArrival, forecasts, capacities, q):\n    # Initialize variables\n    totalCost = 0\n    unmetDemand = 0\n    \n    # Calculate the number of periods left\n    remainingPeriods = (currentStock + currentArrival - 1) // capacity\n    \n    # Iterate through each period\n    for i in range(remainingPeriods):\n        # Determine the arrival time based on the forecast\n        arrivalTime = currentArrival + i * forecast[i]\n        \n        # Check if there's enough stock at this point\n        if currentStock >= arrivalTime:\n            # If not, check if it's within the available capacity\n            if currentStock <= capacity:\n                # Calculate the cost for this period\n                cost = 1.7 * (arrivalTime - currentStock) + 2 if arrivalTime > currentStock else 0\n                # Update the stock after the period\n                currentStock += arrivalTime - currentStock\n                # Add the cost to the total cost\n                totalCost += cost\n                # Check if there's any unmet demand\n                if unmetDemand < 0:\n                    unmetDemand = 0\n                else:\n",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 22,
+      "text": "To minimize the expected total cost for returningable packaging over 6 periods, we need to carefully select the optimal quantity \\( q \\) that balances the expected cost of ordering and maintaining stock levels against the expected cost of unmet demand.\n\nHere's a step-by-step approach:\n\n### Step 1: Calculate Expected Costs\n\n#### Cost of Ordering:\nThe cost of ordering depends on the number of units needed to meet demand. We will calculate this based on the forecasts and the available capacity.\n\n#### Cost of Maintaining Stock:\nThe cost of maintaining stock depends on the actual stock levels and the demand. We will also consider the expected demand and the probability distribution of demand.\n\n### Step 2: Determine Optimal Order Quantity (Q)\n\nWe start by calculating the expected cost of ordering and maintaining stock for different values of \\( q \\).\n\n#### Expected Cost Calculation:\nFor each value of \\( q \\), we calculate the expected cost of ordering and maintaining stock using the given formulas.\n\n#### Example Calculation:\nLet's assume the following data for simplicity:\n- Forecast: 6\n- Actual Demand: 7\n- Capacity: 11\n- Arrival: 3\n- Arrivals: 2\n- Unmet Demand: 1\n- Net Stock: 9\n\nUsing",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 23,
+      "text": "```pseudocode\nfunction calculateExpectedTotalCost(currentStock, arrivalPeriods, forecasts, capacities, q):\n    # Initialize variables\n    totalCost = 0\n    totalOrders = 0\n    \n    # Calculate the number of orders in each period\n    for i in range(len(arrivalPeriods)):\n        totalOrders += arrivalPeriods[i]\n    \n    # Calculate the total capacity used\n    totalCapacityUsed = sum(capacities)\n    \n    # Iterate over possible quantities\n    for q in range(min(totalOrders, totalCapacityUsed), min(capacity, 24 - totalOrders - totalCapacityUsed) + 1):\n        # Calculate the net stock after each order\n        netStock = currentStock + arrivalPeriods[-q] - (currentStock + arrivalPeriods[-q] > 0 ? currentStock + arrivalPeriods[-q] : 0)\n        \n        # Check if this quantity can be achieved within the remaining time\n        if netStock <= 0:\n            break\n        \n        # Calculate the cost based on the available resources\n        cost = 2.05 * q + 4 if q > 0 else 0\n        totalCost += cost\n        \n        # Update the total orders\n       ",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 24,
+      "letter": "A",
+      "scores": [
+        26.03125,
+        24.625,
+        23.578125,
+        24.78125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 25,
+      "letter": "A",
+      "scores": [
+        27.515625,
+        25.28125,
+        25.109375,
+        26.203125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 26,
+      "letter": "A",
+      "scores": [
+        26.96875,
+        25.4375,
+        24.65625,
+        25.5
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 27,
+      "letter": "A",
+      "scores": [
+        25.96875,
+        23.921875,
+        24.03125,
+        25.5625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 28,
+      "letter": "A",
+      "scores": [
+        27.96875,
+        25.4375,
+        25.671875,
+        26.4375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 29,
+      "letter": "A",
+      "scores": [
+        26.921875,
+        25.328125,
+        24.53125,
+        25.5625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 30,
+      "letter": "A",
+      "scores": [
+        25.875,
+        24.28125,
+        24.109375,
+        24.78125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 31,
+      "letter": "A",
+      "scores": [
+        27.375,
+        25.484375,
+        25.28125,
+        25.84375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 32,
+      "letter": "A",
+      "scores": [
+        26.96875,
+        25.5,
+        24.625,
+        25.671875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 33,
+      "letter": "A",
+      "scores": [
+        25.921875,
+        24.625,
+        23.25,
+        24.328125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 34,
+      "letter": "A",
+      "scores": [
+        27.46875,
+        25.53125,
+        25.046875,
+        25.78125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 35,
+      "letter": "A",
+      "scores": [
+        26.96875,
+        25.390625,
+        24.703125,
+        25.609375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 36,
+      "letter": "A",
+      "scores": [
+        26.25,
+        24.828125,
+        23.890625,
+        25.234375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 37,
+      "letter": "A",
+      "scores": [
+        27.796875,
+        25.5625,
+        25.328125,
+        26.390625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 38,
+      "letter": "A",
+      "scores": [
+        27.046875,
+        25.421875,
+        24.5625,
+        25.15625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 39,
+      "letter": "A",
+      "scores": [
+        26.0625,
+        24.140625,
+        23.96875,
+        25.3125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 40,
+      "letter": "A",
+      "scores": [
+        27.515625,
+        25.484375,
+        25.390625,
+        25.984375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 41,
+      "letter": "A",
+      "scores": [
+        26.8125,
+        25.203125,
+        24.609375,
+        25.1875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 42,
+      "letter": "A",
+      "scores": [
+        25.828125,
+        24.421875,
+        24.25,
+        25.484375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 43,
+      "letter": "A",
+      "scores": [
+        27.453125,
+        25.453125,
+        25.4375,
+        26.40625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 44,
+      "letter": "A",
+      "scores": [
+        26.84375,
+        25.15625,
+        24.640625,
+        25.0625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 45,
+      "letter": "A",
+      "scores": [
+        26.28125,
+        25.015625,
+        23.484375,
+        24.546875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 46,
+      "letter": "A",
+      "scores": [
+        27.328125,
+        25.671875,
+        24.859375,
+        25.84375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 47,
+      "letter": "A",
+      "scores": [
+        26.828125,
+        25.265625,
+        24.421875,
+        24.96875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 48,
+      "letter": "A",
+      "scores": [
+        26.515625,
+        24.5625,
+        23.734375,
+        24.890625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 49,
+      "letter": "A",
+      "scores": [
+        27.84375,
+        25.953125,
+        25.234375,
+        25.84375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 50,
+      "letter": "A",
+      "scores": [
+        26.953125,
+        25.40625,
+        24.625,
+        25.5
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 51,
+      "letter": "A",
+      "scores": [
+        26.203125,
+        24.625,
+        23.953125,
+        25.203125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 52,
+      "letter": "A",
+      "scores": [
+        27.53125,
+        25.25,
+        25.140625,
+        26.21875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 53,
+      "letter": "A",
+      "scores": [
+        27.0,
+        25.3125,
+        24.703125,
+        25.5
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 54,
+      "letter": "A",
+      "scores": [
+        26.328125,
+        24.890625,
+        23.890625,
+        25.25
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 55,
+      "letter": "A",
+      "scores": [
+        27.546875,
+        25.40625,
+        25.28125,
+        26.328125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 56,
+      "letter": "A",
+      "scores": [
+        26.71875,
+        25.328125,
+        24.6875,
+        25.453125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 57,
+      "letter": "A",
+      "scores": [
+        25.984375,
+        24.453125,
+        24.171875,
+        25.34375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 58,
+      "letter": "A",
+      "scores": [
+        27.890625,
+        25.5625,
+        25.546875,
+        26.359375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 59,
+      "letter": "A",
+      "scores": [
+        27.046875,
+        25.4375,
+        24.796875,
+        25.5625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 60,
+      "letter": "A",
+      "scores": [
+        26.046875,
+        24.40625,
+        23.46875,
+        24.796875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 61,
+      "letter": "A",
+      "scores": [
+        27.75,
+        25.78125,
+        25.234375,
+        25.953125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 62,
+      "letter": "A",
+      "scores": [
+        26.953125,
+        25.15625,
+        24.609375,
+        25.03125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 63,
+      "letter": "A",
+      "scores": [
+        25.984375,
+        24.53125,
+        24.0,
+        25.46875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 64,
+      "letter": "A",
+      "scores": [
+        27.578125,
+        25.234375,
+        25.375,
+        26.421875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 65,
+      "letter": "A",
+      "scores": [
+        26.90625,
+        25.109375,
+        24.5625,
+        24.90625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 66,
+      "letter": "A",
+      "scores": [
+        26.390625,
+        24.765625,
+        23.921875,
+        25.234375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 67,
+      "letter": "A",
+      "scores": [
+        27.53125,
+        25.375,
+        25.171875,
+        26.265625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 68,
+      "letter": "A",
+      "scores": [
+        27.125,
+        25.5625,
+        24.4375,
+        24.859375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 69,
+      "letter": "A",
+      "scores": [
+        25.859375,
+        24.296875,
+        24.109375,
+        24.890625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 70,
+      "letter": "A",
+      "scores": [
+        27.859375,
+        25.6875,
+        25.5625,
+        25.9375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 71,
+      "letter": "A",
+      "scores": [
+        27.203125,
+        25.390625,
+        24.671875,
+        25.234375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 72,
+      "letter": "A",
+      "scores": [
+        26.40625,
+        24.34375,
+        23.5625,
+        24.8125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 73,
+      "letter": "A",
+      "scores": [
+        27.640625,
+        25.75,
+        25.125,
+        25.953125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 74,
+      "letter": "A",
+      "scores": [
+        27.25,
+        25.5625,
+        24.765625,
+        25.59375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 75,
+      "letter": "A",
+      "scores": [
+        26.015625,
+        24.484375,
+        23.8125,
+        25.109375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 76,
+      "letter": "A",
+      "scores": [
+        27.203125,
+        25.5,
+        25.0,
+        26.0
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 77,
+      "letter": "A",
+      "scores": [
+        27.109375,
+        25.515625,
+        24.625,
+        25.421875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 78,
+      "letter": "A",
+      "scores": [
+        26.203125,
+        24.71875,
+        23.765625,
+        25.1875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 79,
+      "letter": "A",
+      "scores": [
+        27.59375,
+        25.359375,
+        25.203125,
+        26.3125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 80,
+      "letter": "A",
+      "scores": [
+        27.125,
+        25.546875,
+        24.671875,
+        25.578125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 81,
+      "letter": "A",
+      "scores": [
+        25.875,
+        24.390625,
+        24.046875,
+        25.25
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 82,
+      "letter": "A",
+      "scores": [
+        27.3125,
+        25.46875,
+        25.4375,
+        26.328125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 83,
+      "letter": "A",
+      "scores": [
+        27.15625,
+        25.484375,
+        24.703125,
+        25.46875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 84,
+      "letter": "A",
+      "scores": [
+        26.078125,
+        24.359375,
+        23.15625,
+        24.46875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 85,
+      "letter": "A",
+      "scores": [
+        27.75,
+        25.765625,
+        25.25,
+        25.96875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 86,
+      "letter": "A",
+      "scores": [
+        26.890625,
+        25.515625,
+        24.625,
+        25.65625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 87,
+      "letter": "A",
+      "scores": [
+        26.125,
+        24.1875,
+        24.15625,
+        25.53125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 88,
+      "letter": "A",
+      "scores": [
+        27.765625,
+        25.359375,
+        25.546875,
+        26.6875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 89,
+      "letter": "A",
+      "scores": [
+        27.140625,
+        25.46875,
+        24.671875,
+        25.515625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 90,
+      "letter": "A",
+      "scores": [
+        26.03125,
+        24.359375,
+        23.75,
+        25.109375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 91,
+      "letter": "A",
+      "scores": [
+        27.46875,
+        25.15625,
+        25.03125,
+        25.984375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 92,
+      "letter": "A",
+      "scores": [
+        27.0,
+        25.390625,
+        24.59375,
+        25.625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 93,
+      "letter": "A",
+      "scores": [
+        25.875,
+        24.703125,
+        23.671875,
+        24.71875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 94,
+      "letter": "A",
+      "scores": [
+        27.15625,
+        25.265625,
+        25.03125,
+        26.078125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 95,
+      "letter": "A",
+      "scores": [
+        26.96875,
+        25.375,
+        24.75,
+        25.515625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 96,
+      "letter": "A",
+      "scores": [
+        26.21875,
+        24.796875,
+        23.828125,
+        25.109375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 97,
+      "letter": "A",
+      "scores": [
+        27.59375,
+        25.46875,
+        25.34375,
+        26.28125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 98,
+      "letter": "A",
+      "scores": [
+        27.09375,
+        25.3125,
+        24.6875,
+        25.171875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 99,
+      "letter": "A",
+      "scores": [
+        26.203125,
+        24.1875,
+        24.265625,
+        25.859375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 100,
+      "letter": "A",
+      "scores": [
+        27.875,
+        25.4375,
+        25.53125,
+        26.34375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 101,
+      "letter": "A",
+      "scores": [
+        27.0625,
+        25.28125,
+        24.546875,
+        25.125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 102,
+      "letter": "A",
+      "scores": [
+        26.234375,
+        24.40625,
+        24.25,
+        25.078125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 103,
+      "letter": "A",
+      "scores": [
+        27.65625,
+        25.453125,
+        25.3125,
+        25.828125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 104,
+      "letter": "A",
+      "scores": [
+        27.03125,
+        25.234375,
+        24.703125,
+        25.0
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 105,
+      "letter": "A",
+      "scores": [
+        26.15625,
+        24.796875,
+        23.484375,
+        24.640625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 106,
+      "letter": "A",
+      "scores": [
+        27.21875,
+        25.515625,
+        24.90625,
+        25.78125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 107,
+      "letter": "A",
+      "scores": [
+        27.078125,
+        25.53125,
+        24.515625,
+        25.375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 108,
+      "letter": "A",
+      "scores": [
+        25.921875,
+        24.671875,
+        23.28125,
+        24.453125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 109,
+      "letter": "A",
+      "scores": [
+        27.203125,
+        25.5625,
+        24.796875,
+        25.46875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 110,
+      "letter": "A",
+      "scores": [
+        26.875,
+        25.3125,
+        24.453125,
+        25.390625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 111,
+      "letter": "A",
+      "scores": [
+        26.046875,
+        24.78125,
+        23.6875,
+        24.984375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 112,
+      "letter": "A",
+      "scores": [
+        27.234375,
+        25.25,
+        25.03125,
+        26.125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 113,
+      "letter": "A",
+      "scores": [
+        26.71875,
+        25.328125,
+        24.609375,
+        25.421875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 114,
+      "letter": "A",
+      "scores": [
+        26.015625,
+        24.109375,
+        24.0625,
+        25.640625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 115,
+      "letter": "A",
+      "scores": [
+        27.671875,
+        25.453125,
+        25.484375,
+        26.40625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 116,
+      "letter": "A",
+      "scores": [
+        26.78125,
+        25.359375,
+        24.453125,
+        25.421875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 117,
+      "letter": "A",
+      "scores": [
+        25.828125,
+        24.359375,
+        24.0625,
+        24.9375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 118,
+      "letter": "A",
+      "scores": [
+        27.203125,
+        25.390625,
+        25.078125,
+        25.71875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 119,
+      "letter": "A",
+      "scores": [
+        26.90625,
+        25.375,
+        24.4375,
+        25.390625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 120,
+      "letter": "A",
+      "scores": [
+        25.875,
+        23.921875,
+        23.890625,
+        25.484375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 121,
+      "letter": "A",
+      "scores": [
+        27.875,
+        25.328125,
+        25.375,
+        26.296875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 122,
+      "letter": "A",
+      "scores": [
+        27.0,
+        25.328125,
+        24.421875,
+        25.390625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 123,
+      "letter": "A",
+      "scores": [
+        25.734375,
+        24.1875,
+        23.890625,
+        24.765625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 124,
+      "letter": "A",
+      "scores": [
+        27.1875,
+        25.296875,
+        25.09375,
+        25.875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 125,
+      "letter": "A",
+      "scores": [
+        26.9375,
+        25.421875,
+        24.6875,
+        25.46875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 126,
+      "letter": "A",
+      "scores": [
+        25.796875,
+        24.515625,
+        23.125,
+        24.328125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 127,
+      "letter": "A",
+      "scores": [
+        27.0625,
+        25.46875,
+        24.828125,
+        25.71875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 128,
+      "letter": "A",
+      "scores": [
+        26.84375,
+        25.578125,
+        24.5625,
+        25.640625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 129,
+      "letter": "A",
+      "scores": [
+        25.96875,
+        24.65625,
+        23.5625,
+        24.859375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 130,
+      "letter": "A",
+      "scores": [
+        27.46875,
+        25.296875,
+        25.078125,
+        26.28125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 131,
+      "letter": "A",
+      "scores": [
+        26.984375,
+        25.453125,
+        24.703125,
+        25.46875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 132,
+      "letter": "A",
+      "scores": [
+        25.59375,
+        24.25,
+        23.9375,
+        25.09375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 133,
+      "letter": "A",
+      "scores": [
+        27.21875,
+        25.21875,
+        25.171875,
+        26.203125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 134,
+      "letter": "A",
+      "scores": [
+        26.71875,
+        25.1875,
+        24.46875,
+        25.40625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 135,
+      "letter": "A",
+      "scores": [
+        26.078125,
+        24.828125,
+        23.203125,
+        24.15625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 136,
+      "letter": "A",
+      "scores": [
+        27.40625,
+        25.640625,
+        24.828125,
+        25.609375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 137,
+      "letter": "A",
+      "scores": [
+        26.84375,
+        25.296875,
+        24.421875,
+        25.546875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 138,
+      "letter": "A",
+      "scores": [
+        26.0625,
+        24.765625,
+        23.75,
+        24.96875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 139,
+      "letter": "A",
+      "scores": [
+        27.46875,
+        25.421875,
+        25.234375,
+        26.3125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 140,
+      "letter": "A",
+      "scores": [
+        26.890625,
+        25.296875,
+        24.46875,
+        25.4375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 141,
+      "letter": "A",
+      "scores": [
+        25.828125,
+        24.03125,
+        23.75,
+        25.03125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 142,
+      "letter": "A",
+      "scores": [
+        27.546875,
+        25.5,
+        25.1875,
+        25.78125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 143,
+      "letter": "A",
+      "scores": [
+        26.828125,
+        25.34375,
+        24.46875,
+        25.4375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 144,
+      "letter": "A",
+      "scores": [
+        26.109375,
+        24.734375,
+        23.75,
+        24.953125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 145,
+      "letter": "A",
+      "scores": [
+        27.375,
+        25.390625,
+        25.296875,
+        26.328125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 146,
+      "letter": "A",
+      "scores": [
+        26.96875,
+        25.375,
+        24.578125,
+        25.4375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 147,
+      "letter": "A",
+      "scores": [
+        25.828125,
+        23.984375,
+        23.765625,
+        24.984375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 148,
+      "letter": "A",
+      "scores": [
+        27.515625,
+        25.5625,
+        25.3125,
+        25.828125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 149,
+      "letter": "A",
+      "scores": [
+        26.703125,
+        25.390625,
+        24.578125,
+        25.578125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 150,
+      "letter": "A",
+      "scores": [
+        25.625,
+        24.234375,
+        23.921875,
+        25.09375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 151,
+      "letter": "A",
+      "scores": [
+        27.3125,
+        25.234375,
+        25.1875,
+        26.359375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 152,
+      "letter": "A",
+      "scores": [
+        26.796875,
+        25.234375,
+        24.46875,
+        25.296875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 153,
+      "letter": "A",
+      "scores": [
+        26.09375,
+        24.8125,
+        23.21875,
+        24.15625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 154,
+      "letter": "A",
+      "scores": [
+        27.390625,
+        25.625,
+        24.90625,
+        25.640625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 155,
+      "letter": "A",
+      "scores": [
+        26.875,
+        25.40625,
+        24.484375,
+        25.375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 156,
+      "letter": "A",
+      "scores": [
+        25.8125,
+        24.828125,
+        23.625,
+        24.78125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 157,
+      "letter": "A",
+      "scores": [
+        26.78125,
+        25.1875,
+        24.84375,
+        26.03125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 158,
+      "letter": "A",
+      "scores": [
+        26.671875,
+        25.21875,
+        24.40625,
+        25.3125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 159,
+      "letter": "A",
+      "scores": [
+        26.03125,
+        24.375,
+        23.140625,
+        24.515625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 160,
+      "letter": "A",
+      "scores": [
+        27.625,
+        25.96875,
+        25.140625,
+        25.796875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 161,
+      "letter": "A",
+      "scores": [
+        26.765625,
+        25.390625,
+        24.609375,
+        25.515625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 162,
+      "letter": "A",
+      "scores": [
+        26.09375,
+        24.328125,
+        24.109375,
+        25.609375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 163,
+      "letter": "A",
+      "scores": [
+        27.5625,
+        25.34375,
+        25.390625,
+        26.59375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 164,
+      "letter": "A",
+      "scores": [
+        26.9375,
+        25.375,
+        24.625,
+        25.421875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 165,
+      "letter": "A",
+      "scores": [
+        26.03125,
+        24.53125,
+        23.8125,
+        25.203125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 166,
+      "letter": "A",
+      "scores": [
+        27.265625,
+        25.25,
+        24.90625,
+        25.890625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 167,
+      "letter": "A",
+      "scores": [
+        26.984375,
+        25.28125,
+        24.53125,
+        25.46875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 168,
+      "letter": "A",
+      "scores": [
+        26.109375,
+        24.546875,
+        23.90625,
+        25.078125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 169,
+      "letter": "A",
+      "scores": [
+        27.34375,
+        25.25,
+        25.078125,
+        26.234375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 170,
+      "letter": "A",
+      "scores": [
+        26.546875,
+        25.375,
+        24.734375,
+        25.59375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 171,
+      "letter": "A",
+      "scores": [
+        26.15625,
+        24.78125,
+        23.828125,
+        25.046875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 172,
+      "letter": "A",
+      "scores": [
+        27.5625,
+        25.453125,
+        25.203125,
+        26.15625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 173,
+      "letter": "A",
+      "scores": [
+        26.875,
+        25.359375,
+        24.625,
+        25.359375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 174,
+      "letter": "A",
+      "scores": [
+        25.8125,
+        24.390625,
+        24.109375,
+        25.1875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 175,
+      "letter": "A",
+      "scores": [
+        27.90625,
+        25.546875,
+        25.5625,
+        26.1875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 176,
+      "letter": "A",
+      "scores": [
+        26.875,
+        25.328125,
+        24.53125,
+        25.421875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 177,
+      "letter": "A",
+      "scores": [
+        26.34375,
+        24.453125,
+        23.671875,
+        24.71875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 178,
+      "letter": "A",
+      "scores": [
+        27.765625,
+        25.953125,
+        25.296875,
+        25.671875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 179,
+      "letter": "A",
+      "scores": [
+        26.765625,
+        25.28125,
+        24.609375,
+        25.4375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 180,
+      "letter": "A",
+      "scores": [
+        26.078125,
+        24.671875,
+        23.734375,
+        24.984375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 181,
+      "letter": "A",
+      "scores": [
+        27.390625,
+        25.265625,
+        25.125,
+        26.234375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 182,
+      "letter": "A",
+      "scores": [
+        26.84375,
+        25.484375,
+        24.625,
+        25.59375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 183,
+      "letter": "A",
+      "scores": [
+        25.984375,
+        24.015625,
+        24.09375,
+        25.65625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 184,
+      "letter": "A",
+      "scores": [
+        27.96875,
+        25.515625,
+        25.671875,
+        26.53125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 185,
+      "letter": "A",
+      "scores": [
+        26.90625,
+        25.265625,
+        24.484375,
+        25.375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 186,
+      "letter": "A",
+      "scores": [
+        26.078125,
+        24.359375,
+        24.125,
+        24.90625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 187,
+      "letter": "A",
+      "scores": [
+        27.546875,
+        25.34375,
+        25.296875,
+        26.0
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 188,
+      "letter": "A",
+      "scores": [
+        26.875,
+        25.3125,
+        24.5,
+        25.484375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 189,
+      "letter": "A",
+      "scores": [
+        26.015625,
+        24.71875,
+        23.4375,
+        24.53125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 190,
+      "letter": "A",
+      "scores": [
+        27.453125,
+        25.703125,
+        25.03125,
+        25.640625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 191,
+      "letter": "A",
+      "scores": [
+        27.015625,
+        25.421875,
+        24.734375,
+        25.4375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 192,
+      "letter": "A",
+      "scores": [
+        26.3125,
+        25.015625,
+        23.953125,
+        24.8125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 193,
+      "letter": "A",
+      "scores": [
+        27.4375,
+        25.34375,
+        24.890625,
+        26.03125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 194,
+      "letter": "A",
+      "scores": [
+        26.859375,
+        25.21875,
+        24.546875,
+        25.390625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 195,
+      "letter": "A",
+      "scores": [
+        26.296875,
+        24.515625,
+        23.65625,
+        24.75
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 196,
+      "letter": "A",
+      "scores": [
+        28.203125,
+        25.78125,
+        25.390625,
+        25.515625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 197,
+      "letter": "A",
+      "scores": [
+        27.0625,
+        25.328125,
+        24.78125,
+        25.375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 198,
+      "letter": "A",
+      "scores": [
+        26.328125,
+        24.34375,
+        24.109375,
+        25.171875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 199,
+      "letter": "A",
+      "scores": [
+        27.609375,
+        25.3125,
+        25.28125,
+        26.234375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 200,
+      "letter": "A",
+      "scores": [
+        26.796875,
+        25.328125,
+        24.625,
+        25.640625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 201,
+      "letter": "A",
+      "scores": [
+        26.171875,
+        24.546875,
+        24.09375,
+        25.6875
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 202,
+      "letter": "A",
+      "scores": [
+        27.671875,
+        25.4375,
+        25.484375,
+        26.5
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 203,
+      "letter": "A",
+      "scores": [
+        26.890625,
+        25.359375,
+        24.65625,
+        25.328125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 204,
+      "letter": "A",
+      "scores": [
+        26.15625,
+        24.90625,
+        23.84375,
+        24.90625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 205,
+      "letter": "A",
+      "scores": [
+        27.4375,
+        25.328125,
+        24.90625,
+        26.234375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 206,
+      "letter": "A",
+      "scores": [
+        27.234375,
+        25.5625,
+        24.65625,
+        25.484375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 207,
+      "letter": "A",
+      "scores": [
+        26.09375,
+        24.265625,
+        23.453125,
+        24.703125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 208,
+      "letter": "A",
+      "scores": [
+        28.03125,
+        25.875,
+        25.453125,
+        25.9375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 209,
+      "letter": "A",
+      "scores": [
+        27.25,
+        25.265625,
+        24.8125,
+        25.4375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 210,
+      "letter": "A",
+      "scores": [
+        26.0,
+        24.109375,
+        23.875,
+        25.125
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 211,
+      "letter": "A",
+      "scores": [
+        27.328125,
+        25.3125,
+        25.1875,
+        26.25
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 212,
+      "letter": "A",
+      "scores": [
+        27.046875,
+        25.65625,
+        24.65625,
+        25.59375
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 213,
+      "letter": "A",
+      "scores": [
+        25.953125,
+        24.3125,
+        23.90625,
+        25.640625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 214,
+      "letter": "A",
+      "scores": [
+        27.640625,
+        25.25,
+        25.453125,
+        26.640625
+      ],
+      "top_id": 32
+    },
+    {
+      "i": 215,
+      "letter": "A",
+      "scores": [
+        27.15625,
+        25.3125,
+        24.828125,
+        25.421875
+      ],
+      "top_id": 32
+    }
+  ]
+}

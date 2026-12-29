@@ -1,0 +1,1167 @@
+case,family,class,raw,structural_valid,executable_feasible,within_10pct_optimal,cost,optimal,gap_pct,error,model,model_revision,differs_from_shorter_horizon_or_zero_value,varied_quantities,score_varies_with_action,myopic_cost,beats_myopic
+retail_inventory-1,retail_inventory,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": {
+    ""q"": 3,
+    ""c"": 1.0,
+    ""k"": 2,
+    ""h"": 0.4,
+    ""p"": 5,
+    ""T"": 5,
+    ""d"": [6, 6, 6, 5, 4, 4],
+    ""lo"": [-1, -1, -1, -1, -1, -1],
+    ""hi"": [1, 1, 1, 1, 1, 1],
+    ""cap"": 10,
+    ""maxq"": 5,
+    ""remaining_future_periods"": 2,
+    ""future_mean"": ",0,0,0,,44.4,,Expecting value: line 16 column 19 (char 288),Qwen/Qwen2.5-0.5B-Instruct,,,,,44.4,False
+retail_inventory-1,retail_inventory,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0)) + sum(max(-net, 0)) + sum(max(-hold, 0)) + sum(max(short, 0))""
+    }
+}
+```",0,0,0,,44.4,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,44.4,False
+retail_inventory-1,retail_inventory,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": ""s + q + (d - s) + ((d - s) > 0 ? c * q : 0) + h * Math.max(Math.abs(max(q, 0)), 0) + p * Math.max(Math.abs(min(q, 0)), 0)""
+  }
+}
+```",0,0,0,,44.4,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,44.4,False
+retail_inventory-1,retail_inventory,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*q + k*(q > 0)] + h*max(net, 0) + p*max(-net, 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,44.4,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,44.4,False
+retail_inventory-2,retail_inventory,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": {
+    ""q"": 0,
+    ""c"": 1.35,
+    ""k"": 4,
+    ""h"": 0.6,
+    ""p"": 7,
+    ""maxq"": 5,
+    ""stage_cost"": 0.0,
+    ""net_stock"": 0,
+    ""hold"": 0,
+    ""short"": 0,
+    ""base"": 0,
+    ""future_mean"": 0,
+    ""storage"": 24,
+    ""remaining_future_periods"": 0,
+    ""future_demand"": 0,
+    ""demand_means"": [2, 2, 2, 2],
+    ""forecast_d"": ",0,0,0,,73.17407407407407,,Expecting value: line 20 column 18 (char 354),Qwen/Qwen2.5-0.5B-Instruct,,,,,73.779012345679,False
+retail_inventory-2,retail_inventory,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0))""
+    }
+}
+```",0,0,0,,73.17407407407407,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,73.779012345679,False
+retail_inventory-2,retail_inventory,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": 10,
+    ""c"": 1.35,
+    ""k"": 4,
+    ""h"": 0.6,
+    ""p"": 7,
+    ""q"": 0,
+    ""t"": 5,
+    ""T"": 5,
+    ""cap"": 10,
+    ""lo"": 0,
+    ""hi"": 10,
+    ""d"": [8, 7, 5, 6, 4, 3],
+    ""incoming"": [0, 0, 0, 0, 0, 0],
+    ""inventory"": [3, 3, 3, ",0,0,0,,73.17407407407407,,Expecting value: line 17 column 27 (char 268),Qwen/Qwen2.5-0.5B-Instruct,,,,,73.779012345679,False
+retail_inventory-2,retail_inventory,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*q + k*(q > 0)] + h*max(net, 0) + p*max(-net, 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,73.17407407407407,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,73.779012345679,False
+retail_inventory-3,retail_inventory,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": {
+    ""q"": 0,
+    ""c"": 1.7,
+    ""k"": 2,
+    ""h"": 0.8,
+    ""p"": 9,
+    ""T"": 5,
+    ""d"": [3, 5, 4, 5, 6, 8],
+    ""lo"": [-1, 0, 1, 2, 3, 4],
+    ""hi"": [1, 2, 3, 4, 5, 6],
+    ""cap"": 9,
+    ""maxq"": 5,
+    ""remaining_future_periods"": 2,
+    ""future_mean"": 3",0,0,0,,78.63333333333334,,"Expecting ',' delimiter: line 16 column 21 (char 284)",Qwen/Qwen2.5-0.5B-Instruct,,,,,80.97407407407407,False
+retail_inventory-3,retail_inventory,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0)) + sum(max(-net, 0)) + sum(max(-hold, 0)) + sum(max(short, 0))""
+    }
+}
+```",0,0,0,,78.63333333333334,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,80.97407407407407,False
+retail_inventory-3,retail_inventory,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": 10,
+    ""c"": 1.7,
+    ""k"": 2,
+    ""h"": 0.8,
+    ""p"": 9,
+    ""q"": 0,
+    ""t"": 5,
+    ""T"": 5,
+    ""cap"": 9,
+    ""lo"": 0,
+    ""hi"": 11,
+    ""d"": [3, 5, 4, 5, 6, 8],
+    ""incoming"": [0, 0, 0, 0, 0, 0],
+    ""inventory"": [4, 4, 4, 4,",0,0,0,,78.63333333333334,,Expecting value: line 17 column 30 (char 269),Qwen/Qwen2.5-0.5B-Instruct,,,,,80.97407407407407,False
+retail_inventory-3,retail_inventory,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*q + k*(q > 0)] + h*max(net, 0) + p*max(-net, 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,78.63333333333334,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,80.97407407407407,False
+retail_inventory-4,retail_inventory,PFA,"```json
+{
+    ""class"": ""PFA"",
+    ""action"": {
+        ""s"": 6,
+        ""t"": 5,
+        ""T"": 24,
+        ""cap"": 7,
+        ""maxq"": 10,
+        ""d"": [3, 8, 9, 7, 3, 8],
+        ""lo"": [-1, 0, 1, 2, 3, 4],
+        ""hi"": [1, 0, 1, 2, 3, 4],
+        ""inbound"": [0, 0, 0, 0, 0, 0],
+        ""c"": 2.05,
+        ""k"": 4",0,0,0,,95.64999999999999,,"Expecting ',' delimiter: line 14 column 15 (char 299)",Qwen/Qwen2.5-0.5B-Instruct,,,,,95.64999999999999,False
+retail_inventory-4,retail_inventory,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0))""
+    }
+}
+```",0,0,0,,95.64999999999999,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,95.64999999999999,False
+retail_inventory-4,retail_inventory,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": 10,
+    ""c"": 2.05,
+    ""k"": 4,
+    ""h"": 1.0,
+    ""p"": 11,
+    ""q"": 0,
+    ""t"": 5,
+    ""T"": 10,
+    ""cap"": 7,
+    ""lo"": 0,
+    ""hi"": 11,
+    ""d"": [3, 8, 9, 7, 3, 8],
+    ""incoming"": [0, 0, 0, 0, 0, 0],
+    ""inventory"": [6, 6, 6,",0,0,0,,95.64999999999999,,Expecting value: line 17 column 27 (char 269),Qwen/Qwen2.5-0.5B-Instruct,,,,,95.64999999999999,False
+retail_inventory-4,retail_inventory,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*q + k*(q > 0)] + h*max(net, 0) + p*max(-net, 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,95.64999999999999,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,95.64999999999999,False
+production_backlog-1,production_backlog,PFA,"```json
+{
+    ""class"": ""PFA"",
+    ""action"": {
+        ""stage_cost"": function(q) {
+            return c * q + k * (q > 0) + h * Math.max(Math.abs(q), 0) + p * Math.min(Math.abs(q), 0);
+        },
+        ""holding_cost"": function(q) {
+            return q * (k + 1) * (q > 0);
+        },
+        ""shortage_cost"": function(q) {
+            return q * (k + 1) * (q > 0);
+        }
+    },
+    ""initial_q"": 0,
+    ""maxq"": 5,
+    ""d"": [8, 8, 7, 6, 8,",0,0,0,,64.759670781893,,Expecting value: line 4 column 23 (char 60),Qwen/Qwen2.5-0.5B-Instruct,,,,,72.87407407407407,False
+production_backlog-1,production_backlog,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0))""
+    }
+}
+```",0,0,0,,64.759670781893,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,72.87407407407407,False
+production_backlog-1,production_backlog,VFA,"```json
+{
+    ""class"": ""VFA"",
+    ""value"": {
+        ""x"": ""s + q + (d + (lo - 0) + (hi - 0))""
+    }
+}
+```",0,0,0,,64.759670781893,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,72.87407407407407,False
+production_backlog-1,production_backlog,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*k*(q > 0) + h*max(t, 0) + p*min(-t, 0)] * q + k * (q > 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,64.759670781893,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,72.87407407407407,False
+production_backlog-2,production_backlog,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": {
+    ""stage_cost"": [
+      1.35,
+      4,
+      1.35,
+      4,
+      1.35,
+      4
+    ],
+    ""holding_cost"": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05
+    ],
+    ""shortage_cost"": [
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05,
+      0.05
+    ],
+   ",0,0,0,,84.90192043895748,,Expecting property name enclosed in double quotes: line 27 column 7 (char 323),Qwen/Qwen2.5-0.5B-Instruct,,,,,103.27249657064472,False
+production_backlog-2,production_backlog,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0))""
+    }
+}
+```",0,0,0,,84.90192043895748,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,103.27249657064472,False
+production_backlog-2,production_backlog,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": 10
+  }
+}
+```",0,0,0,,84.90192043895748,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,103.27249657064472,False
+production_backlog-2,production_backlog,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*q + k*(q > 0)] + h*max(s, 0) + p*min(-s, 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,84.90192043895748,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,103.27249657064472,False
+production_backlog-3,production_backlog,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": {
+    ""stage_cost"": [
+      1.7,
+      2,
+      2,
+      2,
+      2,
+      2
+    ],
+    ""holding"": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    ""shorting"": [
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5,
+      0.5
+    ],
+    ""base"": [
+      0.5,
+      0.5,
+      0.5",0,0,0,,109.19067215363512,,"Expecting ',' delimiter: line 31 column 10 (char 340)",Qwen/Qwen2.5-0.5B-Instruct,,,,,132.10466392318241,False
+production_backlog-3,production_backlog,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0))""
+    }
+}
+```",0,0,0,,109.19067215363512,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,132.10466392318241,False
+production_backlog-3,production_backlog,VFA,"```json
+{
+    ""class"": ""VFA"",
+    ""value"": {
+        ""x"": 10,
+        ""c"": 1.7,
+        ""k"": 2,
+        ""h"": 0.8,
+        ""p"": 9,
+        ""q"": 0,
+        ""net"": 0,
+        ""hold"": 0,
+        ""short"": 0,
+        ""base"": 0,
+        ""true_stage_cost"": 0,
+        ""future_mean"": 0,
+        ""storage"": 0,
+        ""remaining_future_periods"": 5,
+        ""d"": 6,
+        ""lo"": 0,
+        ""hi"": 10,
+        ""incoming_demand"": 3,
+        ""outgoing_stock",0,0,0,,109.19067215363512,,Unterminated string starting at: line 22 column 9 (char 420),Qwen/Qwen2.5-0.5B-Instruct,,,,,132.10466392318241,False
+production_backlog-3,production_backlog,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*q + k*(q > 0)] + h*max(s, 0) + p*min(-s, 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,109.19067215363512,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,132.10466392318241,False
+production_backlog-4,production_backlog,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": {
+    ""stage_cost"": [
+      2.05,
+      4,
+      4,
+      4,
+      4,
+      4
+    ],
+    ""holding_cost"": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    ""shortage_cost"": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    ""base_stage_cost"": [
+      0.0,
+      0.0,
+",0,0,0,,108.62037037037037,,Expecting value: line 30 column 11 (char 352),Qwen/Qwen2.5-0.5B-Instruct,,,,,156.48888888888888,False
+production_backlog-4,production_backlog,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0))""
+    }
+}
+```",0,0,0,,108.62037037037037,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,156.48888888888888,False
+production_backlog-4,production_backlog,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": 17.0,
+    ""c"": 2.05,
+    ""k"": 4,
+    ""h"": 1.0,
+    ""p"": 11,
+    ""q"": 0,
+    ""t"": 5,
+    ""T"": 10,
+    ""cap"": 6,
+    ""lo"": 0,
+    ""hi"": 9,
+    ""d"": [4, 3, 9, 10, 3, 3],
+    ""incoming"": [0, 0, 0, 0, 0, 0],
+    ""inventory"": [1, 1, ",0,0,0,,108.62037037037037,,Expecting value: line 17 column 24 (char 268),Qwen/Qwen2.5-0.5B-Instruct,,,,,156.48888888888888,False
+production_backlog-4,production_backlog,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c * q + k * (q > 0)] + h * max(s, 0) + p * max(-s, 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,108.62037037037037,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,156.48888888888888,False
+returnable_packaging-1,returnable_packaging,PFA,"```json
+{
+    ""class"": ""PFA"",
+    ""action"": {
+        ""stage_cost"": 1,
+        ""c"": 1.0,
+        ""k"": 2,
+        ""h"": 0.4,
+        ""p"": 5,
+        ""q"": 0,
+        ""net"": 0,
+        ""hold"": 0,
+        ""short"": 0,
+        ""base"": 0,
+        ""true_stage_cost"": 0,
+        ""future_mean"": 0,
+        ""storage"": 0,
+        ""remaining_future_periods"": 0,
+        ""future_demand"": 0,
+        ""demand_means"": [1, 1, 1],
+        ""lo"": 0,
+        ""hi"": 5",0,0,0,,38.0,,"Expecting ',' delimiter: line 21 column 16 (char 435)",Qwen/Qwen2.5-0.5B-Instruct,,,,,38.4,False
+returnable_packaging-1,returnable_packaging,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0)) + sum(max(-net, 0)) + sum(max(-hold, 0)) + sum(max(short, 0))""
+    }
+}
+```",0,0,0,,38.0,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,38.4,False
+returnable_packaging-1,returnable_packaging,VFA,"```json
+{
+    ""class"": ""VFA"",
+    ""value"": {
+        ""x"": 10,
+        ""c"": 1.0,
+        ""k"": 2,
+        ""h"": 0.4,
+        ""p"": 5,
+        ""q"": 0,
+        ""net"": 0,
+        ""hold"": 0,
+        ""short"": 0,
+        ""base"": 0,
+        ""true_stage_cost"": 0.0,
+        ""future_mean"": 0.0,
+        ""storage"": 0.0,
+        ""d"": 0,
+        ""lo"": 0.0,
+        ""hi"": 24.0,
+        ""incoming_demand"": [6, 4, ",0,0,0,,38.0,,Expecting value: line 20 column 34 (char 386),Qwen/Qwen2.5-0.5B-Instruct,,,,,38.4,False
+returnable_packaging-1,returnable_packaging,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*k*(q > 0) + h*max(net, 0) + p*max(-net, 0)] * q + k * (q > 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,38.0,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,38.4,False
+returnable_packaging-2,returnable_packaging,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": {
+    ""q"": 0,
+    ""c"": 1.35,
+    ""k"": 4,
+    ""h"": 0.6,
+    ""p"": 7,
+    ""maxq"": 5
+  }
+}
+```",0,0,0,,53.2604938271605,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,53.65987654320988,False
+returnable_packaging-2,returnable_packaging,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0)) + sum(max(-net, 0)) + sum(max(-hold, 0)) + sum(max(short, 0))""
+    }
+}
+```",0,0,0,,53.2604938271605,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,53.65987654320988,False
+returnable_packaging-2,returnable_packaging,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": 18,
+    ""c"": 1.35,
+    ""k"": 4,
+    ""h"": 0.6,
+    ""p"": 7,
+    ""q"": 0,
+    ""net"": 0,
+    ""hold"": 0,
+    ""short"": 0,
+    ""base"": 0,
+    ""true_stage_cost"": 0,
+    ""future_mean"": 4.5,
+    ""storage"": 24,
+    ""remaining_future_periods"": 5,
+    ""d"": 4,
+    ""lo"": 0,
+    ""hi"": 24,
+    ""inbound"": 4,
+   ",0,0,0,,53.2604938271605,,Expecting property name enclosed in double quotes: line 21 column 18 (char 331),Qwen/Qwen2.5-0.5B-Instruct,,,,,53.65987654320988,False
+returnable_packaging-2,returnable_packaging,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*q + k*(q > 0)] + h*max(net, 0) + p*max(-net, 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,53.2604938271605,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,53.65987654320988,False
+returnable_packaging-3,returnable_packaging,PFA,"```json
+{
+    ""class"": ""PFA"",
+    ""action"": {
+        ""stage_cost"": 1.7,
+        ""k"": 2,
+        ""h"": 0.8,
+        ""p"": 9,
+        ""c"": 1.7,
+        ""q"": 0,
+        ""net"": 0,
+        ""hold"": 0,
+        ""short"": 0,
+        ""base"": 0,
+        ""true_stage_cost"": 0,
+        ""future_mean"": 0,
+        ""storage"": 0,
+        ""remaining_future_periods"": 0,
+        ""future_demand"": 0,
+        ""demand_means"": [3, 3, 3, 3, 3, 3],
+        """,0,0,0,,76.96296296296296,,Unterminated string starting at: line 20 column 9 (char 422),Qwen/Qwen2.5-0.5B-Instruct,,,,,77.01481481481481,False
+returnable_packaging-3,returnable_packaging,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0)) + sum(max(-net, 0)) + sum(max(-hold, 0)) + sum(max(short, 0))""
+    }
+}
+```",0,0,0,,76.96296296296296,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,77.01481481481481,False
+returnable_packaging-3,returnable_packaging,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": 10,
+    ""c"": 1.7,
+    ""k"": 2,
+    ""h"": 0.8,
+    ""p"": 9,
+    ""q"": 0,
+    ""net"": 0,
+    ""hold"": 0,
+    ""short"": 0,
+    ""base"": 0,
+    ""true_stage_cost"": 0,
+    ""future_mean"": 0,
+    ""storage"": 0,
+    ""d"": 0,
+    ""lo"": 0,
+    ""hi"": 24,
+    ""remaining_future_periods"": 5,
+    ""future_demand"": 10,
+    ""future_mean",0,0,0,,76.96296296296296,,Unterminated string starting at: line 22 column 5 (char 339),Qwen/Qwen2.5-0.5B-Instruct,,,,,77.01481481481481,False
+returnable_packaging-3,returnable_packaging,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*q + k*(q > 0)] + h*max(s, 0) + p*min(-s, 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,76.96296296296296,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,77.01481481481481,False
+returnable_packaging-4,returnable_packaging,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": {
+    ""stage_cost"": 2.05,
+    ""k"": 4,
+    ""h"": 1.0,
+    ""p"": 11,
+    ""c"": 2.05,
+    ""q"": 0,
+    ""net"": 0,
+    ""hold"": 0,
+    ""short"": 0,
+    ""base"": 0,
+    ""true_stage_cost"": 0,
+    ""future_mean"": 0,
+    ""storage"": 0,
+    ""remaining_future_periods"": 0,
+    ""future_demand"": 0,
+    ""demand_means"": [1, 1, 1, 1],
+    ""lo"": ",0,0,0,,72.19444444444444,,Expecting value: line 20 column 10 (char 352),Qwen/Qwen2.5-0.5B-Instruct,,,,,72.63333333333334,False
+returnable_packaging-4,returnable_packaging,CFA,"```json
+{
+    ""class"": ""CFA"",
+    ""objective"": {
+        ""type"": ""minimize"",
+        ""expression"": ""sum(max(q, 0))""
+    }
+}
+```",0,0,0,,72.19444444444444,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,72.63333333333334,False
+returnable_packaging-4,returnable_packaging,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": ""s + q + (d - s) + ((t - s) * (c + k)) + ((t - s) * (h + p)) + ((t - s) * (lo + hi))""
+  }
+}
+```",0,0,0,,72.19444444444444,,expression must be string <=400 chars,Qwen/Qwen2.5-0.5B-Instruct,,,,,72.63333333333334,False
+returnable_packaging-4,returnable_packaging,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*q + k*(q > 0)] + h*max(net, 0) + p*max(-net, 0)"",
+  ""horizon"": 2,
+  ""q"": 0
+}
+```",0,0,0,,72.19444444444444,,schema fields mismatch,Qwen/Qwen2.5-0.5B-Instruct,,,,,72.63333333333334,False
+retail_inventory-1,retail_inventory,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(3*q)""
+}
+```",0,0,0,,44.4,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,44.4,False
+retail_inventory-1,retail_inventory,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.4*h*max(q,0)-5*p*max(-q,0)""
+}
+```",1,1,0,93.13744855967079,44.4,109.76902828754683,,Qwen/Qwen2.5-1.5B-Instruct,,,True,True,44.4,False
+retail_inventory-1,retail_inventory,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": ""ceil(3)""
+  }
+}
+```",0,0,0,,44.4,,expression must be string <=400 chars,Qwen/Qwen2.5-1.5B-Instruct,,,,,44.4,False
+retail_inventory-1,retail_inventory,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[t] * ([lo] <= [d][t]) && ([hi] >= [d][t]) && ([c][t] > 0) ? ([k] * ([c][t] - 1)) : ([h] * ([base][t] < 0)) + ([p] * ([base][t] > 0))"",
+  ""horizon"": 4
+}
+```",0,0,0,,44.4,,"invalid syntax (<unknown>, line 1)",Qwen/Qwen2.5-1.5B-Instruct,,,,,44.4,False
+retail_inventory-2,retail_inventory,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(10, q)""
+}
+```",0,0,0,,73.17407407407407,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,73.779012345679,False
+retail_inventory-2,retail_inventory,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*(q<0)-h*max(net,0)-p*max(-net,0)""
+}
+```",1,1,0,210.0,73.17407407407407,186.98689072227566,,Qwen/Qwen2.5-1.5B-Instruct,,,False,True,73.779012345679,False
+retail_inventory-2,retail_inventory,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": ""c*k + h*max(0, s) + p*max(0, -s)""
+}
+```",1,1,1,73.779012345679,73.17407407407407,0.826711207841944,,Qwen/Qwen2.5-1.5B-Instruct,,False,True,False,73.779012345679,False
+retail_inventory-2,retail_inventory,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[t] * (c + k * (d[t] > 0) + h * max(d[t], 0) + p * max(-d[t], 0))"",
+  ""horizon"": 5
+}
+```",0,0,0,,73.17407407407407,,disallowed expression List,Qwen/Qwen2.5-1.5B-Instruct,,,,,73.779012345679,False
+retail_inventory-3,retail_inventory,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(10*q)""
+}
+```",0,0,0,,78.63333333333334,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,80.97407407407407,False
+retail_inventory-3,retail_inventory,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.8*h*max(0,-s-q+d)-9*p*max(0,s+q-d)""
+}
+```",1,1,0,159.2074074074074,78.63333333333334,102.46808911497337,,Qwen/Qwen2.5-1.5B-Instruct,,,True,True,80.97407407407407,False
+retail_inventory-3,retail_inventory,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": ""ceil(1.7*s + 2*d + 0.8*(-s+d) + 9*(d<mean(d)) + 9*(d>mean(d)))""
+  }
+}
+```",0,0,0,,78.63333333333334,,expression must be string <=400 chars,Qwen/Qwen2.5-1.5B-Instruct,,,,,80.97407407407407,False
+retail_inventory-3,retail_inventory,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[t] * (c + k * (d[t] > 0) + h * max(d[t], 0) + p * max(-d[t], 0))"",
+  ""horizon"": 5
+}
+```",0,0,0,,78.63333333333334,,disallowed expression List,Qwen/Qwen2.5-1.5B-Instruct,,,,,80.97407407407407,False
+retail_inventory-4,retail_inventory,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(q) { q | q <= maxq && q >= 0 }""
+}
+```",0,0,0,,95.64999999999999,,"invalid syntax (<unknown>, line 1)",Qwen/Qwen2.5-1.5B-Instruct,,,,,95.64999999999999,False
+retail_inventory-4,retail_inventory,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s -k*c*d + h*max(0,s-q-d) + p*max(0,-s+q+d)""
+}
+```",1,1,0,343.1,95.64999999999999,258.7036069001569,,Qwen/Qwen2.5-1.5B-Instruct,,,True,True,95.64999999999999,False
+retail_inventory-4,retail_inventory,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": ""s + q + inbound_demand""
+  }
+}
+```",0,0,0,,95.64999999999999,,expression must be string <=400 chars,Qwen/Qwen2.5-1.5B-Instruct,,,,,95.64999999999999,False
+retail_inventory-4,retail_inventory,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[t] * ([lo] <= [d]) ? [c] : ([hi] >= [d]) ? [c] : ([lo] < [d] && [hi] > [d]) ? ([k] * ([q] > 0)) + ([h] * max([net], 0)) + ([p] * max([-net], 0)) : 0"",
+  ""horizon"": 4
+}
+```",0,0,0,,95.64999999999999,,"invalid syntax (<unknown>, line 1)",Qwen/Qwen2.5-1.5B-Instruct,,,,,95.64999999999999,False
+production_backlog-1,production_backlog,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(3*q)""
+}
+```",0,0,0,,64.759670781893,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,72.87407407407407,False
+production_backlog-1,production_backlog,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.4*h*max(q,0)-5*p*max(-q,0)""
+}
+```",1,1,1,66.73333333333333,64.759670781893,3.0476723053264334,,Qwen/Qwen2.5-1.5B-Instruct,,,True,True,72.87407407407407,True
+production_backlog-1,production_backlog,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": ""c*k + h*max(0, s) + p*max(0, -s)""
+}
+```",1,1,0,72.87407407407407,64.759670781893,12.530025545543504,,Qwen/Qwen2.5-1.5B-Instruct,,False,True,False,72.87407407407407,False
+production_backlog-1,production_backlog,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[t] * ([c]*([q]>[base]) + [k]*(q > 0) + [h]*max([net],0) + [p]*max(-[net],0))"",
+  ""horizon"": 4
+}
+```",0,0,0,,64.759670781893,,disallowed expression List,Qwen/Qwen2.5-1.5B-Instruct,,,,,72.87407407407407,False
+production_backlog-2,production_backlog,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(13*q + 4*k + h*max(q,0) + p*max(-q,0))""
+}
+```",0,0,0,,84.90192043895748,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,103.27249657064472,False
+production_backlog-2,production_backlog,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*(q<0)-h*max(net,0)-p*max(-net,0)""
+}
+```",1,1,0,158.02283950617283,84.90192043895748,86.12398717151234,,Qwen/Qwen2.5-1.5B-Instruct,,,True,True,103.27249657064472,False
+production_backlog-2,production_backlog,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": ""c*k + h*max(0, s) + p*max(-s, 0)""
+}
+```",1,1,0,103.27249657064472,84.90192043895748,21.637409421021594,,Qwen/Qwen2.5-1.5B-Instruct,,False,True,False,103.27249657064472,False
+production_backlog-2,production_backlog,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[t] * (c + k * (d[t] > 0) + h * max(d[t], 0) + p * max(-d[t], 0))"",
+  ""horizon"": 4
+}
+```",0,0,0,,84.90192043895748,,disallowed expression List,Qwen/Qwen2.5-1.5B-Instruct,,,,,103.27249657064472,False
+production_backlog-3,production_backlog,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(17*s + 2*k + h*max(s+q+d-T,0) + p*max(-(s+q+d-T),0))""
+}
+```",0,0,0,,109.19067215363512,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,132.10466392318241,False
+production_backlog-3,production_backlog,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.8*h*max(q,0)-9*p*max(-q,0)""
+}
+```",1,1,0,123.25802469135802,109.19067215363512,12.883291457286422,,Qwen/Qwen2.5-1.5B-Instruct,,,True,True,132.10466392318241,True
+production_backlog-3,production_backlog,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": ""c*q + k*(q > 0) + h*max(net, 0) + p*max(-net, 0)""
+}
+```",0,0,0,,109.19067215363512,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,132.10466392318241,False
+production_backlog-3,production_backlog,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[t] * (c + k * (d[t] > 0) + h * max(d[t], 0) + p * max(-d[t], 0))"",
+  ""horizon"": 4
+}
+```",0,0,0,,109.19067215363512,,disallowed expression List,Qwen/Qwen2.5-1.5B-Instruct,,,,,132.10466392318241,False
+production_backlog-4,production_backlog,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(11*s + 4*k + h*max(s+q+d-T,0) + p*max(-(s+q+d-T),0))""
+}
+```",0,0,0,,108.62037037037037,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,156.48888888888888,False
+production_backlog-4,production_backlog,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s -k*c*d + h*max(0,-s) + p*max(0,s)""
+}
+```",1,1,0,1188.0,108.62037037037037,993.7175006393315,,Qwen/Qwen2.5-1.5B-Instruct,,,False,False,156.48888888888888,False
+production_backlog-4,production_backlog,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": ""c*k + h*max(0, net) + p*max(-net, 0)""
+}
+```",0,0,0,,108.62037037037037,,unknown variable net,Qwen/Qwen2.5-1.5B-Instruct,,,,,156.48888888888888,False
+production_backlog-4,production_backlog,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[t] * (c + k * (d[t] > 0) + h * max(d[t], 0) + p * max(-d[t], 0))"",
+  ""horizon"": 4
+}
+```",0,0,0,,108.62037037037037,,disallowed expression List,Qwen/Qwen2.5-1.5B-Instruct,,,,,156.48888888888888,False
+returnable_packaging-1,returnable_packaging,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(2*q + h*max(s+q+mean_demand, 0) + p*max(-(s+q+mean_demand), 0))""
+}
+```",0,0,0,,38.0,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,38.4,False
+returnable_packaging-1,returnable_packaging,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.4*h*max(q,0)-5*p*max(-q,0)""
+}
+```",1,1,0,91.62222222222222,38.0,141.1111111111111,,Qwen/Qwen2.5-1.5B-Instruct,,,True,True,38.4,False
+returnable_packaging-1,returnable_packaging,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": ""s + q + inbound_demand""
+  }
+}
+```",0,0,0,,38.0,,expression must be string <=400 chars,Qwen/Qwen2.5-1.5B-Instruct,,,,,38.4,False
+returnable_packaging-1,returnable_packaging,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[t] * ([lo] <= [d]) ? ([c] * ([q] > 0) + [k] * ([q] > 0)) : ([h] * ([base_net] < 0) + [p] * ([base_net] < 0))"",
+  ""horizon"": 4
+}
+```",0,0,0,,38.0,,"invalid syntax (<unknown>, line 1)",Qwen/Qwen2.5-1.5B-Instruct,,,,,38.4,False
+returnable_packaging-2,returnable_packaging,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(10, q)""
+}
+```",0,0,0,,53.2604938271605,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,53.65987654320988,False
+returnable_packaging-2,returnable_packaging,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.6*h*max(q,0)-p*max(-q,0)""
+}
+```",1,1,0,133.91666666666669,53.2604938271605,151.4371479567001,,Qwen/Qwen2.5-1.5B-Instruct,,,True,True,53.65987654320988,False
+returnable_packaging-2,returnable_packaging,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": 8
+  }
+}
+```",0,0,0,,53.2604938271605,,expression must be string <=400 chars,Qwen/Qwen2.5-1.5B-Instruct,,,,,53.65987654320988,False
+returnable_packaging-2,returnable_packaging,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*k+(k<=0)*h+p*(-(s+q+lo))]"",
+  ""horizon"": 4
+}
+```",0,0,0,,53.2604938271605,,disallowed expression List,Qwen/Qwen2.5-1.5B-Instruct,,,,,53.65987654320988,False
+returnable_packaging-3,returnable_packaging,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(11-q)""
+}
+```",0,0,0,,76.96296296296296,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,77.01481481481481,False
+returnable_packaging-3,returnable_packaging,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s -k*c + h*max(0, s+q+d) + p*max(0, -(s+q+d))""
+}
+```",1,1,0,244.6222222222222,76.96296296296296,217.8440808469682,,Qwen/Qwen2.5-1.5B-Instruct,,,False,True,77.01481481481481,False
+returnable_packaging-3,returnable_packaging,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": {
+    ""x"": ""ceil(11*s + 7*d + 10*d + 9*d + 10*d + 10*d)""
+  }
+}
+```",0,0,0,,76.96296296296296,,expression must be string <=400 chars,Qwen/Qwen2.5-1.5B-Instruct,,,,,77.01481481481481,False
+returnable_packaging-3,returnable_packaging,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[t] * (c + k * (d[t] > 0) + h * max(d[t], 0) + p * max(-d[t], 0))"",
+  ""horizon"": 5
+}
+```",0,0,0,,76.96296296296296,,disallowed expression List,Qwen/Qwen2.5-1.5B-Instruct,,,,,77.01481481481481,False
+returnable_packaging-4,returnable_packaging,PFA,"```json
+{
+  ""class"": ""PFA"",
+  ""action"": ""min(q) { q | q <= maxq && q >= 0 }""
+}
+```",0,0,0,,72.19444444444444,,"invalid syntax (<unknown>, line 1)",Qwen/Qwen2.5-1.5B-Instruct,,,,,72.63333333333334,False
+returnable_packaging-4,returnable_packaging,CFA,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s -k*c*d + h*max(0,s-q-d) + p*max(0,-s-q+d)""
+}
+```",1,1,0,96.28333333333333,72.19444444444444,33.36667949211235,,Qwen/Qwen2.5-1.5B-Instruct,,,True,True,72.63333333333334,False
+returnable_packaging-4,returnable_packaging,VFA,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": ""c*q + k*(q > 0) + h*max(s + q + inbound_demand, 0) + p*max(-s - q - inbound_demand, 0)""
+}
+```",0,0,0,,72.19444444444444,,unknown variable q,Qwen/Qwen2.5-1.5B-Instruct,,,,,72.63333333333334,False
+returnable_packaging-4,returnable_packaging,DLA,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""[c*s + k*(s > 0) + h*max(s, 0) + p*max(-s, 0)]"",
+  ""horizon"": 4
+}
+```",0,0,0,,72.19444444444444,,disallowed expression List,Qwen/Qwen2.5-1.5B-Instruct,,,,,72.63333333333334,False
+retail_inventory-1,retail_inventory,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""100+200+300+400+500+600""
+}",1,0,0,,44.4,,infeasible/noninteger action,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,44.4,False
+retail_inventory-1,retail_inventory,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",1,1,1,44.4,44.4,0.0,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,True,True,44.4,False
+retail_inventory-1,retail_inventory,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""{\""s\"":2,\""t\"":0,\""T\"":5,\""cap\"":10,\""maxq\"":8,\""d\"":6,\""lo\"":0,\""hi\"":6,\""inbound\"":0,\""c\"":1.0,\""k\"":2,\""h\"":0.4,\""p\"":5,\""q\"":0,\""net\"":0,\""hold\"":0,\""short\"":0,\""base\"":0,\""future_mean\"":0,\""storage\"":0}""
+}",0,0,0,,44.4,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,44.4,False
+retail_inventory-1,retail_inventory,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c: 1.0, k: 2, h: 0.4, p: 5, q: 0, net: 0, inbound: 0, maxq: 10, d: [6, 6, 6, 5, 4, 4], lo: 0, hi: 0, cap: 10, storage: 24}"",
+  ""horizon"": ""2""
+}",0,0,0,,44.4,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,44.4,False
+retail_inventory-2,retail_inventory,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",0,0,0,,73.17407407407407,,Unterminated string starting at: line 3 column 13 (char 32),HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,73.779012345679,False
+retail_inventory-2,retail_inventory,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",1,1,1,73.779012345679,73.17407407407407,0.826711207841944,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,True,True,73.779012345679,False
+retail_inventory-2,retail_inventory,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",0,0,0,,73.17407407407407,,unknown variable q,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,73.779012345679,False
+retail_inventory-2,retail_inventory,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c: 1.35, k: 4, h: 0.6, p: 7, q: 0, net: 0, hold: 0, short: 0, base: 0, maxq: 0, t: 0, T: 5, cap: 10, maxq: 0, d: 0, lo: 0, hi: 0, inbound: 0, future_mean: 0, storage: 0}"",
+  ""horizon"": ""2""
+}",0,0,0,,73.17407407407407,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,73.779012345679,False
+retail_inventory-3,retail_inventory,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""100*s+100*t+100*T+100*c*q+100*k*(q>0)+100*h*max(0,s+q+inbound-demand)+100*p*max(0,s+q+inbound-demand)""
+}",0,0,0,,78.63333333333334,,unknown variable q,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,80.97407407407407,False
+retail_inventory-3,retail_inventory,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",1,1,1,80.97407407407407,78.63333333333334,2.9767792379068174,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,True,True,80.97407407407407,False
+retail_inventory-3,retail_inventory,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""{\""s\"":4,\""t\"":0,\""T\"":5,\""cap\"":10,\""maxq\"":10,\""d\"":3,\""lo\"":0,\""hi\"":0,\""inbound\"":0,\""c\"":1.7,\""k\"":2,\""h\"":0.8,\""p\"":9,\""q\"":0,\""net\"":0,\""hold\"":0,\""short\"":0,\""base\"":0,\""future_mean\"":0,\""storage\"":0}""
+}",0,0,0,,78.63333333333334,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,80.97407407407407,False
+retail_inventory-3,retail_inventory,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c:1.7, k:2, h:0.8, p:9, maxq:100, d:[3,5,4,5,6,8], lo:0, hi:0, inbound:9, cap:10, net:0, hold:0, short:0, base:0, x:0, future_mean:[0,0,0,0,0,0], storage:24}"",
+  ""horizon"": ""2""
+}",0,0,0,,78.63333333333334,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,80.97407407407407,False
+retail_inventory-4,retail_inventory,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""0""
+}",1,1,0,355.0,95.64999999999999,271.1447987454261,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,False,,95.64999999999999,False
+retail_inventory-4,retail_inventory,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",1,1,1,95.64999999999999,95.64999999999999,0.0,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,True,True,95.64999999999999,False
+retail_inventory-4,retail_inventory,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""{\""s\"":6,\""t\"":0,\""T\"":5,\""cap\"":7,\""maxq\"":11,\""d\"":3,\""lo\"":0,\""hi\"":0,\""inbound\"":0,\""c\"":2.05,\""k\"":4,\""h\"":1.0,\""p\"":11,\""q\"":0,\""net\"":0,\""hold\"":0,\""short\"":0,\""base\"":0,\""future_mean\"":0,\""storage\"":0}""
+}",0,0,0,,95.64999999999999,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,95.64999999999999,False
+retail_inventory-4,retail_inventory,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c: 2.05, k: 4, h: 1.0, p: 11, q: 0, net: 0, inbound: 6, maxq: 11, d: [3, 8, 9, 7, 3, 8], lo: 0, hi: 10, storage: 24}"",
+  ""horizon"": ""2""
+}",0,0,0,,95.64999999999999,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,95.64999999999999,False
+production_backlog-1,production_backlog,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""0""
+}",1,1,0,775.0,64.759670781893,1096.7324580913285,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,False,,72.87407407407407,False
+production_backlog-1,production_backlog,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(0,s+q+inbound-demand)+p*max(0,maxq-s-q-inbound)""
+}",0,0,0,,64.759670781893,,unknown variable demand,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,72.87407407407407,False
+production_backlog-1,production_backlog,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""c*q+k*(q>0)+h*max(0,s+q+inbound-demand)+p*max(0,s+q+inbound-demand-demand)""
+}",0,0,0,,64.759670781893,,unknown variable q,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,72.87407407407407,False
+production_backlog-1,production_backlog,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c: 1.0, k: 2, h: 0.4, p: 5, q: 0, net: 0, hold: 0, short: 0, base: 0, maxq: 0, future_mean: 0, storage: 0}"",
+  ""horizon"": ""2""
+}",0,0,0,,64.759670781893,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,72.87407407407407,False
+production_backlog-2,production_backlog,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",0,0,0,,84.90192043895748,,Unterminated string starting at: line 3 column 13 (char 32),HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,103.27249657064472,False
+production_backlog-2,production_backlog,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",1,1,0,103.27249657064472,84.90192043895748,21.637409421021594,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,True,True,103.27249657064472,False
+production_backlog-2,production_backlog,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",0,0,0,,84.90192043895748,,unknown variable q,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,103.27249657064472,False
+production_backlog-2,production_backlog,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c: 1.35, k: 4, h: 0.6, p: 7, q: 0, net: 0, hold: 0, short: 0, base: 0, maxq: 0, future_mean: 0, storage: 0}"",
+  ""horizon"": ""2""
+}",0,0,0,,84.90192043895748,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,103.27249657064472,False
+production_backlog-3,production_backlog,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""100*s+100*t+100*T+100*c*t+100*k*(t>0)+100*h*max(0,s+t-T)+100*p*max(0,s+t-T)""
+}",1,0,0,,109.19067215363512,,infeasible/noninteger action,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,132.10466392318241,False
+production_backlog-3,production_backlog,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(0,s+q+inbound-demand)+p*max(0,maxq-s-q-inbound)""
+}",0,0,0,,109.19067215363512,,unknown variable demand,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,132.10466392318241,False
+production_backlog-3,production_backlog,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",0,0,0,,109.19067215363512,,unknown variable q,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,132.10466392318241,False
+production_backlog-3,production_backlog,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c: 1.7, k: 2, h: 0.8, p: 9, q: 0, net: 0, hold: 0, short: 0, base: 0, maxq: 0, t: 0, T: 5, cap: 6, maxq: 6, lo: -3, hi: 3, inbound: 0, d: [6, 3, 8, 6, 7, 4], storage: 24}"",
+  ""horizon"": ""2""
+}",0,0,0,,109.19067215363512,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,132.10466392318241,False
+production_backlog-4,production_backlog,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",0,0,0,,108.62037037037037,,Unterminated string starting at: line 3 column 13 (char 32),HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,156.48888888888888,False
+production_backlog-4,production_backlog,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(0,s+q+inbound-demand)+p*max(0,s+q+inbound-demand-demand)""
+}",0,0,0,,108.62037037037037,,unknown variable demand,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,156.48888888888888,False
+production_backlog-4,production_backlog,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""{\""s\"": 1, \""t\"": 0, \""T\"": 5, \""cap\"": 9, \""maxq\"": 9, \""d\"": 4, \""lo\"": 3, \""hi\"": 10, \""inbound\"": 0, \""c\"": 2.05, \""k\"": 4, \""h\"": 1.0, \""p\"": 11, \""q\"": 0, \""net\"": 0, \""hold\"": 0, \""short\"": 0, \""base\"": 0, \""future_mean\"": 0, \""storage",0,0,0,,108.62037037037037,,Unterminated string starting at: line 3 column 12 (char 31),HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,156.48888888888888,False
+production_backlog-4,production_backlog,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c: 2.05, k: 4, h: 1.0, p: 11, q: 0, net: 0, hold: 0, short: 0, base: 0, maxq: 0, future_mean: 0, storage: 0}"",
+  ""horizon"": ""2""
+}",0,0,0,,108.62037037037037,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,156.48888888888888,False
+returnable_packaging-1,returnable_packaging,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""0""
+}",1,1,0,115.0,38.0,202.6315789473684,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,False,,38.4,False
+returnable_packaging-1,returnable_packaging,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",1,1,1,38.4,38.0,1.0526315789473646,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,True,True,38.4,False
+returnable_packaging-1,returnable_packaging,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""{\""s\"":2,\""t\"":0,\""T\"":5,\""cap\"":9,\""maxq\"":9,\""d\"":6,\""lo\"":0,\""hi\"":0,\""inbound\"":3,\""c\"":1.0,\""k\"":2,\""h\"":0.4,\""p\"":5,\""q\"":0,\""net\"":0,\""hold\"":0,\""short\"":0,\""base\"":0,\""future_mean\"":0,\""storage\"":0}""
+}",0,0,0,,38.0,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,38.4,False
+returnable_packaging-1,returnable_packaging,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c: 1.0, k: 2, h: 0.4, p: 5, q: 0, net: 0, hold: 0, short: 0, base: 0, maxq: 10, T: 5, d: [6, 4, 7, 8, 5, 4], lo: -10, hi: 10, inbound: 9, cap: 10, storage: 24}"",
+  ""horizon"": ""2""
+}",0,0,0,,38.0,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,38.4,False
+returnable_packaging-2,returnable_packaging,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",0,0,0,,53.2604938271605,,Unterminated string starting at: line 3 column 13 (char 32),HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,53.65987654320988,False
+returnable_packaging-2,returnable_packaging,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",1,1,1,53.65987654320988,53.2604938271605,0.7498667161169152,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,True,True,53.65987654320988,False
+returnable_packaging-2,returnable_packaging,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",0,0,0,,53.2604938271605,,unknown variable q,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,53.65987654320988,False
+returnable_packaging-2,returnable_packaging,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c: 1.35, k: 4, h: 0.6, p: 7, maxq: 10, d: [7, 4, 6, 9, 4, 3], lo: 0, hi: 10, inbound: 10, cap: 10, net: 0, hold: 0, short: 0, base: 0, future_mean: 0, storage: 0}"",
+  ""horizon"": ""2""
+}",0,0,0,,53.2604938271605,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,53.65987654320988,False
+returnable_packaging-3,returnable_packaging,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""100""
+}",1,0,0,,76.96296296296296,,infeasible/noninteger action,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,77.01481481481481,False
+returnable_packaging-3,returnable_packaging,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",1,1,1,77.01481481481481,76.96296296296296,0.06737247353224077,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,True,True,77.01481481481481,False
+returnable_packaging-3,returnable_packaging,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""{\""s\"":2,\""t\"":0,\""T\"":5,\""cap\"":11,\""maxq\"":10,\""d\"":8,\""lo\"":0,\""hi\"":0,\""inbound\"":10,\""c\"":1.7,\""k\"":2,\""h\"":0.8,\""p\"":9,\""q\"":0,\""net\"":0,\""hold\"":0,\""short\"":0,\""base\"":0,\""future_mean\"":0}""
+}",0,0,0,,76.96296296296296,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,77.01481481481481,False
+returnable_packaging-3,returnable_packaging,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c: 1.7, k: 2, h: 0.8, p: 9, maxq: 10, d: [8, 5, 8, 6, 4, 5], lo: 0, hi: 0, inbound: 11, cap: 10, net: 0, storage: 24}"",
+  ""horizon"": ""2""
+}",0,0,0,,76.96296296296296,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,77.01481481481481,False
+returnable_packaging-4,returnable_packaging,PFA,"{
+  ""class"": ""PFA"",
+  ""action"": ""0""
+}",1,1,0,231.0,72.19444444444444,219.9692189303578,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,False,,72.63333333333334,False
+returnable_packaging-4,returnable_packaging,CFA,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}",1,1,1,72.63333333333334,72.19444444444444,0.6079261254328702,,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,True,True,72.63333333333334,False
+returnable_packaging-4,returnable_packaging,VFA,"{
+  ""class"": ""VFA"",
+  ""value"": ""{\""s\"":0,\""t\"":0,\""T\"":5,\""cap\"":11,\""maxq\"":8,\""d\"":6,\""lo\"":0,\""hi\"":0,\""inbound\"":3,\""c\"":2.05,\""k\"":4,\""h\"":1.0,\""p\"":11,\""q\"":0,\""net\"":0,\""hold\"":0,\""short\"":0,\""base\"":0,\""future_mean\"":0,\""storage\"":0}""
+}",0,0,0,,72.19444444444444,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,72.63333333333334,False
+returnable_packaging-4,returnable_packaging,DLA,"{
+  ""class"": ""DLA"",
+  ""stage"": ""{c: 2.05, k: 4, h: 1.0, p: 11, q: 0, net: 0, hold: 0, short: 0, base: 0, maxq: 10, T: 5, d: [6, 7, 6, 6, 5, 4], lo: -10, hi: 10, inbound: 11, future_mean: [0, 0, 0, 0, 0, 0], storage: 24}"",
+  ""horizon"": ""2""
+}",0,0,0,,72.19444444444444,,disallowed expression Dict,HuggingFaceTB/SmolLM2-1.7B-Instruct,,,,,72.63333333333334,False

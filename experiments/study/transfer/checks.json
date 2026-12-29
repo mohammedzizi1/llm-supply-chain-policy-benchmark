@@ -1,0 +1,12 @@
+{
+  "n_frozen": 68,
+  "n_fresh": 90,
+  "pairs": 2040,
+  "n_distinct_family_class_raw": 44,
+  "n_distinct_holdout_class_raw": 1320,
+  "n_unique_raw": 30,
+  "max_abs_error_vs_exact_cent_cost": 5.684341886080802e-14,
+  "n_unique_baseline_near": 72,
+  "n_distinct_winning_sources": 3,
+  "original_win_overlap": 14
+}

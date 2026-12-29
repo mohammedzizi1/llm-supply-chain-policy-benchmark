@@ -1,0 +1,27 @@
+{
+  "models": [
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct"
+  ],
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "python": "3.13.18",
+  "transformers": "5.24.1",
+  "torch": "2.14.1+cu130",
+  "decode": "greedy",
+  "max_new_tokens": 160,
+  "seed": 9214,
+  "n_cases": 12,
+  "n_classes": 4,
+  "model_revisions": {
+    "Qwen/Qwen2.5-0.5B-Instruct": null,
+    "Qwen/Qwen2.5-1.5B-Instruct": null,
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct": null
+  },
+  "run_started_utc": "2026-12-28T23:32:53Z",
+  "elapsed_seconds_Qwen/Qwen2.5-0.5B-Instruct": 78.02146458625793,
+  "failures": [],
+  "elapsed_seconds_Qwen/Qwen2.5-1.5B-Instruct": 73.4870171546936,
+  "elapsed_seconds_HuggingFaceTB/SmolLM2-1.7B-Instruct": 89.00810313224792
+}

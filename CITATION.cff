@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Cite the version of the software and data used in your analysis."
+title: "Supply chain policy benchmark for small language models"
+type: software
+authors:
+  - family-names: Zizi
+    given-names: Mohammed
+repository-code: "https://github.com/mohammedzizi1/llm-supply-chain-policy-benchmark"
+version: "0.2.0"
+keywords:
+  - inventory control
+  - language model evaluation
+  - stochastic optimization

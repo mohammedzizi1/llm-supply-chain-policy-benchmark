@@ -1,0 +1,1454 @@
+model,case,arm,prompt_id,i,text,tokens,limit,blind_id
+HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-3,open,12,12,"To choose q in any period and stock level, the manager should follow these steps:
+
+1. Calculate the net stock: net = s + arrivals + q - demand.
+2. Determine the forecast value: forecast = random choice from [6, 3, 8, 6, 7, 4].
+3. Calculate the cost of ordering q units: cost = 1.7 * q + min(q, 0) * 2 + min(q, 0) * 0.8 * (net if negative, 0 otherwise).
+4. Choose q: if cost > 10.8 * net, choose q = 0; otherwise, choose q = min(capacity, 24 - s - arrivals - cost).
+5. Update stock level: s = s + q - demand.
+6. Repeat steps 1-5 for each period.",189,False,B01
+Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-4,pseudocode,23,23,"```plaintext
+function decide_q(current_stock, arrivals, capacities, forecasts):
+    expected_cost = 0
+    for i in range(len(arrivals)):
+        # Calculate arrival probability
+        prob_arrival = arrivals[i] / sum(arrivals)
+        
+        # Calculate possible values of q
+        possible_q = [q for q in range(min(capacities[i], 24 - current_stock - arrivals[i]), 0, -1)]
+        
+        # Calculate expected cost for each q
+        for q in possible_q:
+            net_stock = current_stock + arrivals[i] + q - (forecasts[i] - 1)
+            
+            if net_stock < 0:
+                continue
+            
+            unmet_demand = abs(net_stock)
+            order_cost = 2.05 * q + 4 if q > 0 else 0
+            excess_cost = 1 * unmet_demand if unmet_demand > 0 else 0
+            shortage_cost = 11 * unmet_demand if unmet_demand <= 0 else 0
+            
+            expected_cost += (prob_arrival * (order_cost + excess_cost + shortage_cost))
+    
+    return expected_cost
+```
+
+This pseudocode calculates the expected total cost for each possible value",256,True,B02
+Qwen/Qwen2.5-0.5B-Instruct,production_backlog-4,pseudocode,15,15,"```pseudocode
+function calculateExpectedCost(currentStock, arrivalQuantity, capacity, forecasts):
+    # Initialize variables
+    totalCost = 0
+    unmetDemand = 0
+    
+    # Iterate through each period
+    for i in range(1, len(periods)):
+        # Calculate current net stock
+        currentNetStock = currentStock + arrivalQuantity[i] - (forecast[i] - 1)
+        
+        # Check if there's any unmet demand
+        if unmetDemand > 0:
+            # If yes, add the cost of unmet demand
+            totalCost += unmetDemand * 2.05
+        
+        # Update unmet demand
+        unmetDemand = max(0, unmetDemand - arrivalQuantity[i])
+        
+        # Add the cost of ordering q units at the current price
+        totalCost += q * 4
+        
+        # Add the cost of placing the order if q > 0
+        if q > 0:
+            totalCost += 1
+        
+        # Add the cost of placing the order if net stock is positive
+        if currentNetStock > 0:
+            totalCost += 11
+        
+        # Update current stock
+        currentStock = currentNetStock",256,True,B03
+Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-2,pseudocode,3,3,"```plaintext
+FUNCTION decide_q(current_stock, arrivals, capacities, forecasts)
+    FOR EACH period IN range(1, 6)
+        IF current_stock < 0 THEN
+            RETURN 0  // If negative stock, order nothing
+        END IF
+        
+        FORECAST <- FORECASTS[period]
+        ARRIVAL <- arrivals[period]
+        
+        NET_STOCK <- current_stock + ARRIVAL + DECIDE_Q(current_stock + ARRIVAL, arrivals, capacities, forecasts)
+        
+        POSSIBLE_ORDERS <- MIN(MAX(0, NET_STOCK), CAPACITIES[period] - (forecast - 2))
+        
+        ORDER <- RANDOM_INTEGER(POSSIBLE_ORDERS)
+        
+        CURRENT_STOCK <- MAX(0, NET_STOCK + ORDER - (FORECAST - 2))
+        
+        COST <- 1.35 * ORDER + CASE WHEN ORDER > 0 THEN 4 ELSE 0 END +
+                CASE WHEN CURRENT_STOCK > 0 THEN 0.6 * CURRENT_STOCK ELSE 0 END +
+                CASE WHEN NET_STOCK < 0 THEN 7 * ABS(NET_STOCK) ELSE 0 END
+        
+        RETURN ORDER
+END FUNCTION
+```
+
+This pseudocode outlines the decision-making process for determining the optimal quantity `q` to order",256,True,B04
+Qwen/Qwen2.5-0.5B-Instruct,production_backlog-3,pseudocode,13,13,"```pseudocode
+function calculateExpectedCost(currentStock, arrivalQuantity, capacity, forecasts):
+    # Initialize variables
+    totalCost = 0
+    unmetDemand = 0
+    
+    # Iterate through each period
+    for i in range(1, len(periods)):
+        # Calculate current net stock
+        currentNetStock = currentStock + arrivalQuantity - (forecastedDemand[i] - forecastedDemand[i-1])
+        
+        # Check if there's any unmet demand
+        if unmetDemand > 0:
+            # If yes, add the cost of unmet demand
+            totalCost += unmetDemand * 2
+            
+            # Decrease unmet demand by the number of units required to meet demand
+            unmetDemand -= max(unmetDemand, forecastedDemand[i-1])
+            
+            # Update current stock
+            currentStock = currentNetStock
+        
+        else:
+            # If no unmet demand, add the cost of ordering
+            totalCost += orderCost[forecastedDemand[i]]
+    
+    return totalCost
+
+# Define function to get forecast based on current stock and demand
+def forecast(stock, demand):
+    # Assuming demand is less than or equal to forecasted demand
+    if demand <=",256,True,B05
+Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-3,pseudocode,5,5,"```pseudocode
+# Initialize variables
+current_stock = 4
+periods = 6
+inventory_capacity = [9, 8, 10, 8, 7, 11]
+demand = [0, 0, 0, 0, 0, 0] # Assume demand is zero initially
+
+# Define functions
+def calculate_demand():
+    return sum(demand)
+
+def calculate_net_stock(current_stock):
+    return current_stock + (calculate_demand() - 3) * 0.5
+
+def calculate_cost(q):
+    if q > 0:
+        return 1.7 + 2 + 0.8 * q
+    else:
+        return 9
+
+# Main loop
+for period in range(periods):
+    current_stock += demand[period]
+    
+    # Calculate new inventory capacity based on demand
+    new_inventory_capacity = [capacity[i] - demand[i] for i in range(len(capacity))]
+    
+    # Calculate new net stock
+    new_net_stock = calculate_net_stock(current_stock)
+    
+    # Calculate new cost
+    new_cost = calculate_cost(new_net_stock)
+    
+    # Update current stock
+    current_stock = new_net_stock
+    
+    # Check if we have",256,True,B06
+Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-2,open,18,18,"To minimize the expected total cost for returningable packaging over 6 periods, we need to carefully select the optimal quantity \( q \) that balances the expected costs of ordering and maintaining stock levels. Here's a step-by-step approach:
+
+### Step 1: Calculate Expected Costs
+
+#### Cost of Ordering:
+The cost of ordering depends on the number of units needed to meet the demand during the period.
+
+\[ \text{Cost of Ordering} = \frac{\text{Forecast}}{q} + \frac{\text{Demand}}{q} \]
+
+For example, if the forecast is 8 and the demand is 10, then the cost would be:
+\[ \text{Cost of Ordering} = \frac{8}{q} + \frac{10}{q} = \frac{18}{q} \]
+
+#### Cost of Maintaining Stock:
+The cost of maintaining stock depends on whether it exceeds the capacity or not.
+
+\[ \text{Cost of Maintaining Stock} = \begin{cases} 
+\left(\text{Capacity} - \text{Current Stock}\right) & \text{if } \text{Current Stock} < \text{Capacity} \\
+\text{Cost of Ordering} & \text{",256,True,B07
+Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-2,pseudocode,19,19,"```plaintext
+function decide_q(current_stock, arrivals, capacities, forecasts):
+    expected_cost = 0
+    for i in range(1, len(arrivals)+1):
+        # Calculate current stock after arrivals
+        current_stock += arrivals[i-1]
+        
+        # Forecast demand
+        forecast_demand = forecasts[i-1] - 2
+        
+        # Determine possible values for q
+        q_values = []
+        for q in range(min(capacities[i-1], 24-current_stock-arrivals[i-1])):
+            q_values.append(q)
+        
+        # Calculate net stock for each q value
+        net_stocks = []
+        for q in q_values:
+            net_stock = current_stock + arrivals[i-1] + q - forecast_demand
+            if net_stock < 0:
+                net_stock = 0
+            net_stocks.append(net_stock)
+        
+        # Calculate expected cost for each q value
+        expected_costs = []
+        for q in q_values:
+            expected_cost_per_unit = (q * 1.35 + 4) if q > 0 else 0
+            expected_cost_per_negative_unit = 0.6 if net_stocks[q] > 0 else 0
+           ",256,True,B08
+Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-1,pseudocode,1,1,"```plaintext
+FUNCTION decide_q(current_stock: INTEGER, arrivals: ARRAY[0..5], capacities: ARRAY[0..5], forecasts: ARRAY[0..5])
+VAR
+    i: INTEGER;
+BEGIN
+    FOR i := 0 TO 5 DO
+        IF current_stock >= MIN(capacities[i], 24 - SUM(arrivals)) THEN
+            RETURN 0; // No order needed
+        END IF
+    END FOR
+
+    RETURN random_integer(0, MIN(capacities[current_period], 24 - SUM(arrivals)))
+END FUNCTION
+```
+
+This pseudocode outlines the decision-making process for determining the optimal quantity `q` to order in each period based on the current stock level, observed arrivals, available capacity, and historical forecasts. It iterates through each period, calculates the minimum required stock considering both arrivals and remaining capacity, and selects an order quantity between 0 and this minimum value (inclusive). If no order is necessary due to sufficient stock, it returns 0. Otherwise, it uses a simple random selection within the allowed range.",221,False,B09
+HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-2,pseudocode,19,19,"```python
+def decide_q(current_stock, current_arrivals, current_forecast, current_demand, capacity, arrivals, forecast, net):
+    # Calculate the net stock
+    net_stock = current_stock + current_arrivals + q - current_demand
+    
+    # Calculate the cost of ordering q units
+    cost = 1.35 * q + (q > 0) * 4 + (net_stock > 0) * 0.6 + (net_stock < 0) * 7
+    
+    # Check if the net stock is within the capacity
+    if net_stock > capacity:
+        net_stock = capacity
+    
+    # Calculate the expected cost
+    expected_cost = cost * net_stock
+    
+    return expected_cost
+```",162,False,B10
+HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-1,open,8,8,"To choose q in any period and stock level, the manager should follow these steps:
+
+1. Calculate the current stock level s.
+2. Determine the known arrivals for the period.
+3. Calculate the forecast for the period.
+4. Calculate the demand for the period.
+5. Calculate the net stock level by adding the known arrivals, forecast, and q (if ordered), then subtracting the demand.
+6. If the net stock level is negative, set it to 0.
+7. Calculate the cost of ordering q units, which is 1 per unit ordered plus 2 if q>0, plus 0.4 per positive unit of net stock.
+8. If the net stock level is negative, calculate the cost of backlogging the stock level.
+9. Add the cost of ordering q units to the cost of backlogging the stock level.
+10. Repeat steps 1-9 for each period.
+11. Choose the lowest total cost among all periods.",208,False,B11
+HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-3,open,4,4,"To choose q in any period and stock level, the manager should follow these steps:
+
+1. Calculate the net stock: net = s + arrivals + q - demand.
+2. Determine the cost of ordering q units: cost = 1.7 + (q > 0) * 2 + (net > 0) * 0.8.
+3. If cost is greater than 10, choose q = 0.
+4. Otherwise, choose q = min(capacity, 24 - s - arrivals) if cost is less than or equal to 10, or choose q = min(capacity, 24 - s - arrivals) + 1 if cost is greater than 10.
+5. If q is chosen, update the stock level to net.
+6. If the stock level is negative, choose q = capacity.
+7. If the stock level is positive, choose q = 0.
+8. Repeat steps 1-7 for each period.",212,False,B12
+HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-1,open,16,16,"To choose q in any period and stock level, the manager should follow these steps:
+
+1. Calculate the net stock: net = s + arrivals + q - demand.
+2. Determine the forecast value: forecast = min(capacity, 24 - net - arrivals).
+3. Calculate the cost of ordering q units: cost = 1 + min(0, net) + 0.4 * |net|.
+4. Choose q: if cost > 2, choose q = 0; otherwise, choose q = min(capacity, 24 - net - arrivals).
+5. Update stock level: stock = max(0, net).
+
+This procedure ensures that the manager minimizes expected total cost by balancing the cost of ordering q units with the potential loss of stock due to unmet demand.",170,False,B13
+Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-1,pseudocode,17,17,"```pseudocode
+function minimizeExpectedTotalCost(currentStock, currentPeriod, forecasts, capacities, demands, costs):
+    # Initialize variables
+    totalCost = 0
+    availableCapacity = sum(capacities)
+    unmetDemand = 0
+    
+    # Iterate through each period
+    for i in range(periods):
+        # Calculate current net stock
+        netStock = currentStock + (currentPeriod > 0 ? currentPeriod : 0) + (forecast - 1) - demands[i]
+        
+        # Check if there's enough capacity left
+        if availableCapacity >= netStock:
+            # If not, calculate the number of units that can be delivered without exceeding capacity
+            numUnitsDelivered = min(netStock // capacities[i], availableCapacity - netStock % capacities[i])
+            
+            # Add the cost of delivering these units
+            totalCost += numUnitsDelivered * costs[0] + numUnitsDelivered * costs[1]
+            
+            # Update the available capacity after delivery
+            availableCapacity -= numUnitsDelivered * capacities[i]
+            
+            # Update the current stock after delivery
+            currentStock += numUnitsDelivered * capacities[i]
+            
+            # Update the unmet demand
+            unmetDemand",256,True,B14
+Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-2,open,18,18,"To manage returnable packaging over 6 periods, start with an initial stock of 4 units. For each period:
+
+1. **Observe Current Stock (s)**: Track the stock level after receiving deliveries and adding new orders.
+
+2. **Forecast Demand**: Use the provided forecasts for each period to determine the potential demand based on historical data.
+
+3. **Determine Arrival Quantity (q)**:
+   - Calculate the arrival quantity as `min(capacity[i], 24 - s - arrivals[i])`, where `capacity` represents the available capacity for that period, and `arrivals[i]` is the number of items arriving during that period.
+   
+4. **Net Stock Calculation**:
+   - Compute the net stock using the formula: `net_stock = s + arrivals[i] + q - demand[i]`.
+   - If the net stock falls below zero, set it to zero to avoid negative inventory levels.
+
+5. **Cost Calculation**:
+   - Cost of ordering: `cost_ordering = 1.35 * q`
+   - Penalty for not meeting demand: `penalty_not_met_demand = 4 * abs(demand[i] - net_stock)`
+   - Cost for excess stock: `cost_excess_stock = 0",256,True,B15
+Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-3,pseudocode,5,5,"```plaintext
+FUNCTION decide_q(current_stock, arrivals, capacities, forecasts)
+    FOR EACH period IN range(1, 6)
+        IF current_stock < 0 THEN
+            RETURN 0  // If negative stock, order nothing
+        END IF
+        
+        FORECAST <- FORECASTS[period]
+        ARRIVAL <- arrivals[period]
+        
+        NET_STOCK <- current_stock + ARRIVAL + DECIDE_Q(current_stock + ARRIVAL, arrivals, capacities, forecasts)
+        
+        POSSIBLE_ORDERS <- MIN(MAX(0, NET_STOCK), CAPACITIES[period] - (forecast - 3))
+        
+        ORDER <- SELECT_POSSIBLE_ORDER(POSSIBLE_ORDERS)
+        
+        COST <- 1.7 * ORDER + 2 * (ORDER > 0) + 0.8 * (NET_STOCK > 0) + 9 * (NET_STOCK < 0)
+        
+        RETURN ORDER
+END FUNCTION
+```
+
+This pseudocode outlines the decision-making process for determining the optimal quantity `q` to order in each period based on the current stock level, incoming arrivals, available capacity, and historical forecasts. It iterates through each period, calculates the net stock after considering both orders and demands, selects the best possible",256,True,B16
+Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-1,open,0,0,"To minimize the expected total cost for managing retail inventory over 6 periods, we need to carefully consider the costs associated with different choices of `q` (quantity). The key factors include:
+
+1. **Net Stock**: This represents the difference between the current stock (`s`) and the forecasted value (`forecast`). It's calculated as `net_stock = s + arrivals + q - demand`.
+
+2. **Costs**:
+   - **Order Cost**: Costs 1 per unit ordered.
+   - **Shortage Cost**: Costs 0.4 per unit of negative net stock.
+   - **Overstock Cost**: Costs 5 per unit of positive net stock.
+
+Given that forecasts are `[6, 6, 6, 5, 4, 4]`, let’s calculate the expected values for `q`:
+
+### Expected Values for `q`
+
+#### Case 1: `q <= 0`
+If `q` is less than or equal to zero, there will be no shortage or surplus, so the cost is simply the order cost.
+
+\[ \text{Expected Cost} = 1 \times q \]
+
+#### Case 2: `q > 0`
+For `q > 0`, we need to consider both the shortage",256,True,B17
+Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-2,pseudocode,19,19,"```pseudocode
+function calculateExpectedTotalCost(currentStock, arrivalPeriods, forecasts, capacities, q):
+    # Initialize variables
+    totalCost = 0
+    unmetDemand = 0
+    
+    # Iterate through each period
+    for i in range(len(arrivalPeriods)):
+        # Calculate current net stock
+        currentNetStock = currentStock + arrivalPeriods[i] - (forecasts[i] * 2)
+        
+        # Check if there's any demand in this period
+        if currentNetStock < 0:
+            unmetDemand += currentNetStock
+        
+        # If there's no demand, calculate the cost
+        else:
+            # Calculate the cost based on the number of units required
+            cost = 1.35 * (q - 1) + 4 if q > 0 else 0
+            
+            # Add the cost to the total cost
+            totalCost += cost
+    
+    # Return the minimum expected total cost
+    return min(totalCost, unmetDemand)
+
+# Example usage
+currentStock = 4
+arrivalPeriods = [1, 3, 3, 3, 0, 1]
+forecasts = [10, 7, 3",256,True,B18
+Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-1,pseudocode,1,1,"```pseudocode
+# Initialize variables
+current_stock = 2
+periods = 6
+forecast = [6, 6, 6, 5, 4, 4]
+demand = [0, 0, 0, 0, 0, 0] # Assume demand is zero initially
+
+# Define functions
+def calculate_net(stock):
+    return stock + forecast[stock] - demand[stock]
+
+def calculate_cost(q):
+    if q > 0:
+        return 1 + 0.4 * (q > 0)
+    else:
+        return 0.5 * q
+
+def calculate_total_cost():
+    return sum(calculate_cost(q) for q in range(min(periods, current_stock), current_stock))
+
+# Main loop
+for period in range(periods):
+    current_stock += demand[period]
+    
+    # Calculate new stock after demand
+    new_stock = current_stock + demand[period] + calculate_net(current_stock)
+    
+    # Update demand based on forecasts
+    for i in range(len(forecast)):
+        if forecast[i] <= current_stock:
+            demand[i] -= forecast[i]
+        elif forecast[i] >= current_stock:
+            demand[i] += forecast[i] -",256,True,B19
+HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-4,pseudocode,15,15,"```python
+def decide_q(current_stock, current_period, current_forecast, current_demand, capacity, arrivals, net_stock):
+    # Calculate the forecast for the current period
+    forecast = current_forecast + current_demand
+    
+    # Calculate the net stock
+    net_stock = current_stock + arrivals + q - forecast
+    
+    # Calculate the cost of ordering q units
+    cost = 2.05 * q + (q > 0) * 4 + (net_stock > 0) * (net_stock + q) + (net_stock < 0) * (net_stock + q) + 11 * abs(net_stock)
+    
+    # Return the minimum cost
+    return min(cost, 0)
+```",164,False,B20
+Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-2,pseudocode,3,3,"```pseudocode
+# Initialize variables
+current_stock = 3
+periods = 6
+forecast = [8, 7, 5, 6, 4, 3]
+demand = [0, 0, 0, 0, 0, 0] # Assume demand is zero initially
+
+# Define functions
+def calculate_net(stock):
+    return stock + forecast[stock] - demand[stock]
+
+def calculate_cost(q):
+    if q > 0:
+        return 1.35 * (q - 1)
+    else:
+        return 0
+
+def calculate_total_cost():
+    total_cost = 0
+    for i in range(periods):
+        if current_stock >= forecast[i]:
+            current_stock -= forecast[i]
+        elif current_stock < forecast[i]:
+            current_stock += forecast[i] - current_stock
+        else:
+            current_stock = 0
+        total_cost += calculate_net(current_stock)
+    return total_cost
+
+def calculate_expected_total_cost():
+    expected_total_cost = 0
+    for i in range(periods):
+        expected_total_cost += calculate_cost(i)
+    return expected_total_cost
+
+# Main loop
+for period in range(periods):
+    current_stock = current_stock",256,True,B21
+HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-4,pseudocode,7,7,"```python
+def decide_q(s, arrivals, capacity, forecast, net):
+    # Calculate the expected cost of ordering q units
+    cost = 2.05 * (q + 1) + 4 if q > 0 else 2.05 * q + 4 + 1 * net
+
+    # Calculate the expected cost of not ordering q units
+    cost_no_q = 2.05 * (net + 1) + 4 if net > 0 else 2.05 * net + 4 + 1 * net
+
+    # Calculate the expected cost of ordering q units with a positive net stock
+    cost_positive_net = 2.05 * (q + 1) + 4 if q > 0 and net > 0 else 2.05 * q + 4 + 1 * net
+
+    # Calculate the expected cost of ordering q units with a positive net stock and a positive stock
+    cost_positive_stock = 2.05 * (q + 1) + 4 if q > 0 and s > 0 else 2.05 * q + 4 + 1 * net
+
+    # Calculate the expected",256,True,B22
+Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-4,pseudocode,7,7,"```plaintext
+FUNCTION decide_q(current_stock, arrivals, forecasts)
+    FOR EACH period IN range(1, 6)
+        IF current_stock < 0 THEN
+            RETURN 0  // If negative stock, order nothing
+        END IF
+        FORECAST = FORECASTS[period]
+        ARRIVAL = ARRIVALS[period]
+        CAPACITY = CAPACITIES[period]
+        
+        NET_STOCK = current_stock + ARRIVAL + DECIDE_Q(current_stock + ARRIVAL, ARRIVALS, FORECASTS)
+        
+        UNMET_DEMAND = MAX(0, NET_STOCK - (FORECAST - 1))
+        
+        ORDER_QUANTITY = MIN(CAPACITY, 24 - NET_STOCK - UNMET_DEMAND)
+        
+        COST = 2.05 * ORDER_QUANTITY + CASE WHEN ORDER_QUANTITY > 0 THEN 4 ELSE 0 END
+        
+        IF UNMET_DEMAND > 0 THEN
+            COST += 11 * UNMET_DEMAND
+        END IF
+        
+        RETURN ORDER_QUANTITY
+END FUNCTION
+```
+
+This pseudocode outlines the decision-making process for determining the optimal quantity `q` to order in each period based on the current stock level, incoming arrivals, and forecasted demands",256,True,B23
+HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-2,pseudocode,11,11,"```python
+def decide_q(current_stock, current_period, current_forecast, current_demand, capacity, arrivals, net_stock):
+    # Calculate the forecast for the current period
+    forecast = current_forecast + current_demand
+    
+    # Calculate the net stock after the current period
+    net_stock += current_demand
+    
+    # Calculate the cost of ordering q units
+    cost = 1.35 * q + (4 if q > 0 else 0) + (0.6 * abs(net_stock))
+    
+    # Check if the net stock is negative
+    if net_stock < 0:
+        # If so, order the maximum possible quantity
+        q = min(capacity, 24 - net_stock - arrivals)
+    else:
+        # Otherwise, order the minimum possible quantity
+        q = min(capacity, 24 - net_stock)
+    
+    return q
+```",191,False,B24
+Qwen/Qwen2.5-0.5B-Instruct,production_backlog-2,open,10,10,"To manage the production backlog efficiently, we need to determine the optimal order quantity (q) for each period while considering both the demand and the unmet demand. Here's a step-by-step procedure:
+
+1. **Calculate Demand**: Given forecasts and arrival rates, calculate the demand for each period.
+
+   - Period 1: Forecast = 5, Arrival rate = 0, Demand = 5 - 2 = 3
+   - Period 2: Forecast = 4, Arrival rate = 0, Demand = 4 - 2 = 2
+   - Period 3: Forecast = 7, Arrival rate = 0, Demand = 7 - 2 = 5
+   - Period 4: Forecast = 5, Arrival rate = 0, Demand = 5 - 2 = 3
+   - Period 5: Forecast = 8, Arrival rate = 0, Demand = 8 - 2 = 6
+
+2. **Determine Optimal Order Quantity (q)**:
+   
+   We will use a linear programming approach to find the optimal value of q that minimizes the expected total cost. The objective function is the sum of the expected total cost, which includes ordering costs and shortage costs.
+
+",256,True,B25
+HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-4,pseudocode,23,23,"```python
+def decide_q(s, arrivals, capacity, forecast, net):
+    # Calculate the expected cost of ordering q units
+    expected_cost = 2.05 * (q + 1) + 4 * (q > 0) + (net + q) * (1 if net > 0 else 0) + 11 * (abs(net) > 0)
+    
+    # Check if the forecast is within the capacity
+    if capacity - forecast > 0:
+        expected_cost += capacity * 4
+    
+    # Calculate the expected cost of not ordering q units
+    expected_cost_no_q = 2.05 * (s + arrivals + capacity - net)
+    
+    # Return the optimal q value
+    return min(expected_cost, expected_cost_no_q)
+```",175,False,B26
+Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-4,open,22,22,"To manage returnable packaging over 6 periods, start with zero stock (s=0). For each period:
+
+1. **Observe Current Stock**: Calculate the current stock \( s \).
+
+2. **Forecast Demand**: Use the given forecasts for that period.
+
+3. **Determine Arrival Quantity**: 
+   - Compute the arrival quantity \( q \) as follows:
+     - If \( q < \min(\text{capacity}, 24 - s - \text{arrivals}) \), set \( q \) to this minimum value.
+     - Otherwise, set \( q \) to 0.
+
+4. **Net Stock Calculation**:
+   - Calculate the net stock: \( \text{Net\_stock} = s + \text{arrivals} + q - \text{demand} \).
+
+5. **Unmet Demand Handling**:
+   - If unmet demand (\( \text{Net\_stock} < 0 \)), adjust the stock to ensure it meets demand without lossing units.
+   - The adjusted stock will be \( \max(0, \text{Net\_stock}) \).
+
+6. **Cost Calculation**:
+   - Cost components include ordering cost (2.05 per unit ordered), penalty for",256,True,B27
+Qwen/Qwen2.5-0.5B-Instruct,production_backlog-1,pseudocode,9,9,"```pseudocode
+function calculateExpectedCost(currentStock, arrivalPeriods, capacity, forecasts):
+    # Initialize variables
+    totalCost = 0
+    maxNetStock = 0
+    
+    # Iterate through each period
+    for i in range(len(arrivalPeriods)):
+        # Calculate current net stock
+        currentNetStock = (currentStock + arrivalPeriods[i] - 1) * forecasts[i]
+        
+        # Check if this period's demand matches the forecasted demand
+        if currentNetStock == forecasts[i]:
+            # If yes, check if it's the first period
+            if i == 0:
+                # Calculate the cost for this period
+                costForFirstPeriod = 1 + 2 + 0.4 * (maxNetStock > 0)
+            else:
+                # Calculate the cost for this period
+                costForThisPeriod = 1 + 2 + 0.4 * (maxNetStock > 0) + 5
+        else:
+            # Calculate the cost for this period
+            costForThisPeriod = 1 + 2 + 0.4 * (maxNetStock > 0) + 5
+        
+        # Update the maximum net stock
+       ",256,True,B28
+HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-2,open,2,2,"To choose q in any period and stock level, the manager should follow these steps:
+
+1. Calculate the net stock: net = s + arrivals + q - demand.
+2. Determine the forecast: if the forecast is 0, choose q randomly from 0 to min(capacity, 24-s-arrivals). If the forecast is not 0, choose q from the forecast minus 2, the forecast, or the forecast plus 2, with equal probabilities.
+3. Calculate the cost: cost = 1.35 * q + 4 if q > 0, plus 0.6 * positive net stock and 7 * short net stock.
+4. Choose q: if cost is less than or equal to 0, choose q = 0. Otherwise, choose q to minimize the expected total cost.
+5. Update stock level: stock level = max(0, net).
+
+This procedure ensures the manager makes the best decision for each period, balancing the cost of ordering with the need to meet demand and maintain a stable stock level.",225,False,B29
+Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-3,open,4,4,"To manage retail inventory over 6 periods, start with an initial stock of 4 units. For each period:
+
+1. **Observe Current Stock (s)**: Note the current stock level after considering all previous periods' changes.
+
+2. **Forecast Demand**: Use the given forecasts for that period to determine the potential demand based on historical patterns.
+
+3. **Determine Arrival Quantity (q)**:
+   - Calculate the minimum capacity available for ordering, which is `min(capacity, 24 - s - arrivals)` where `capacity` is the maximum number of units you can order without exceeding your storage limit.
+   - Since arrivals are zero, this simplifies to `min(capacity, 24 - s)`.
+
+4. **Ordering Decision**:
+   - If `q > 0`, calculate the cost associated with ordering `q` units.
+     - Cost of ordering: `1.7 * q`
+     - Additional cost if `q > 0`: `0.8 * q`
+   - If `q <= 0`, no additional cost applies.
+
+5. **Net Stock Calculation**:
+   - Compute the net stock change using the formula: `net_stock_change = s + arrivals + q - demand`.
+   - Adjust",256,True,B30
+Qwen/Qwen2.5-1.5B-Instruct,production_backlog-1,pseudocode,9,9,"```plaintext
+FUNCTION decide_q(current_stock: INTEGER, arrivals: ARRAY[0..5], capacities: ARRAY[0..5], forecasts: ARRAY[0..5])
+VAR
+    max_cost: REAL;
+    best_q: INTEGER;
+BEGIN
+    FOR q FROM 0 TO MIN(capacities[current_period], 24 - current_stock - SUM(arrivals))
+        DO
+            net_stock := current_stock + SUM(arrivals) + q - FORECASTS[current_period]
+            unmet_demand := ABS(net_stock)
+            cost := 1 * q + 2 * (q > 0) + 0.4 * UNMET_DEMAND + 5 * (UNMET_DEMAND < 0)
+            IF cost > max_cost THEN
+                max_cost := cost
+                best_q := q
+            ENDIF
+        ENDFOR
+    RETURN best_q
+END FUNCTION
+```
+
+This pseudocode outlines the decision-making process for choosing `q` in each period based on the current stock level, incoming arrivals, available capacity, and forecasted demand. It iterates through possible values of `q`, calculates the resulting net stock, unmet demand, and associated costs, then selects the value of `q` that minimizes",256,True,B31
+Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-3,open,4,4,"To minimize the expected total cost for managing retail inventory over 6 periods, we need to carefully consider the costs associated with different choices of `q` (quantity). The key factors include:
+
+1. **Net Stock**: This represents the difference between the current stock (`s`) and the forecasted value (`forecast`). It's calculated as `net_stock = s + arrivals + q - demand`.
+
+2. **Unmet Demand**: This is the number of units that were not sold but remain unsold.
+
+3. **Costs**:
+   - **Order Cost**: 1.7 per unit ordered.
+   - **Shortage Cost**: 9 per unit short.
+   - **Total Cost**: Expected Total Cost = Order Cost + Shortage Cost + (Quantity * Cost per Unit).
+
+Given the constraints and forecasts, let’s analyze the possible values of `q`:
+
+### Case Analysis
+
+#### Case 1: `q <= 0`
+If `q` is less than or equal to zero, there will be no unmet demand, and thus no shortage cost. Therefore, the cost simplifies to:
+\[ \text{Expected Total Cost} = 1.7 \times q \]
+
+Since `q` must be non-negative, this case does not",256,True,B32
+HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-3,pseudocode,5,5,"```python
+def decide_q(s, arrivals, capacity, forecast, demand):
+    # Calculate net stock
+    net = s + arrivals + q - demand
+    
+    # Calculate cost for ordering q units
+    cost = 1.7 * q + (q > 0) * 1.7 + (net > 0) * 0.8 + (net < 0) * 9
+    
+    # Check if order is feasible
+    if cost > 12:
+        return 0
+    
+    # Return optimal q
+    return cost
+```",113,False,B33
+HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-2,open,18,18,"To choose q in any period and stock level, the manager should follow these steps:
+
+1. Calculate the net stock: s + arrivals + q - demand.
+2. Determine the forecast: if the forecast is 0, use demand; if demand is 0, use the forecast; otherwise, use the forecast.
+3. Calculate the cost of ordering q units: 1.35 + (4 if q>0) + (0.6 if net>0) + (7 if net<0).
+4. If the cost is greater than 10, set q to 0.
+5. Otherwise, set q to the minimum of 0 and the calculated cost.
+6. If q is greater than 0, set stock level to max(0, net).
+
+By following these steps, the manager can choose q in any period and stock level to minimize expected total cost.",190,False,B34
+Qwen/Qwen2.5-1.5B-Instruct,production_backlog-4,pseudocode,15,15,"```plaintext
+FUNCTION decide_q(current_stock: INTEGER, current_period: INTEGER, arrivals: ARRAY[0..5], capacities: ARRAY[0..5], forecasts: ARRAY[0..5])
+VAR
+    max_cost: REAL;
+    best_q: INTEGER;
+BEGIN
+    FOR q FROM 0 TO MIN(capacities[current_period], 24 - current_stock - SUM(arrivals))
+        DO
+            NET_STOCK := current_stock + SUM(arrivals) + q - FORECASTS[current_period]
+            UNMET_DEMAND := ABS(NET_STOCK)
+            COST := 2.05 * (q > 0) + 4 * (q > 0) + 1 * UNMET_DEMAND + 11 * (UNMET_DEMAND < 0)
+            IF COST > max_cost THEN
+                max_cost := COST
+                best_q := q
+            END_IF
+        ENDFOR
+    RETURN best_q
+END FUNCTION
+```
+
+This pseudocode outlines the decision-making process for determining the optimal quantity `q` to order in each period based on the current stock level, the number of arrivals, available capacities, and historical forecasts. It iterates through possible values of `q`, calculates the resulting net stock",256,True,B35
+Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-1,open,16,16,"To manage returnable packaging over 6 periods, start with stock \( s_0 = 2 \). For each period:
+
+1. **Observe Current Stock**: Calculate the current stock \( s_t \).
+
+2. **Forecast Demand**: Use the given forecasts for that period: \( F_t \).
+
+3. **Determine Arrival Quantity**: The arrivals are known as \( A_t \).
+
+4. **Net Stock Calculation**:
+   \[
+   \text{Net Stock} = s_t + A_t + q_t - D_t
+   \]
+   where \( q_t \) is chosen such that \( 0 \leq q_t \leq \min(\text{capacity}_t, 24 - s_t - A_t) \).
+
+5. **Compute Unmet Demand**:
+   \[
+   \text{Unmet Demand} = \max(0, \text{Net Stock})
+   \]
+
+6. **Cost Calculation**:
+   - Cost of ordering: \( 1 \times \text{Quantity Ordered} \)
+   - Cost of excess inventory: \( 2 \times (\text{Excess Inventory}) \)
+   - Cost of shortage: \( 0.4 \times \text{Short",256,True,B36
+HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-2,open,10,10,"To choose q in any period and stock level, the manager should follow these steps:
+
+1. Calculate the net stock: net = s + arrivals + q - demand.
+2. Determine the forecast: forecast = 5, 4, 7, 5, 8, 8.
+3. Calculate the cost of ordering q units: cost = 1.35 + (4 if q>0) + (0.6 if net>0) + (7 if net<0).
+4. Choose q: if cost > 10.5, choose q = 0; otherwise, choose q = min(capacity, 24-s-arrivals).
+
+This procedure ensures that the manager minimizes the expected total cost by balancing the cost of ordering against the potential for backlogging and meeting demand.",174,False,B37
+HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-4,open,14,14,"To choose q in any period and stock level, the manager should follow these steps:
+
+1. Calculate the net stock: net = s + arrivals + q - demand.
+2. Determine the forecast value: forecast = random choice from [4, 3, 9, 10, 3, 3].
+3. Calculate the cost of ordering q units: cost = 2.05 if q>0, plus 4 if q>0, plus 1 per positive unit of net stock and 11 per unit short.
+4. If cost > 11, set q = 0.
+5. Otherwise, set q = min(capacity, 24-s-arrivals) if q>0, or set q = 0 otherwise.
+6. Compute the expected total cost: expected cost = (probability of demand = forecast) * cost + (probability of demand = forecast + 1) * cost + (probability of demand = forecast - 1) * cost.
+7. Choose q to minimize the expected total cost.",225,False,B38
+HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-1,pseudocode,1,1,"```python
+def decide_q(s, arrivals, capacity, forecast, net):
+    # Calculate the expected cost of ordering q units
+    cost = 1 * q + 2 * max(0, q) + 0.4 * max(0, net) + 5 * abs(net)
+    
+    # Calculate the expected cost of not ordering q units
+    cost_no_q = 1 * (24 - s - arrivals) + 2 * max(0, 24 - s - arrivals - q)
+    
+    # Calculate the expected cost of ordering q units given the forecast
+    cost_given_forecast = 1 * q + 2 * max(0, q) + 0.4 * max(0, net - forecast) + 5 * abs(net - forecast)
+    
+    # Calculate the expected cost of not ordering q units given the forecast
+    cost_no_q_given_forecast = 1 * (24 - s - arrivals - forecast) + 2 * max(0, 24 - s - arrivals - forecast - q)
+    
+    # Calculate the expected cost of ordering q units given the current stock and problem data
+    cost_given_stock = 1",256,True,B39
+Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-4,open,6,6,"To manage retail inventory over 6 periods, start with an initial stock of 6 units. For each period:
+
+1. **Observe Current Stock (s)**: Note the current stock level after considering all previous orders and arrivals.
+
+2. **Forecast Demand**: Use the provided forecasts for that period to determine the potential demand range.
+
+3. **Determine Arrival Quantity**: Since no specific arrival quantities are given, assume they are zero for simplicity unless otherwise specified.
+
+4. **Choose Order Quantity (q)**:
+   - Calculate the minimum order quantity required based on the capacity constraints and the difference between the current stock and the sum of arrivals and forecasted demand.
+   - Ensure \( q \leq \min(\text{capacity}, 24 - s - \text{arrivals})\).
+
+5. **Net Stock Calculation**:
+   - Compute the net stock using the formula: 
+     \[
+     \text{Net Stock} = s + \text{arrivals} + q - \text{demand}
+     \]
+   - Adjust for unmet demand as follows:
+     \[
+     \text{Unmet Demand} = \max(0, \text{Net Stock})
+     \]
+
+6. **Cost Calculation**:
+   -",256,True,B40
+Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-1,open,16,16,"To minimize the expected total cost for managing returnable packaging over 6 periods, we need to carefully consider the constraints and the nature of the demand and returns. Here's a step-by-step approach:
+
+### Step 1: Understand the Problem
+We have:
+- **Stock**: Starting at 2 units.
+- **Arrivals**: [3, 0, 3, 1, 1, 1] (forecasted values).
+- **Capacities**: [9, 8, 9, 9, 9, 10].
+- **Demands**: Forecasted values.
+
+### Step 2: Calculate Initial Stock
+Since there are no demands yet, the initial stock is:
+\[ \text{Initial Stock} = 2 \]
+
+### Step 3: Determine Available Capacity
+The available capacity after the first period is:
+\[ \text{Available Capacity} = 9 + 8 + 9 + 9 + 9 + 10 = 51 \]
+
+### Step 4: Calculate Expected Demand for Each Period
+Given that forecasts are [6, 4, 7, 8, 5, 4], the expected demand for each period is calculated as follows:
+- First period:",256,True,B41
+Qwen/Qwen2.5-0.5B-Instruct,production_backlog-1,open,8,8,"To manage the production backlog efficiently, we need to determine the optimal order quantity (q) for each period while considering both the demand and the unmet demand. Here's a step-by-step procedure:
+
+1. **Calculate the Expected Demand**: The expected demand for each period is calculated as follows:
+   - For each arrival: \( \text{Expected Demand} = \frac{\text{Forecast}}{2} \)
+   - For each demand: \( \text{Expected Demand} = \frac{\text{Forecast} + 1}{2} \)
+
+2. **Determine the Net Stock**: The net stock after accounting for demand and unmet demand is given by:
+   \[
+   \text{Net Stock} = s + \text{Arrivals} + q - d
+   \]
+   where \( s \) is the initial stock, \( \text{Arrivals} \) is the number of arrivals, \( q \) is the chosen quantity, and \( d \) is the unmet demand.
+
+3. **Compute the Cost**: The cost depends on whether the net stock changes from negative to non-negative or vice versa. If it changes from negative to non-negative, the cost is 1 per unit ordered plus 2",256,True,B42
+Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-1,pseudocode,17,17,"```plaintext
+function decide_q(current_stock, forecasts, arrivals):
+    capacity = [9, 8, 9, 9, 9, 10]
+    periods = 6
+
+    for t in range(periods):
+        # Calculate net stock change
+        net_change = current_stock + arrivals[t] + decide_q(current_stock, forecasts, arrivals)
+        
+        # Determine order quantity (q)
+        q = choose_quantity(net_change, forecasts[t])
+        
+        # Calculate total cost
+        total_cost = calculate_total_cost(q, forecasts[t], arrivals[t], current_stock, net_change)
+        
+        # Return the chosen quantity
+        return q
+
+def choose_quantity(net_change, forecast):
+    # Implement logic to choose q based on net_change and forecast
+    pass
+
+def calculate_total_cost(q, forecast, arrival, current_stock, net_change):
+    # Implement logic to calculate total cost including ordering, holding, shortage penalties
+    pass
+```
+
+This pseudocode outlines the core logic without detailed implementation specifics, focusing on the decision-making process and cost calculation within the constraints provided.",224,False,B43
+Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-3,open,20,20,"To minimize the expected total cost for returningable packaging over 6 periods, we need to carefully select the optimal quantity \( q \) that balances the expected cost of ordering and maintaining stock levels against the expected cost of unmet demand.
+
+Here's a step-by-step approach:
+
+### Step 1: Calculate Expected Costs
+
+#### Cost of Ordering:
+The cost of ordering depends on the number of units needed to meet demand. We will calculate this based on the forecasts provided.
+
+- **Forecast**: [8, 5, 8, 6, 4, 5]
+- **Net Stock**: \( s + \text{Arrivals} + q - d \)
+- **Cost of Ordering** (assuming no shortage): \( \frac{\text{Net Stock}}{q} \times 1.7 \)
+
+#### Cost of Maintaining Stock:
+We need to consider the probability distribution of demand and the corresponding stock levels.
+
+- **Demand Distribution**: [0, 1, 2, 0, 3, 1] → [0, 1, 2, 0, 3, 1]
+- **Stock Levels**: [2, 3, 4, 2, 5, 3] → [",256,True,B44
+Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-2,open,2,2,"To minimize the expected total cost for managing retail inventory over 6 periods, we need to carefully consider the costs associated with different choices of `q` (quantity). The key factors include:
+
+1. **Net Stock**: This represents the difference between the current stock (`s`) and the forecasted value (`forecast`). It's calculated as `net_stock = s + arrivals + q - demand`.
+
+2. **Unmet Demand**: This is the number of units that were not sold but remain unsold.
+
+3. **Costs**:
+   - **Order Cost**: 1.35 per unit ordered.
+   - **Shortage Cost**: 7 per unit short.
+   - **Total Cost**: Expected Total Cost = Order Cost + Shortage Cost + (Quantity * Cost per Unit).
+
+Given the constraints and forecasts, let's analyze the possible values of `q`:
+
+### Case Analysis
+
+#### Case 1: `q <= 0`
+If `q` is less than or equal to zero, there will be no unmet demand, and the stock will stay constant throughout the period. Therefore, the cost would be zero since there's no shortage.
+
+#### Case 2: `q > 0`
+For `q > 0`, we need to",256,True,B45
+HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-3,pseudocode,13,13,"```python
+def decide_q(current_stock, current_period, current_forecast, current_demand, capacity, arrivals, net_stock):
+    # Calculate the forecast value
+    forecast_value = current_forecast + current_demand
+
+    # Calculate the cost of ordering q units
+    cost_ordering = 1.7 * q + (2 if q > 0 else 0) + (0.8 * abs(net_stock))
+
+    # Calculate the cost of backlogging
+    cost_backlog = 9 * abs(net_stock)
+
+    # Calculate the expected cost
+    expected_cost = cost_ordering + cost_backlog
+
+    # Check if the forecast value is within the capacity
+    if forecast_value > capacity:
+        return 0  # No order if forecast exceeds capacity
+
+    # Calculate the expected cost of backlogging
+    if net_stock < 0:
+        expected_cost_backlog = 0
+    else:
+        expected_cost_backlog = 9 * abs(net_stock)
+
+    # Return the minimum expected cost
+    return min(expected_cost, expected_cost_backlog)
+```",241,False,B46
+Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-4,pseudocode,23,23,"```pseudocode
+function calculateExpectedTotalCost(currentStock, arrivalPeriods, forecasts, capacities, q):
+    # Initialize variables
+    totalCost = 0
+    totalOrders = 0
+    
+    # Calculate the number of orders in each period
+    for i in range(len(arrivalPeriods)):
+        totalOrders += arrivalPeriods[i]
+    
+    # Calculate the total capacity used
+    totalCapacityUsed = sum(capacities)
+    
+    # Iterate over possible quantities
+    for q in range(min(totalOrders, totalCapacityUsed), min(capacity, 24 - totalOrders - totalCapacityUsed) + 1):
+        # Calculate the net stock after each order
+        netStock = currentStock + arrivalPeriods[-q] - (currentStock + arrivalPeriods[-q] > 0 ? currentStock + arrivalPeriods[-q] : 0)
+        
+        # Check if this quantity can be achieved within the remaining time
+        if netStock <= 0:
+            break
+        
+        # Calculate the cost based on the available resources
+        cost = 2.05 * q + 4 if q > 0 else 0
+        totalCost += cost
+        
+        # Update the total orders
+       ",256,True,B47
+Qwen/Qwen2.5-1.5B-Instruct,production_backlog-1,open,8,8,"To manage production backlog over 6 periods, start with zero stock (s=0). For each period:
+
+1. Observe current stock \( s \).
+2. Calculate the number of units arriving: \( \text{arrivals} = [0, 0, 0, 0, 0, 0] \).
+3. Determine the available capacity for ordering: \( \text{capacity} = [8, 9, 9, 5, 6, 7] \).
+4. Compute the maximum orderable quantity \( q \): 
+   \[
+   q = \min(\text{capacity}, 24 - s - \sum_{i=1}^{n} \text{arrivals})
+   \]
+   where \( n \) is the number of periods.
+
+5. Randomly select \( q \) as an integer between 0 and \( q \).
+
+6. Place the order:
+   \[
+   \text{net\_stock} = s + \sum_{i=1}^{n} \text{arrivals}_i + q - (\text{forecast}_i - 1)
+   \]
+
+7. If the net stock becomes negative, unmet demand is added to",256,True,B48
+HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-3,pseudocode,21,21,"```python
+def decide_q(current_stock, current_arrivals, current_forecast, current_net):
+    # Calculate the expected cost of ordering q units
+    expected_cost = 1.7 * (q + 2 * (q > 0)) + 0.8 * current_net
+
+    # Calculate the expected cost of not ordering q units
+    not_ordering_cost = 1.7 * (2 * (current_net > 0)) + 0.8 * current_net
+
+    # Calculate the expected cost of ordering q units and meeting demand
+    meet_demand_cost = 1.7 * (2 * (current_net > 0)) + 0.8 * current_net
+
+    # Calculate the expected cost of ordering q units and not meeting demand
+    not_meet_demand_cost = 1.7 * (2 * (current_net > 0)) + 0.8 * current_net
+
+    # Calculate the expected cost of ordering q units and meeting demand with a surplus
+    surplus_cost = 1.7 * (2 * (current_net > 0)) + 0.8 * current_net
+
+    # Calculate the expected cost",256,True,B49
+Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-4,open,22,22,"To minimize the expected total cost for returningable packaging over 6 periods, we need to carefully select the optimal quantity \( q \) that balances the expected cost of ordering and maintaining stock levels against the expected cost of unmet demand.
+
+Here's a step-by-step approach:
+
+### Step 1: Calculate Expected Costs
+
+#### Cost of Ordering:
+The cost of ordering depends on the number of units needed to meet demand. We will calculate this based on the forecasts and the available capacity.
+
+#### Cost of Maintaining Stock:
+The cost of maintaining stock depends on the actual stock levels and the demand. We will also consider the expected demand and the probability distribution of demand.
+
+### Step 2: Determine Optimal Order Quantity (Q)
+
+We start by calculating the expected cost of ordering and maintaining stock for different values of \( q \).
+
+#### Expected Cost Calculation:
+For each value of \( q \), we calculate the expected cost of ordering and maintaining stock using the given formulas.
+
+#### Example Calculation:
+Let's assume the following data for simplicity:
+- Forecast: 6
+- Actual Demand: 7
+- Capacity: 11
+- Arrival: 3
+- Arrivals: 2
+- Unmet Demand: 1
+- Net Stock: 9
+
+Using",256,True,B50
+HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-1,pseudocode,9,9,"```python
+def decide_q(s, arrivals, capacity, forecast, net):
+    # Calculate the expected cost of ordering q units
+    expected_cost = 1 * q + 2 * (q > 0) + 0.4 * abs(net) + 5 * abs(net)
+    
+    # Calculate the expected cost of not ordering q units
+    not_expected_cost = 1 * (capacity - s - arrivals) + 2 * (capacity - s - arrivals)
+    
+    # Calculate the expected cost of ordering q units given the forecast
+    forecast_cost = 1 * forecast + 2 * (forecast > 0) + 0.4 * abs(net - forecast) + 5 * abs(net - forecast)
+    
+    # Calculate the expected cost of not ordering q units given the forecast
+    forecast_not_expected_cost = 1 * (capacity - s - arrivals - forecast) + 2 * (capacity - s - arrivals - forecast)
+    
+    # Calculate the expected cost of ordering q units given the net stock
+    net_cost = 1 * net + 2 * (net > 0) + 0.4 * abs(net - net) + 5 *",256,True,B51
+Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-3,pseudocode,21,21,"```pseudocode
+function calculateExpectedCost(currentStock, currentArrival, forecasts, capacities, q):
+    # Initialize variables
+    totalCost = 0
+    unmetDemand = 0
+    
+    # Calculate the number of periods left
+    remainingPeriods = (currentStock + currentArrival - 1) // capacity
+    
+    # Iterate through each period
+    for i in range(remainingPeriods):
+        # Determine the arrival time based on the forecast
+        arrivalTime = currentArrival + i * forecast[i]
+        
+        # Check if there's enough stock at this point
+        if currentStock >= arrivalTime:
+            # If not, check if it's within the available capacity
+            if currentStock <= capacity:
+                # Calculate the cost for this period
+                cost = 1.7 * (arrivalTime - currentStock) + 2 if arrivalTime > currentStock else 0
+                # Update the stock after the period
+                currentStock += arrivalTime - currentStock
+                # Add the cost to the total cost
+                totalCost += cost
+                # Check if there's any unmet demand
+                if unmetDemand < 0:
+                    unmetDemand = 0
+                else:
+",256,True,B52
+HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-1,open,0,0,"To choose q in any period, the manager should follow these steps:
+
+1. Calculate the net stock: net = s + arrivals + q - demand.
+2. Determine the forecast value: forecast = forecast value from the table.
+3. Calculate the cost of ordering q units: cost = 1 + 2*min(0,q) + 0.4*abs(net).
+4. Choose q: if cost > 5, choose q = 0; otherwise, choose q = min(capacity, 24 - s - arrivals - cost).
+5. Update stock level: stock = max(0, net).
+
+This procedure ensures that the manager minimizes expected total cost by balancing the cost of ordering with the potential loss of stock due to demand.",163,False,B53
+Qwen/Qwen2.5-0.5B-Instruct,production_backlog-4,open,14,14,"To manage the production backlog efficiently, we need to determine the optimal order quantity (q) for each period while considering both the demand and the unmet demand. Here's a step-by-step procedure:
+
+1. **Calculate Demand**: Given forecasts and arrival rates, calculate the demand for each period.
+
+   - Period 1: Forecast = 4, Arrival rate = 6, Demand = 4 - 1 = 3
+   - Period 2: Forecast = 3, Arrival rate = 9, Demand = 3 - 1 = 2
+   - Period 3: Forecast = 9, Arrival rate = 8, Demand = 9 - 1 = 8
+   - Period 4: Forecast = 10, Arrival rate = 5, Demand = 10 - 1 = 9
+   - Period 5: Forecast = 3, Arrival rate = 9, Demand = 3 - 1 = 2
+   - Period 6: Forecast = 3, Arrival rate = 9, Demand = 3 - 1 = 2
+
+2. **Determine Optimal Order Quantity (q)**:
+   
+   We will use a dynamic programming approach to find the optimal order",256,True,B54
+Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-1,open,0,0,"To manage retail inventory over 6 periods, start with stock \( s_0 = 2 \). For each period:
+
+1. **Observe Current Stock**: Calculate \( s_t = s_{t-1} + \text{arrivals}_t \).
+
+2. **Forecast Demand**: Use the given forecasts for that period: \( f_t = [6, 6, 6, 5, 4, 4] \).
+
+3. **Determine Arrival Quantity**: Since arrivals are zero, the arrival quantity \( q_t \) is chosen such that:
+   \[
+   q_t = \min(\text{capacity}_t, 24 - s_t - \sum_{i=1}^{t-1} \text{arrivals}_i)
+   \]
+   This ensures \( q_t \leq \text{capacity}_t \) and does not exceed the available stock.
+
+4. **Net Stock Calculation**: Compute the net stock after adding arrivals and subtracting the order quantity:
+   \[
+   \text{net}_{t+1} = s_t + \text{arrivals}_{t+1} + q_t - (f_t - 1)
+   \]
+
+5. **Cost Calculation",256,True,B55
+HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-1,pseudocode,17,17,"```python
+def decide_q(s, arrivals, q, capacity, forecast, net):
+    # Calculate the expected cost of ordering q units
+    cost = 1 * q + 2 * max(0, q - capacity) + 0.4 * min(0, net - q) + 5 * abs(net - q)
+    
+    # Calculate the expected cost of not ordering q units
+    not_cost = 1 * (q + capacity) + 2 * max(0, capacity - q) + 0.4 * min(0, net + capacity - q) + 5 * abs(net + capacity - q)
+    
+    # Calculate the expected cost of ordering q units with a positive net stock
+    pos_cost = 1 * (q + capacity) + 2 * max(0, capacity - q) + 0.4 * min(0, net + capacity - q) + 5 * abs(net + capacity - q)
+    
+    # Calculate the expected cost of ordering q units with a negative net stock
+    neg_cost = 1 * (q + capacity) + 2 * max(0, capacity - q) + 0.4 * min(0, net",256,True,B56
+Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-4,open,6,6,"To minimize the expected total cost for managing retail inventory over 6 periods, we need to carefully consider the costs associated with different choices of `q` (quantity). The key factors include:
+
+1. **Net Stock**: This represents the difference between the current stock (`s`) and the forecasted value (`forecast`). It's calculated as `net_stock = s + arrivals + q - demand`.
+
+2. **Unmet Demand**: This is the number of units that were not sold but remain unsold.
+
+3. **Costs**:
+   - **Order Cost**: Costs 2.05 per unit ordered.
+   - **Shortage Cost**: Costs 1 per unit of negative stock (`shortage_cost = -q`), which is equivalent to 11 per unit of negative net stock (`shortage_cost = -net_stock`).
+
+Given these considerations, the optimal choice of `q` should be such that it minimizes both the unmet demand and the shortage cost while maximizing the net stock. Here’s a concrete procedure to determine `q`:
+
+### Procedure
+
+1. **Calculate Net Stock**: For each period, calculate the net stock using the formula provided above.
+   
+2. **Determine Unmet Demand**: Calculate the number of units that were",256,True,B57
+Qwen/Qwen2.5-1.5B-Instruct,production_backlog-2,open,10,10,"To manage production backlog over 6 periods, start with stock \( s_0 = 5 \). For each period:
+
+1. **Observe Current Stock**: Calculate \( s_t = s_{t-1} + \text{arrivals}_t \).
+
+2. **Forecast Demand**: Use the given forecasts for that period: \( f_t \).
+
+3. **Determine Arrival Quantity**: Since arrivals are independent and identically distributed (i.i.d.) with mean zero, calculate the arrival quantity as:
+   \[
+   q_t = \begin{cases}
+   0 & \text{with probability } \frac{1}{3}, \\
+   \min(\text{capacity}_t, 24 - s_t - \text{arrivals}_t) & \text{with probability } \frac{1}{3}, \\
+   \min(24 - s_t - \text{arrivals}_t, \text{capacity}_t) & \text{with probability } \frac{1}{3}.
+   \end{cases}
+   \]
+
+4. **Net Stock Calculation**: Compute the net stock after ordering and considering demand:
+   \[
+   \text{net\_stock}_{t+1} = s",256,True,B58
+Qwen/Qwen2.5-1.5B-Instruct,production_backlog-4,open,14,14,"To manage production backlog over 6 periods, start with stock \( s_0 = 1 \). For each period:
+
+1. **Observe Current Stock**: Calculate \( s_t = s_{t-1} + \text{arrivals}_t \).
+
+2. **Forecast Demand**: Use the given forecasts for that period: \( f_t \).
+
+3. **Determine Arrival Quantity**: Since arrivals are independent and identically distributed (i.i.d.) with mean zero, calculate the arrival quantity as:
+   \[
+   q_t = \begin{cases}
+   \min(\text{capacity}_t, 24 - s_t - \sum_{i=1}^{t-1} \text{arrivals}_i) & \text{with probability } \frac{1}{3}, \\
+   0 & \text{with probability } \frac{1}{3}, \\
+   \max(0, \text{forecast}_t - f_t) & \text{with probability } \frac{1}{3}.
+   \end{cases}
+   \]
+
+4. **Net Stock Calculation**: Compute the net stock after considering arrivals, order quantity, and demand:
+   \[
+   \text{net\_stock",256,True,B59
+HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-2,pseudocode,3,3,"```python
+def decide_q(s, arrivals, capacity, forecast, net):
+    # Calculate the expected cost of ordering q units
+    cost = 1.35 * (q + 4) + 0.6 * abs(net) + 7 * (min(0, net) if net > 0 else 0)
+    
+    # Calculate the expected cost of not ordering q units
+    not_cost = 1.35 * (min(0, s + arrivals + q - forecast) if s + arrivals + q - forecast > 0 else 0)
+    
+    # Calculate the expected cost of ordering q units given the current stock
+    expected_cost = cost + not_cost
+    
+    # Calculate the expected cost of not ordering q units given the current stock
+    not_expected_cost = 1.35 * (min(0, s + arrivals + q - forecast) if s + arrivals + q - forecast > 0 else 0)
+    
+    # Calculate the expected cost of ordering q units given the current stock and problem data
+    expected_cost_given_data = cost + not_cost
+    
+    # Calculate the expected cost of not ordering q units given the current stock and problem data
+    not_expected",256,True,B60
+Qwen/Qwen2.5-0.5B-Instruct,production_backlog-2,pseudocode,11,11,"```pseudocode
+function calculateExpectedCost(currentStock, arrivalQuantity, capacity, forecasts, q):
+    # Initialize variables
+    totalCost = 0
+    unmetDemand = 0
+    
+    # Calculate the number of periods required
+    numPeriods = ceil((currentStock + sum(arrivalQuantity)) / (capacity - forecasts))
+    
+    # Iterate through each period
+    for i in range(numPeriods):
+        # Determine the order quantity based on forecast
+        orderQuantity = max(0, min(q, min(capacity, 24 - currentStock - sum(arrivalQuantity))))
+        
+        # Update the current stock after ordering
+        currentStock += orderQuantity
+        
+        # Check if there's any unmet demand
+        if currentStock < 0:
+            unmetDemand += 1
+        
+        # Calculate the cost for this period
+        if orderQuantity > 0:
+            totalCost += 1.35 * orderQuantity + 4
+        else:
+            totalCost += 0.6 * orderQuantity
+        
+        # If the last period was unmet demand, add the cost of unmet demand
+        if unmetDemand > 0:
+            totalCost += unmetDemand * 7
+            
+",256,True,B61
+Qwen/Qwen2.5-1.5B-Instruct,production_backlog-3,open,12,12,"To manage production backlog over 6 periods, start with stock \( s_0 = 4 \). For each period:
+
+1. **Observe Current Stock**: Calculate the current stock \( s_t \).
+
+2. **Forecast Demand**: Use the given forecasts for that period: \( F_t \).
+
+3. **Determine Arrival Quantity**: Since no arrivals are known initially, assume zero arrivals until observed.
+
+4. **Choose Order Quantity (q)**:
+   - Compute the minimum order quantity required to avoid running out of capacity: 
+     \[
+     q_t = \min(\text{capacity}_t, 24 - s_t - \text{arrivals})
+     \]
+   - If \( q_t > 0 \), add this quantity to the current stock; otherwise, keep it as is.
+
+5. **Calculate Net Stock**:
+   - The net stock after ordering and considering demand is:
+     \[
+     \text{Net Stock} = s_t + \text{arrivals} + q_t - \text{demand}
+     \]
+
+6. **Compute Costs**:
+   - Cost of placing an order: \( 1.7 \times q_t \)
+   - Penalty for not meeting demand: \( 2 \",256,True,B62
+HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-4,open,6,6,"To choose q in any period and stock level, the manager should follow these steps:
+
+1. Calculate the net stock: net = s + arrivals + q - demand.
+2. Determine the forecast value: forecast_value = forecast if demand is the forecast, or demand if demand is not the forecast, or the forecast plus 1 if demand is the forecast plus 1, or the forecast minus 1 if demand is the forecast minus 1.
+3. Calculate the cost of ordering q units: cost = 2.05 if q > 0, plus 4 if q > 0, plus 1 per positive unit of net stock and 11 per unit short.
+4. If the cost is less than the forecast value, order q units. Otherwise, order 0 units.
+5. Update the stock level: stock = max(0, net).
+
+By following these steps, the manager can choose q in any period and stock level to minimize expected total cost.",207,False,B63
+Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-3,open,20,20,"To manage returnable packaging over 6 periods, start with stock \( s_0 = 2 \). For each period:
+
+1. **Observe Current Stock**: Calculate the current stock \( s_t \).
+
+2. **Forecast Demand**: Use the given forecasts for that period: \( F_t \).
+
+3. **Determine Arrival Quantity**: The arrivals are known as [0, 1, 2, 0, 3, 1].
+
+4. **Compute Net Stock**: 
+   \[
+   \text{Net Stock} = s_t + \text{Arrivals}_t + q_t - D_t
+   \]
+   where \( D_t \) is the actual demand (forecasted value minus 3, then plus or minus 3 with equal probability), and \( q_t \) is the chosen quantity.
+
+5. **Calculate Cost**:
+   - If \( q_t > 0 \): 
+     \[
+     \text{Cost} = 1.7q_t + 2 \quad (\text{if } q_t > 0)
+     \]
+   - If \( q_t = 0 \):
+     \[
+     \text{Cost} = 1.7 \times 0 +",256,True,B64
+Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-3,pseudocode,21,21,"```plaintext
+function decide_q(current_stock, forecasts, arrivals):
+    capacity = [11, 7, 10, 9, 10, 10]
+    periods = 6
+
+    for t in range(periods):
+        # Calculate net stock
+        net_stock = current_stock + arrivals[t] + decide_q(current_stock, forecasts, arrivals)
+
+        # Determine demand based on forecast
+        demand = (forecasts[t] - 3) * random() + forecasts[t] + 3
+
+        # Update stock
+        current_stock = max(0, net_stock)
+
+        # Cost calculation
+        order_cost = 1.7
+        penalty_cost = 2 if decide_q > 0 else 0
+        excess_cost = 0.8 * abs(decide_q)
+        shortage_cost = 9
+
+        # Total cost for this period
+        total_cost = order_cost + penalty_cost + excess_cost + shortage_cost
+
+        # Return the chosen quantity
+        return decide_q
+
+decide_q(current_stock, forecasts, arrivals)
+```
+
+This pseudocode outlines the decision-making process for choosing the quantity `q` at each period, considering the constraints and objectives provided. It iterates through each period",256,True,B65
+Qwen/Qwen2.5-1.5B-Instruct,production_backlog-2,pseudocode,11,11,"```plaintext
+FUNCTION decide_q(current_stock: INTEGER, current_period: INTEGER, arrivals: ARRAY[0..5], capacities: ARRAY[0..5], forecasts: ARRAY[0..5])
+VAR
+    max_cost: REAL;
+    best_q: INTEGER;
+BEGIN
+    FOR q FROM 0 TO MIN(capacities[current_period], 24 - current_stock - SUM(arrivals))
+        DO
+            NET_STOCK := current_stock + SUM(arrivals) + q - FORECASTS[current_period]
+            UNMET_DEMAND := ABS(NET_STOCK)
+            COST := 1.35 * (q > 0) + 4 * (q > 0 AND q < capacities[current_period]) + 0.6 * UNMET_DEMAND + 7 * MAX(UNMET_DEMAND, 0)
+            IF COST > max_cost THEN
+                max_cost := COST
+                best_q := q
+            END_IF
+        ENDFOR
+    RETURN best_q
+END FUNCTION
+```
+
+This pseudocode outlines the decision-making process for determining the optimal quantity `q` to order in each period based on the current stock level, the number of arrivals, available capacities, and historical forecasts. It iterates through possible values of",256,True,B66
+HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-3,open,20,20,"To choose q in any period and stock level, the manager should follow these steps:
+
+1. Calculate the net stock: s + arrivals + q - demand.
+2. Determine the forecast: if the forecast is 0, choose q randomly between 0 and min(capacity,24-s-arrivals). If the forecast is not 0, choose q randomly between 0 and min(capacity,24-s-arrivals) if the forecast is greater than the forecast, or between 0 and capacity if the forecast is less than the forecast.
+3. Calculate the cost: if q>0, add 1.7 to the cost. If the net stock is positive, add 0.8 to the cost. If the net stock is negative, add 9 to the cost.
+4. If the net stock is 0, set q to 0.
+5. If the net stock is greater than 0, set q to the difference between the capacity and the net stock.
+6. If the net stock is less than 0, set q to the difference between the capacity and the net stock.
+7. If the net stock is 0 and the forecast is 0, set q",256,True,B67
+Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-4,pseudocode,7,7,"```pseudocode
+# Initialize variables
+current_stock = 6
+periods = 6
+inventory_capacity = [7, 7, 10, 11, 9, 11]
+demand = [0, 0, 0, 0, 0, 0] # Demand in units
+forecast = [3, 8, 9, 7, 3, 8] # Forecast in units
+
+# Define functions
+def calculate_net(stock):
+    return stock + sum(demand)
+
+def calculate_cost(q):
+    if q > 0:
+        return 2 * (q - 1)
+    else:
+        return 0
+
+def calculate_total_cost():
+    return sum(calculate_cost(q) for q in range(min(periods, inventory_capacity[-1]) + 1))
+
+def calculate_expected_cost():
+    return calculate_total_cost() / len(inventory_capacity)
+
+# Main loop
+for period in range(1, periods + 1):
+    # Calculate current net stock
+    current_net = calculate_net(current_stock)
+    
+    # Check if there's enough capacity left
+    if current_net >= inventory_capacity[period - 1]:
+        # Allocate q units
+        available_for_demand",256,True,B68
+HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-4,open,22,22,"To choose q in any period and stock level, the manager should follow these steps:
+
+1. Calculate the net stock: net = s + arrivals + q - demand.
+2. Determine the forecast value: forecast_value = forecast if demand = forecast - 1, forecast if demand = forecast, or forecast + 1 if demand = forecast + 1.
+3. Calculate the cost of ordering q units: cost = 2.05 if q > 0, 4 if q > 0 and q > 0, or 4 + 1 if q > 0 and net > 0, or 11 if q > 0 and net < 0.
+4. Calculate the cost of stock: cost_stock = 2 if net > 0, 4 + 1 if net > 0 and stock < capacity, or 11 if net < 0.
+5. Compute the total cost: total_cost = cost + cost_stock.
+6. Choose q: q = min(capacity, max(0, net)).
+
+By following these steps, the manager can determine the optimal quantity q to order in any period and stock level, minimizing the expected total cost.",256,True,B69
+Qwen/Qwen2.5-1.5B-Instruct,production_backlog-3,pseudocode,13,13,"```plaintext
+FUNCTION decide_q(current_stock: INTEGER, current_period: INTEGER, arrivals: ARRAY[0..5], capacities: ARRAY[0..5], forecasts: ARRAY[0..5])
+VAR
+    max_cost: REAL;
+    best_q: INTEGER;
+BEGIN
+    FOR q FROM 0 TO MIN(capacities[current_period], 24 - current_stock - SUM(arrivals))
+        DO
+            NET_STOCK := current_stock + SUM(arrivals) + q - FORECASTS[current_period]
+            UNMET_DEMAND := ABS(NET_STOCK)
+            COST := 1.7 * (q > 0) + 0.8 * UNMET_DEMAND + 9 * MAX(UNMET_DEMAND, 0)
+            IF COST < max_cost THEN
+                max_cost := COST
+                best_q := q
+            ENDIF
+        ENDFOR
+    RETURN best_q
+END FUNCTION
+```
+
+This pseudocode outlines the decision-making process for determining the optimal quantity `q` to order in each period based on the current stock level, the number of arrivals, available capacities, and historical forecasts. It iterates through possible values of `q`, calculates the resulting net stock, unmet demand, and associated costs,",256,True,B70
+Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-2,open,2,2,"To manage retail inventory over 6 periods, start with stock \( s_0 = 3 \). For each period:
+
+1. **Observe Current Stock**: Calculate \( s_t = s_{t-1} + \text{arrivals}_t \).
+
+2. **Forecast Demand**: Use the given forecasts for that period: \( f_t = [8, 7, 5, 6, 4, 3] \).
+
+3. **Determine Arrival Quantity**: Since arrivals are zero, the arrival quantity \( q_t \) is chosen such that:
+   \[
+   q_t = \min(\text{capacity}_t, 24 - s_t - \sum_{i=1}^{t-1} \text{arrivals}_i)
+   \]
+   This ensures \( q_t \leq 24 - s_t \), which limits the possible values based on available capacity.
+
+4. **Net Stock Calculation**: Compute the net stock after ordering and receiving goods:
+   \[
+   \text{Net}_{\text{stock}} = s_t + \text{arrivals}_t + q_t - (f_t - 2 + \text{forecast}) 
+   \]
+
+5. **",256,True,B71
+Qwen/Qwen2.5-0.5B-Instruct,production_backlog-3,open,12,12,"To manage the production backlog efficiently, we need to determine the optimal order quantity (q) for each period while considering both the demand and the unmet demand. Here's a step-by-step procedure:
+
+1. **Calculate Demand**: Given that demand is independent and follows a normal distribution with mean `forecast` and standard deviation `std_dev`, we can calculate the expected demand as:
+   \[
+   \text{Expected Demand} = \text{Forecast} + \sqrt{\frac{\text{Forecast}^2}{\text{std_dev}^2}}
+   \]
+
+2. **Determine Stock Levels**: For each period, start with a stock level of 4 units. The stock levels should be adjusted based on the demand and unmet demand.
+
+3. **Compute Current Stock Level**: Use the formula:
+   \[
+   \text{Current Stock Level} = \text{Stock Level} + \left(\text{Arrivals} - \text{Demand}\right)
+   \]
+   where `Arrivals` is the arrival rate and `Demand` is the actual demand.
+
+4. **Choose Order Quantity**: For each period, select an integer quantity `q` such that:
+   \[
+   \text{Net Stock} = \",256,True,B72

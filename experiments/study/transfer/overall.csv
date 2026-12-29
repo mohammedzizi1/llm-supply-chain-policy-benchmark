@@ -1,0 +1,2 @@
+pairs,n_candidates,n_holdout_cases,feasible_n,feasible_pct,near_n,near_pct,win_n,win_pct,tie_n,tie_pct,loss_n,loss_pct,failure_n,failure_pct,myopic_near_n,myopic_near_pct,mean_gap_pct_feasible,mean_cost_change_pct_vs_myopic_feasible
+2040,68,90,2040,100.0,548,26.862745,120,5.882353,360,17.647059,1560,76.470588,0,0.0,1644,80.588235,146.309964,128.152064

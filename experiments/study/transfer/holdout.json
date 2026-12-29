@@ -1,0 +1,3490 @@
+{
+  "cases": [
+    {
+      "seed": 451000,
+      "profile": 1,
+      "name": "retail_inventory-new-01",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 8,
+      "means": [
+        6,
+        6,
+        7,
+        8,
+        3,
+        4
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        11,
+        7,
+        7,
+        11,
+        7,
+        10
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 452000,
+      "profile": 2,
+      "name": "retail_inventory-new-02",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 6,
+      "means": [
+        8,
+        4,
+        8,
+        7,
+        7,
+        7
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        7,
+        7,
+        11,
+        9,
+        7
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 453000,
+      "profile": 3,
+      "name": "retail_inventory-new-03",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 5,
+      "means": [
+        6,
+        4,
+        7,
+        3,
+        6,
+        8
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        11,
+        10,
+        10,
+        11,
+        10,
+        8
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 454000,
+      "profile": 4,
+      "name": "retail_inventory-new-04",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 1,
+      "means": [
+        8,
+        7,
+        10,
+        8,
+        6,
+        7
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        10,
+        9,
+        11,
+        8,
+        9
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 455000,
+      "profile": 1,
+      "name": "retail_inventory-new-05",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 2,
+      "means": [
+        3,
+        7,
+        6,
+        5,
+        7,
+        3
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        10,
+        10,
+        9,
+        10,
+        7,
+        9
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 456000,
+      "profile": 2,
+      "name": "retail_inventory-new-06",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 3,
+      "means": [
+        5,
+        6,
+        9,
+        5,
+        6,
+        8
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        7,
+        8,
+        7,
+        9,
+        9,
+        11
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 457000,
+      "profile": 3,
+      "name": "retail_inventory-new-07",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 7,
+      "means": [
+        7,
+        8,
+        6,
+        8,
+        3,
+        8
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        11,
+        7,
+        10,
+        8,
+        7,
+        10
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 458000,
+      "profile": 4,
+      "name": "retail_inventory-new-08",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 2,
+      "means": [
+        3,
+        3,
+        8,
+        5,
+        3,
+        4
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        10,
+        10,
+        10,
+        7,
+        11,
+        8
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 459000,
+      "profile": 1,
+      "name": "retail_inventory-new-09",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 8,
+      "means": [
+        8,
+        5,
+        5,
+        4,
+        7,
+        8
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        11,
+        7,
+        7,
+        8,
+        11,
+        8
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 460000,
+      "profile": 2,
+      "name": "retail_inventory-new-10",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 1,
+      "means": [
+        3,
+        6,
+        10,
+        9,
+        8,
+        3
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        8,
+        8,
+        9,
+        9,
+        10
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 461000,
+      "profile": 3,
+      "name": "retail_inventory-new-11",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 0,
+      "means": [
+        8,
+        8,
+        6,
+        3,
+        6,
+        8
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        9,
+        11,
+        10,
+        9,
+        8
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 462000,
+      "profile": 4,
+      "name": "retail_inventory-new-12",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 7,
+      "means": [
+        3,
+        4,
+        6,
+        9,
+        3,
+        4
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        10,
+        11,
+        11,
+        7,
+        9,
+        8
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 463000,
+      "profile": 1,
+      "name": "retail_inventory-new-13",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 4,
+      "means": [
+        7,
+        7,
+        5,
+        4,
+        4,
+        3
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        11,
+        9,
+        7,
+        11,
+        9,
+        10
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 464000,
+      "profile": 2,
+      "name": "retail_inventory-new-14",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 3,
+      "means": [
+        8,
+        7,
+        10,
+        9,
+        6,
+        8
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        7,
+        8,
+        9,
+        11,
+        7,
+        8
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 465000,
+      "profile": 3,
+      "name": "retail_inventory-new-15",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 7,
+      "means": [
+        6,
+        3,
+        6,
+        8,
+        6,
+        7
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        11,
+        10,
+        7,
+        9,
+        7,
+        10
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 466000,
+      "profile": 4,
+      "name": "retail_inventory-new-16",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 7,
+      "means": [
+        7,
+        8,
+        6,
+        6,
+        3,
+        5
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        11,
+        9,
+        10,
+        7,
+        10
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 467000,
+      "profile": 1,
+      "name": "retail_inventory-new-17",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 6,
+      "means": [
+        3,
+        7,
+        4,
+        3,
+        4,
+        5
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        10,
+        7,
+        7,
+        8,
+        9
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 468000,
+      "profile": 2,
+      "name": "retail_inventory-new-18",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 3,
+      "means": [
+        5,
+        5,
+        6,
+        10,
+        5,
+        4
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        11,
+        8,
+        11,
+        7,
+        10,
+        8
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 469000,
+      "profile": 3,
+      "name": "retail_inventory-new-19",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 4,
+      "means": [
+        7,
+        8,
+        6,
+        3,
+        3,
+        3
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        11,
+        7,
+        7,
+        10,
+        10
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 470000,
+      "profile": 4,
+      "name": "retail_inventory-new-20",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 5,
+      "means": [
+        8,
+        8,
+        7,
+        6,
+        3,
+        5
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        7,
+        7,
+        8,
+        7,
+        10
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 471000,
+      "profile": 1,
+      "name": "retail_inventory-new-21",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 2,
+      "means": [
+        5,
+        6,
+        3,
+        5,
+        5,
+        6
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        7,
+        8,
+        10,
+        9,
+        8,
+        9
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 472000,
+      "profile": 2,
+      "name": "retail_inventory-new-22",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 0,
+      "means": [
+        8,
+        3,
+        6,
+        6,
+        3,
+        5
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        10,
+        11,
+        10,
+        9,
+        11
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 473000,
+      "profile": 3,
+      "name": "retail_inventory-new-23",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 7,
+      "means": [
+        4,
+        8,
+        3,
+        5,
+        7,
+        3
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        9,
+        11,
+        7,
+        9,
+        7
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 474000,
+      "profile": 4,
+      "name": "retail_inventory-new-24",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 6,
+      "means": [
+        8,
+        7,
+        8,
+        8,
+        8,
+        6
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        11,
+        10,
+        8,
+        7,
+        11,
+        8
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 475000,
+      "profile": 1,
+      "name": "retail_inventory-new-25",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 6,
+      "means": [
+        8,
+        8,
+        5,
+        5,
+        6,
+        8
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        11,
+        10,
+        11,
+        9,
+        11
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 476000,
+      "profile": 2,
+      "name": "retail_inventory-new-26",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 0,
+      "means": [
+        8,
+        8,
+        10,
+        7,
+        4,
+        6
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        10,
+        11,
+        10,
+        7,
+        9
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 477000,
+      "profile": 3,
+      "name": "retail_inventory-new-27",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 8,
+      "means": [
+        7,
+        8,
+        5,
+        4,
+        7,
+        6
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        10,
+        8,
+        11,
+        7,
+        9,
+        10
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 478000,
+      "profile": 4,
+      "name": "retail_inventory-new-28",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 7,
+      "means": [
+        4,
+        8,
+        10,
+        8,
+        6,
+        8
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        10,
+        10,
+        11,
+        11,
+        7,
+        11
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 479000,
+      "profile": 1,
+      "name": "retail_inventory-new-29",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 3,
+      "means": [
+        3,
+        5,
+        7,
+        5,
+        4,
+        6
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        7,
+        7,
+        10,
+        10,
+        11
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 480000,
+      "profile": 2,
+      "name": "retail_inventory-new-30",
+      "family": "retail_inventory",
+      "mode": "lost_sales",
+      "s0": 3,
+      "means": [
+        4,
+        7,
+        6,
+        7,
+        4,
+        4
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        10,
+        10,
+        8,
+        10,
+        9,
+        9
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 551000,
+      "profile": 1,
+      "name": "production_backlog-new-01",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 2,
+      "means": [
+        4,
+        6,
+        6,
+        5,
+        5,
+        6
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        9,
+        9,
+        9,
+        5,
+        9
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 552000,
+      "profile": 2,
+      "name": "production_backlog-new-02",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 8,
+      "means": [
+        3,
+        4,
+        6,
+        8,
+        7,
+        6
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        7,
+        9,
+        6,
+        7,
+        5,
+        5
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 553000,
+      "profile": 3,
+      "name": "production_backlog-new-03",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 5,
+      "means": [
+        6,
+        8,
+        5,
+        6,
+        7,
+        5
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        6,
+        8,
+        5,
+        7,
+        8,
+        6
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 554000,
+      "profile": 4,
+      "name": "production_backlog-new-04",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 4,
+      "means": [
+        4,
+        8,
+        6,
+        6,
+        3,
+        3
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        5,
+        6,
+        9,
+        9,
+        6,
+        9
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 555000,
+      "profile": 1,
+      "name": "production_backlog-new-05",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 8,
+      "means": [
+        4,
+        5,
+        6,
+        7,
+        6,
+        4
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        6,
+        5,
+        6,
+        5,
+        6,
+        7
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 556000,
+      "profile": 2,
+      "name": "production_backlog-new-06",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 7,
+      "means": [
+        5,
+        6,
+        5,
+        5,
+        5,
+        4
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        6,
+        8,
+        8,
+        6,
+        5
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 557000,
+      "profile": 3,
+      "name": "production_backlog-new-07",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 1,
+      "means": [
+        4,
+        3,
+        4,
+        7,
+        3,
+        4
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        9,
+        5,
+        9,
+        6,
+        7
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 558000,
+      "profile": 4,
+      "name": "production_backlog-new-08",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 2,
+      "means": [
+        5,
+        7,
+        6,
+        6,
+        6,
+        6
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        7,
+        7,
+        9,
+        7,
+        5,
+        8
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 559000,
+      "profile": 1,
+      "name": "production_backlog-new-09",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 8,
+      "means": [
+        3,
+        7,
+        6,
+        8,
+        6,
+        8
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        8,
+        9,
+        8,
+        7,
+        7
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 560000,
+      "profile": 2,
+      "name": "production_backlog-new-10",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 7,
+      "means": [
+        5,
+        6,
+        10,
+        10,
+        7,
+        7
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        5,
+        8,
+        7,
+        6,
+        5,
+        7
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 561000,
+      "profile": 3,
+      "name": "production_backlog-new-11",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 6,
+      "means": [
+        7,
+        5,
+        5,
+        5,
+        5,
+        6
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        8,
+        9,
+        6,
+        6,
+        7
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 562000,
+      "profile": 4,
+      "name": "production_backlog-new-12",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 7,
+      "means": [
+        4,
+        4,
+        9,
+        9,
+        6,
+        8
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        5,
+        7,
+        9,
+        6,
+        9
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 563000,
+      "profile": 1,
+      "name": "production_backlog-new-13",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 2,
+      "means": [
+        3,
+        4,
+        8,
+        7,
+        4,
+        5
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        6,
+        6,
+        5,
+        6,
+        7
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 564000,
+      "profile": 2,
+      "name": "production_backlog-new-14",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 1,
+      "means": [
+        6,
+        6,
+        8,
+        7,
+        3,
+        7
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        7,
+        7,
+        5,
+        5,
+        5
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 565000,
+      "profile": 3,
+      "name": "production_backlog-new-15",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 7,
+      "means": [
+        6,
+        7,
+        7,
+        8,
+        4,
+        3
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        7,
+        8,
+        8,
+        7,
+        5,
+        5
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 566000,
+      "profile": 4,
+      "name": "production_backlog-new-16",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 2,
+      "means": [
+        8,
+        4,
+        7,
+        5,
+        6,
+        8
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        6,
+        5,
+        9,
+        7,
+        9
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 567000,
+      "profile": 1,
+      "name": "production_backlog-new-17",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 0,
+      "means": [
+        7,
+        8,
+        6,
+        7,
+        5,
+        6
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        6,
+        7,
+        9,
+        6,
+        5,
+        8
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 568000,
+      "profile": 2,
+      "name": "production_backlog-new-18",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 6,
+      "means": [
+        4,
+        5,
+        5,
+        10,
+        3,
+        5
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        7,
+        5,
+        5,
+        9,
+        8,
+        8
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 569000,
+      "profile": 3,
+      "name": "production_backlog-new-19",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 1,
+      "means": [
+        4,
+        8,
+        7,
+        7,
+        4,
+        7
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        5,
+        7,
+        6,
+        5,
+        9,
+        5
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 570000,
+      "profile": 4,
+      "name": "production_backlog-new-20",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 0,
+      "means": [
+        6,
+        7,
+        9,
+        10,
+        7,
+        8
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        9,
+        5,
+        8,
+        6,
+        9
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 571000,
+      "profile": 1,
+      "name": "production_backlog-new-21",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 5,
+      "means": [
+        3,
+        5,
+        6,
+        4,
+        8,
+        4
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        8,
+        7,
+        8,
+        5,
+        5
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 572000,
+      "profile": 2,
+      "name": "production_backlog-new-22",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 2,
+      "means": [
+        7,
+        5,
+        9,
+        8,
+        5,
+        7
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        5,
+        9,
+        6,
+        8,
+        6,
+        6
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 573000,
+      "profile": 3,
+      "name": "production_backlog-new-23",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 1,
+      "means": [
+        6,
+        4,
+        6,
+        8,
+        3,
+        7
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        5,
+        7,
+        5,
+        9,
+        9
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 574000,
+      "profile": 4,
+      "name": "production_backlog-new-24",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 3,
+      "means": [
+        5,
+        5,
+        5,
+        10,
+        7,
+        4
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        9,
+        7,
+        6,
+        5,
+        7,
+        9
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 575000,
+      "profile": 1,
+      "name": "production_backlog-new-25",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 4,
+      "means": [
+        6,
+        4,
+        7,
+        7,
+        7,
+        5
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        9,
+        6,
+        6,
+        8,
+        8
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 576000,
+      "profile": 2,
+      "name": "production_backlog-new-26",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 6,
+      "means": [
+        7,
+        8,
+        8,
+        7,
+        4,
+        6
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        6,
+        5,
+        5,
+        9,
+        9,
+        8
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 577000,
+      "profile": 3,
+      "name": "production_backlog-new-27",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 6,
+      "means": [
+        8,
+        4,
+        4,
+        4,
+        6,
+        5
+      ],
+      "spread": 3,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        7,
+        8,
+        7,
+        8,
+        7,
+        5
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 578000,
+      "profile": 4,
+      "name": "production_backlog-new-28",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 1,
+      "means": [
+        6,
+        7,
+        6,
+        6,
+        6,
+        7
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        6,
+        6,
+        6,
+        5,
+        6,
+        9
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 579000,
+      "profile": 1,
+      "name": "production_backlog-new-29",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 1,
+      "means": [
+        4,
+        4,
+        7,
+        8,
+        5,
+        7
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        7,
+        5,
+        7,
+        7,
+        5,
+        7
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 580000,
+      "profile": 2,
+      "name": "production_backlog-new-30",
+      "family": "production_backlog",
+      "mode": "backlog",
+      "s0": 0,
+      "means": [
+        3,
+        6,
+        9,
+        9,
+        6,
+        3
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        5,
+        6,
+        8,
+        5,
+        7,
+        9
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 651000,
+      "profile": 1,
+      "name": "returnable_packaging-new-01",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 5,
+      "means": [
+        5,
+        6,
+        3,
+        8,
+        8,
+        4
+      ],
+      "spread": 1,
+      "inbound": [
+        2,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "cap": [
+        10,
+        10,
+        10,
+        9,
+        7,
+        7
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 652000,
+      "profile": 2,
+      "name": "returnable_packaging-new-02",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 0,
+      "means": [
+        4,
+        8,
+        6,
+        5,
+        5,
+        7
+      ],
+      "spread": 2,
+      "inbound": [
+        1,
+        3,
+        1,
+        3,
+        3,
+        1
+      ],
+      "cap": [
+        8,
+        10,
+        9,
+        9,
+        8,
+        9
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 653004,
+      "profile": 3,
+      "name": "returnable_packaging-new-03",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 4,
+      "means": [
+        8,
+        5,
+        7,
+        7,
+        8,
+        8
+      ],
+      "spread": 3,
+      "inbound": [
+        2,
+        2,
+        3,
+        0,
+        3,
+        2
+      ],
+      "cap": [
+        8,
+        9,
+        7,
+        8,
+        7,
+        7
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 654000,
+      "profile": 4,
+      "name": "returnable_packaging-new-04",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 7,
+      "means": [
+        4,
+        6,
+        6,
+        10,
+        5,
+        7
+      ],
+      "spread": 1,
+      "inbound": [
+        3,
+        3,
+        0,
+        0,
+        3,
+        2
+      ],
+      "cap": [
+        10,
+        11,
+        8,
+        9,
+        9,
+        8
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 655000,
+      "profile": 1,
+      "name": "returnable_packaging-new-05",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 5,
+      "means": [
+        6,
+        6,
+        6,
+        6,
+        6,
+        6
+      ],
+      "spread": 1,
+      "inbound": [
+        3,
+        2,
+        0,
+        3,
+        2,
+        0
+      ],
+      "cap": [
+        7,
+        8,
+        7,
+        10,
+        10,
+        10
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 656000,
+      "profile": 2,
+      "name": "returnable_packaging-new-06",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 5,
+      "means": [
+        5,
+        8,
+        8,
+        5,
+        3,
+        7
+      ],
+      "spread": 2,
+      "inbound": [
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "cap": [
+        11,
+        9,
+        9,
+        7,
+        11,
+        11
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 657007,
+      "profile": 3,
+      "name": "returnable_packaging-new-07",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 0,
+      "means": [
+        8,
+        4,
+        6,
+        6,
+        8,
+        8
+      ],
+      "spread": 3,
+      "inbound": [
+        1,
+        0,
+        3,
+        3,
+        2,
+        3
+      ],
+      "cap": [
+        11,
+        11,
+        11,
+        8,
+        7,
+        10
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 658000,
+      "profile": 4,
+      "name": "returnable_packaging-new-08",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 4,
+      "means": [
+        3,
+        7,
+        9,
+        9,
+        7,
+        4
+      ],
+      "spread": 1,
+      "inbound": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        3
+      ],
+      "cap": [
+        8,
+        10,
+        9,
+        9,
+        9,
+        8
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 659001,
+      "profile": 1,
+      "name": "returnable_packaging-new-09",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 0,
+      "means": [
+        6,
+        8,
+        6,
+        7,
+        8,
+        8
+      ],
+      "spread": 1,
+      "inbound": [
+        3,
+        0,
+        0,
+        0,
+        1,
+        2
+      ],
+      "cap": [
+        9,
+        7,
+        9,
+        9,
+        11,
+        7
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 660000,
+      "profile": 2,
+      "name": "returnable_packaging-new-10",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 8,
+      "means": [
+        4,
+        6,
+        10,
+        6,
+        5,
+        6
+      ],
+      "spread": 2,
+      "inbound": [
+        1,
+        2,
+        2,
+        3,
+        2,
+        0
+      ],
+      "cap": [
+        11,
+        11,
+        7,
+        8,
+        10,
+        9
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 661001,
+      "profile": 3,
+      "name": "returnable_packaging-new-11",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 2,
+      "means": [
+        6,
+        4,
+        7,
+        4,
+        6,
+        7
+      ],
+      "spread": 3,
+      "inbound": [
+        2,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        11,
+        11,
+        11,
+        9,
+        9,
+        10
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 662000,
+      "profile": 4,
+      "name": "returnable_packaging-new-12",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 8,
+      "means": [
+        8,
+        4,
+        5,
+        6,
+        8,
+        4
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        2,
+        0,
+        3,
+        0
+      ],
+      "cap": [
+        7,
+        7,
+        7,
+        11,
+        11,
+        8
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 663000,
+      "profile": 1,
+      "name": "returnable_packaging-new-13",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 8,
+      "means": [
+        5,
+        7,
+        4,
+        5,
+        3,
+        7
+      ],
+      "spread": 1,
+      "inbound": [
+        3,
+        3,
+        2,
+        0,
+        3,
+        2
+      ],
+      "cap": [
+        8,
+        7,
+        10,
+        8,
+        8,
+        10
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 664000,
+      "profile": 2,
+      "name": "returnable_packaging-new-14",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 7,
+      "means": [
+        6,
+        5,
+        10,
+        9,
+        6,
+        8
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        1,
+        0,
+        2,
+        3,
+        0
+      ],
+      "cap": [
+        8,
+        10,
+        8,
+        10,
+        10,
+        11
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 665000,
+      "profile": 3,
+      "name": "returnable_packaging-new-15",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 5,
+      "means": [
+        6,
+        4,
+        5,
+        6,
+        3,
+        3
+      ],
+      "spread": 3,
+      "inbound": [
+        2,
+        3,
+        2,
+        1,
+        1,
+        0
+      ],
+      "cap": [
+        7,
+        7,
+        7,
+        7,
+        9,
+        8
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 666000,
+      "profile": 4,
+      "name": "returnable_packaging-new-16",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 3,
+      "means": [
+        6,
+        7,
+        10,
+        10,
+        8,
+        4
+      ],
+      "spread": 1,
+      "inbound": [
+        2,
+        2,
+        1,
+        3,
+        2,
+        3
+      ],
+      "cap": [
+        11,
+        10,
+        8,
+        7,
+        7,
+        10
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 667001,
+      "profile": 1,
+      "name": "returnable_packaging-new-17",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 0,
+      "means": [
+        3,
+        8,
+        6,
+        7,
+        8,
+        8
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        3
+      ],
+      "cap": [
+        8,
+        10,
+        7,
+        9,
+        9,
+        11
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 668000,
+      "profile": 2,
+      "name": "returnable_packaging-new-18",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 8,
+      "means": [
+        3,
+        4,
+        8,
+        5,
+        4,
+        5
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        3,
+        1,
+        1,
+        2,
+        0
+      ],
+      "cap": [
+        8,
+        10,
+        11,
+        11,
+        10,
+        7
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 669000,
+      "profile": 3,
+      "name": "returnable_packaging-new-19",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 0,
+      "means": [
+        5,
+        7,
+        3,
+        8,
+        7,
+        5
+      ],
+      "spread": 3,
+      "inbound": [
+        3,
+        2,
+        2,
+        0,
+        0,
+        3
+      ],
+      "cap": [
+        8,
+        11,
+        7,
+        11,
+        11,
+        8
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 670000,
+      "profile": 4,
+      "name": "returnable_packaging-new-20",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 0,
+      "means": [
+        5,
+        7,
+        10,
+        9,
+        5,
+        6
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        2,
+        2,
+        2,
+        3,
+        2
+      ],
+      "cap": [
+        7,
+        9,
+        8,
+        8,
+        8,
+        9
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 671000,
+      "profile": 1,
+      "name": "returnable_packaging-new-21",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 8,
+      "means": [
+        6,
+        7,
+        6,
+        5,
+        4,
+        6
+      ],
+      "spread": 1,
+      "inbound": [
+        0,
+        2,
+        1,
+        0,
+        3,
+        2
+      ],
+      "cap": [
+        7,
+        9,
+        7,
+        11,
+        9,
+        10
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 672001,
+      "profile": 2,
+      "name": "returnable_packaging-new-22",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 6,
+      "means": [
+        4,
+        6,
+        7,
+        6,
+        8,
+        6
+      ],
+      "spread": 2,
+      "inbound": [
+        2,
+        1,
+        3,
+        3,
+        2,
+        3
+      ],
+      "cap": [
+        10,
+        7,
+        9,
+        11,
+        9,
+        11
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 673000,
+      "profile": 3,
+      "name": "returnable_packaging-new-23",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 4,
+      "means": [
+        3,
+        7,
+        5,
+        5,
+        5,
+        4
+      ],
+      "spread": 3,
+      "inbound": [
+        2,
+        3,
+        2,
+        1,
+        0,
+        0
+      ],
+      "cap": [
+        8,
+        11,
+        8,
+        11,
+        9,
+        10
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 674000,
+      "profile": 4,
+      "name": "returnable_packaging-new-24",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 7,
+      "means": [
+        5,
+        4,
+        9,
+        7,
+        7,
+        3
+      ],
+      "spread": 1,
+      "inbound": [
+        2,
+        2,
+        2,
+        0,
+        2,
+        3
+      ],
+      "cap": [
+        8,
+        8,
+        11,
+        8,
+        9,
+        9
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 675000,
+      "profile": 1,
+      "name": "returnable_packaging-new-25",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 3,
+      "means": [
+        8,
+        8,
+        7,
+        8,
+        4,
+        5
+      ],
+      "spread": 1,
+      "inbound": [
+        3,
+        2,
+        2,
+        3,
+        1,
+        3
+      ],
+      "cap": [
+        11,
+        7,
+        7,
+        10,
+        7,
+        10
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 676000,
+      "profile": 2,
+      "name": "returnable_packaging-new-26",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 5,
+      "means": [
+        8,
+        7,
+        5,
+        10,
+        7,
+        3
+      ],
+      "spread": 2,
+      "inbound": [
+        3,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "cap": [
+        10,
+        7,
+        10,
+        10,
+        7,
+        7
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    },
+    {
+      "seed": 677001,
+      "profile": 3,
+      "name": "returnable_packaging-new-27",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 0,
+      "means": [
+        7,
+        4,
+        4,
+        3,
+        8,
+        5
+      ],
+      "spread": 3,
+      "inbound": [
+        3,
+        0,
+        1,
+        1,
+        0,
+        2
+      ],
+      "cap": [
+        7,
+        11,
+        11,
+        7,
+        7,
+        10
+      ],
+      "storage": 24,
+      "c": 1.7,
+      "k": 2,
+      "h": 0.8,
+      "p": 9
+    },
+    {
+      "seed": 678000,
+      "profile": 4,
+      "name": "returnable_packaging-new-28",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 4,
+      "means": [
+        5,
+        7,
+        6,
+        5,
+        3,
+        8
+      ],
+      "spread": 1,
+      "inbound": [
+        2,
+        0,
+        0,
+        0,
+        3,
+        0
+      ],
+      "cap": [
+        8,
+        8,
+        7,
+        10,
+        9,
+        7
+      ],
+      "storage": 24,
+      "c": 2.05,
+      "k": 4,
+      "h": 1.0,
+      "p": 11
+    },
+    {
+      "seed": 679000,
+      "profile": 1,
+      "name": "returnable_packaging-new-29",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 0,
+      "means": [
+        8,
+        5,
+        3,
+        7,
+        4,
+        4
+      ],
+      "spread": 1,
+      "inbound": [
+        3,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "cap": [
+        9,
+        10,
+        11,
+        10,
+        9,
+        8
+      ],
+      "storage": 24,
+      "c": 1.0,
+      "k": 2,
+      "h": 0.4,
+      "p": 5
+    },
+    {
+      "seed": 680000,
+      "profile": 2,
+      "name": "returnable_packaging-new-30",
+      "family": "returnable_packaging",
+      "mode": "lost_sales",
+      "s0": 4,
+      "means": [
+        8,
+        4,
+        8,
+        8,
+        3,
+        4
+      ],
+      "spread": 2,
+      "inbound": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        1
+      ],
+      "cap": [
+        9,
+        11,
+        11,
+        11,
+        9,
+        8
+      ],
+      "storage": 24,
+      "c": 1.35,
+      "k": 4,
+      "h": 0.6000000000000001,
+      "p": 7
+    }
+  ],
+  "rejected_draws": [
+    {
+      "seed": 653000,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 653001,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 653002,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 653003,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 657000,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 657001,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 657002,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 657003,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 657004,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 657005,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 657006,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 659000,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 661000,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 667000,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 672000,
+      "reason": "unavoidable overflow in a reachable state"
+    },
+    {
+      "seed": 677000,
+      "reason": "unavoidable overflow in a reachable state"
+    }
+  ]
+}

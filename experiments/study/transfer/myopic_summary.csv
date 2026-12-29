@@ -1,0 +1,5 @@
+family,unique_cases,near_n,near_pct,mean_gap_pct
+retail_inventory,30,30,100,1.389322
+production_backlog,30,12,40.0,20.141354
+returnable_packaging,30,30,100,1.088113
+All,90,72,80.0,7.539597

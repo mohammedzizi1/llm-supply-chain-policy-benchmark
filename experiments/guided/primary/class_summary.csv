@@ -1,0 +1,17 @@
+model,class,attempts,structural_valid_count,structural_valid_percent,executable_feasible_count,executable_feasible_percent,within_10pct_optimal_count,within_10pct_optimal_percent,beats_myopic_count,beats_myopic_percent,varied_quantities_count,varied_quantities_percent,score_varies_with_action_count,score_varies_with_action_percent,differs_from_shorter_horizon_or_zero_value_count,differs_from_shorter_horizon_or_zero_value_percent
+All three checkpoints,PFA,36,12,33.3333,0,0.0,0,0.0,0,0.0,0,0.0,,,,
+All three checkpoints,CFA,36,13,36.1111,13,36.1111,0,0.0,0,0.0,3,8.3333,11,30.5556,,
+All three checkpoints,VFA,36,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0
+All three checkpoints,DLA,36,27,75.0,27,75.0,6,16.6667,3,8.3333,24,66.6667,27,75.0,17,47.2222
+Qwen/Qwen2.5-0.5B-Instruct,PFA,12,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,,,,
+Qwen/Qwen2.5-0.5B-Instruct,CFA,12,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,,
+Qwen/Qwen2.5-0.5B-Instruct,VFA,12,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0
+Qwen/Qwen2.5-0.5B-Instruct,DLA,12,12,100.0,12,100.0,4,33.3333,1,8.3333,12,100.0,12,100.0,11,91.6667
+Qwen/Qwen2.5-1.5B-Instruct,PFA,12,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,,,,
+Qwen/Qwen2.5-1.5B-Instruct,CFA,12,9,75.0,9,75.0,0,0.0,0,0.0,3,25.0,7,58.3333,,
+Qwen/Qwen2.5-1.5B-Instruct,VFA,12,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0
+Qwen/Qwen2.5-1.5B-Instruct,DLA,12,11,91.6667,11,91.6667,1,8.3333,2,16.6667,9,75.0,11,91.6667,4,33.3333
+HuggingFaceTB/SmolLM2-1.7B-Instruct,PFA,12,12,100.0,0,0.0,0,0.0,0,0.0,0,0.0,,,,
+HuggingFaceTB/SmolLM2-1.7B-Instruct,CFA,12,4,33.3333,4,33.3333,0,0.0,0,0.0,0,0.0,4,33.3333,,
+HuggingFaceTB/SmolLM2-1.7B-Instruct,VFA,12,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0,0,0.0
+HuggingFaceTB/SmolLM2-1.7B-Instruct,DLA,12,4,33.3333,4,33.3333,1,8.3333,0,0.0,3,25.0,4,33.3333,2,16.6667

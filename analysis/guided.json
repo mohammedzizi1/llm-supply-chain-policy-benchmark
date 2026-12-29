@@ -1,0 +1,408 @@
+{
+  "all": {
+    "attempts": 288,
+    "structural": 83,
+    "feasible": 68,
+    "near": 16,
+    "win": 5
+  },
+  "by_class": {
+    "PFA": {
+      "attempts": 72,
+      "structural": 19,
+      "feasible": 4,
+      "near": 0,
+      "win": 0
+    },
+    "CFA": {
+      "attempts": 72,
+      "structural": 34,
+      "feasible": 34,
+      "near": 9,
+      "win": 2,
+      "literal_stage": 9,
+      "near_literal": 8
+    },
+    "VFA": {
+      "attempts": 72,
+      "structural": 3,
+      "feasible": 3,
+      "near": 1,
+      "win": 0,
+      "changed_vs_ablation": 0
+    },
+    "DLA": {
+      "attempts": 72,
+      "structural": 27,
+      "feasible": 27,
+      "near": 6,
+      "win": 3,
+      "changed_vs_ablation": 17,
+      "literal_stage": 12,
+      "near_literal": 5
+    }
+  },
+  "by_prompt": {
+    "primary": {
+      "PFA": {
+        "attempts": 36,
+        "structural": 12,
+        "feasible": 0,
+        "near": 0,
+        "win": 0
+      },
+      "CFA": {
+        "attempts": 36,
+        "structural": 13,
+        "feasible": 13,
+        "near": 0,
+        "win": 0,
+        "literal_stage": 0,
+        "near_literal": 0
+      },
+      "VFA": {
+        "attempts": 36,
+        "structural": 0,
+        "feasible": 0,
+        "near": 0,
+        "win": 0,
+        "changed_vs_ablation": 0
+      },
+      "DLA": {
+        "attempts": 36,
+        "structural": 27,
+        "feasible": 27,
+        "near": 6,
+        "win": 3,
+        "changed_vs_ablation": 17,
+        "literal_stage": 12,
+        "near_literal": 5
+      }
+    },
+    "followup": {
+      "PFA": {
+        "attempts": 36,
+        "structural": 7,
+        "feasible": 4,
+        "near": 0,
+        "win": 0
+      },
+      "CFA": {
+        "attempts": 36,
+        "structural": 21,
+        "feasible": 21,
+        "near": 9,
+        "win": 2,
+        "literal_stage": 9,
+        "near_literal": 8
+      },
+      "VFA": {
+        "attempts": 36,
+        "structural": 3,
+        "feasible": 3,
+        "near": 1,
+        "win": 0,
+        "changed_vs_ablation": 0
+      },
+      "DLA": {
+        "attempts": 36,
+        "structural": 0,
+        "feasible": 0,
+        "near": 0,
+        "win": 0,
+        "changed_vs_ablation": 0,
+        "literal_stage": 0,
+        "near_literal": 0
+      }
+    }
+  },
+  "by_pattern": {
+    "failed": {
+      "attempts": 220,
+      "structural": 15,
+      "feasible": 0,
+      "near": 0,
+      "win": 0
+    },
+    "literal_stage": {
+      "attempts": 21,
+      "structural": 21,
+      "feasible": 21,
+      "near": 13,
+      "win": 0
+    },
+    "other_feasible": {
+      "attempts": 40,
+      "structural": 40,
+      "feasible": 40,
+      "near": 2,
+      "win": 5
+    },
+    "vfa_without_x": {
+      "attempts": 3,
+      "structural": 3,
+      "feasible": 3,
+      "near": 1,
+      "win": 0
+    },
+    "zero_action": {
+      "attempts": 4,
+      "structural": 4,
+      "feasible": 4,
+      "near": 0,
+      "win": 0
+    }
+  },
+  "hand_coded_controls": {
+    "PFA": {
+      "cases": 12,
+      "near": 2,
+      "win": 4
+    },
+    "CFA": {
+      "cases": 12,
+      "near": 8,
+      "win": 0
+    },
+    "VFA": {
+      "cases": 12,
+      "near": 1,
+      "win": 0
+    },
+    "DLA": {
+      "cases": 12,
+      "near": 6,
+      "win": 2
+    }
+  },
+  "near_or_win": [
+    {
+      "prompt": "primary",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "case": "retail_inventory-1",
+      "kind": "DLA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": true
+    },
+    {
+      "prompt": "primary",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "case": "retail_inventory-4",
+      "kind": "DLA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": true
+    },
+    {
+      "prompt": "primary",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "case": "production_backlog-4",
+      "kind": "DLA",
+      "pattern": "other_feasible",
+      "structural": true,
+      "feasible": true,
+      "near": false,
+      "win": true,
+      "changed": true
+    },
+    {
+      "prompt": "primary",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "case": "returnable_packaging-1",
+      "kind": "DLA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": true
+    },
+    {
+      "prompt": "primary",
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "case": "returnable_packaging-2",
+      "kind": "DLA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": true
+    },
+    {
+      "prompt": "primary",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "case": "production_backlog-1",
+      "kind": "DLA",
+      "pattern": "other_feasible",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": true,
+      "changed": true
+    },
+    {
+      "prompt": "primary",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "case": "production_backlog-4",
+      "kind": "DLA",
+      "pattern": "other_feasible",
+      "structural": true,
+      "feasible": true,
+      "near": false,
+      "win": true,
+      "changed": true
+    },
+    {
+      "prompt": "primary",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "case": "retail_inventory-1",
+      "kind": "DLA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": true
+    },
+    {
+      "prompt": "followup",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "case": "retail_inventory-2",
+      "kind": "VFA",
+      "pattern": "vfa_without_x",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": false
+    },
+    {
+      "prompt": "followup",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "case": "production_backlog-1",
+      "kind": "CFA",
+      "pattern": "other_feasible",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": true,
+      "changed": false
+    },
+    {
+      "prompt": "followup",
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "case": "production_backlog-3",
+      "kind": "CFA",
+      "pattern": "other_feasible",
+      "structural": true,
+      "feasible": true,
+      "near": false,
+      "win": true,
+      "changed": false
+    },
+    {
+      "prompt": "followup",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "case": "retail_inventory-1",
+      "kind": "CFA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": false
+    },
+    {
+      "prompt": "followup",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "case": "retail_inventory-2",
+      "kind": "CFA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": false
+    },
+    {
+      "prompt": "followup",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "case": "retail_inventory-3",
+      "kind": "CFA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": false
+    },
+    {
+      "prompt": "followup",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "case": "retail_inventory-4",
+      "kind": "CFA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": false
+    },
+    {
+      "prompt": "followup",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "case": "returnable_packaging-1",
+      "kind": "CFA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": false
+    },
+    {
+      "prompt": "followup",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "case": "returnable_packaging-2",
+      "kind": "CFA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": false
+    },
+    {
+      "prompt": "followup",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "case": "returnable_packaging-3",
+      "kind": "CFA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": false
+    },
+    {
+      "prompt": "followup",
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "case": "returnable_packaging-4",
+      "kind": "CFA",
+      "pattern": "literal_stage",
+      "structural": true,
+      "feasible": true,
+      "near": true,
+      "win": false,
+      "changed": false
+    }
+  ]
+}

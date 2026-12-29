@@ -1,0 +1,18 @@
+{
+  "models_present": [
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "Qwen/Qwen2.5-0.5B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct"
+  ],
+  "unique_triples": 144,
+  "missing": [],
+  "max_abs_difference_optimum": 1.4210854715202004e-14,
+  "notes": [
+    "Optimum and cost checked by independent integer-cent backward induction.",
+    "Scoring flags recomputed from raw strings with original evaluator.",
+    "For PFA, quantity_varies indicates distinct chosen actions across visited states.",
+    "For CFA, VFA, DLA, sensitive_states count states with nonconstant immediate surrogate, future value, or stage score across feasible quantities, respectively. DLA may still depend on future states when the immediate score does not.",
+    "changes_vs_ablated counts visited states where the chosen action differs from the same policy with VFA value=0 or DLA horizon=1, respectively. A zero here does not prove invalidity.",
+    "This checks all scenarios for the models present. Check the run manifest for entirely missing models."
+  ]
+}

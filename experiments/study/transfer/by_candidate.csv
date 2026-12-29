@@ -1,0 +1,338 @@
+id,source_case,model,phase,family,kind,source_cost,source_myopic,source_near,source_win,pairs,n_candidates,n_holdout_cases,feasible_n,feasible_pct,near_n,near_pct,win_n,win_pct,tie_n,tie_pct,loss_n,loss_pct,failure_n,failure_pct,myopic_near_n,myopic_near_pct,mean_gap_pct_feasible,mean_cost_change_pct_vs_myopic_feasible,raw
+F050,retail_inventory-1,Qwen/Qwen2.5-1.5B-Instruct,followup,retail_inventory,CFA,93.13744855967079,44.4,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,96.071916,93.389673,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.4*h*max(q,0)-5*p*max(-q,0)""
+}
+```"
+F054,retail_inventory-2,Qwen/Qwen2.5-1.5B-Instruct,followup,retail_inventory,CFA,210.0,73.779012345679,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,152.270601,149.074263,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*(q<0)-h*max(net,0)-p*max(-net,0)""
+}
+```"
+F055,retail_inventory-2,Qwen/Qwen2.5-1.5B-Instruct,followup,retail_inventory,VFA,73.779012345679,73.779012345679,1,0,30,1,30,30,100.0,30,100.0,0,0.0,30,100.0,0,0.0,0,0.0,30,100.0,1.389322,-0.0,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": ""c*k + h*max(0, s) + p*max(0, -s)""
+}
+```"
+F058,retail_inventory-3,Qwen/Qwen2.5-1.5B-Instruct,followup,retail_inventory,CFA,159.2074074074074,80.97407407407407,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,96.071916,93.389673,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.8*h*max(0,-s-q+d)-9*p*max(0,s+q-d)""
+}
+```"
+F062,retail_inventory-4,Qwen/Qwen2.5-1.5B-Instruct,followup,retail_inventory,CFA,343.1,95.64999999999999,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,220.742259,216.648819,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s -k*c*d + h*max(0,s-q-d) + p*max(0,-s+q+d)""
+}
+```"
+F066,production_backlog-1,Qwen/Qwen2.5-1.5B-Instruct,followup,production_backlog,CFA,66.73333333333333,72.87407407407407,1,1,30,1,30,30,100.0,8,26.666667,8,26.666667,0,0.0,22,73.333333,0,0.0,12,40.0,47.439068,26.752861,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.4*h*max(q,0)-5*p*max(-q,0)""
+}
+```"
+F067,production_backlog-1,Qwen/Qwen2.5-1.5B-Instruct,followup,production_backlog,VFA,72.87407407407407,72.87407407407407,0,0,30,1,30,30,100.0,12,40.0,0,0.0,30,100.0,0,0.0,0,0.0,12,40.0,20.141354,-0.0,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": ""c*k + h*max(0, s) + p*max(0, -s)""
+}
+```"
+F070,production_backlog-2,Qwen/Qwen2.5-1.5B-Instruct,followup,production_backlog,CFA,158.02283950617283,103.27249657064472,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,12,40.0,476.21274,410.684564,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*(q<0)-h*max(net,0)-p*max(-net,0)""
+}
+```"
+F071,production_backlog-2,Qwen/Qwen2.5-1.5B-Instruct,followup,production_backlog,VFA,103.27249657064472,103.27249657064472,0,0,30,1,30,30,100.0,12,40.0,0,0.0,30,100.0,0,0.0,0,0.0,12,40.0,20.141354,-0.0,"```json
+{
+  ""class"": ""VFA"",
+  ""value"": ""c*k + h*max(0, s) + p*max(-s, 0)""
+}
+```"
+F074,production_backlog-3,Qwen/Qwen2.5-1.5B-Instruct,followup,production_backlog,CFA,123.25802469135802,132.10466392318241,0,1,30,1,30,30,100.0,8,26.666667,8,26.666667,0,0.0,22,73.333333,0,0.0,12,40.0,47.439068,26.752861,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.8*h*max(q,0)-9*p*max(-q,0)""
+}
+```"
+F078,production_backlog-4,Qwen/Qwen2.5-1.5B-Instruct,followup,production_backlog,CFA,1188.0,156.48888888888888,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,12,40.0,800.64908,672.867803,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s -k*c*d + h*max(0,-s) + p*max(0,s)""
+}
+```"
+F082,returnable_packaging-1,Qwen/Qwen2.5-1.5B-Instruct,followup,returnable_packaging,CFA,91.62222222222222,38.4,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,138.051984,135.499399,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.4*h*max(q,0)-5*p*max(-q,0)""
+}
+```"
+F086,returnable_packaging-2,Qwen/Qwen2.5-1.5B-Instruct,followup,returnable_packaging,CFA,133.91666666666669,53.65987654320988,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,138.051984,135.499399,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.6*h*max(q,0)-p*max(-q,0)""
+}
+```"
+F090,returnable_packaging-3,Qwen/Qwen2.5-1.5B-Instruct,followup,returnable_packaging,CFA,244.6222222222222,77.01481481481481,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,201.066145,197.9842,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s -k*c + h*max(0, s+q+d) + p*max(0, -(s+q+d))""
+}
+```"
+F094,returnable_packaging-4,Qwen/Qwen2.5-1.5B-Instruct,followup,returnable_packaging,CFA,96.28333333333333,72.63333333333334,0,0,30,1,30,30,100.0,4,13.333333,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,51.750217,50.047029,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s -k*c*d + h*max(0,s-q-d) + p*max(0,-s-q+d)""
+}
+```"
+F098,retail_inventory-1,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,retail_inventory,CFA,44.4,44.4,1,0,30,1,30,30,100.0,30,100.0,0,0.0,30,100.0,0,0.0,0,0.0,30,100.0,1.389322,-0.0,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}"
+F102,retail_inventory-2,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,retail_inventory,CFA,73.779012345679,73.779012345679,1,0,30,1,30,30,100.0,30,100.0,0,0.0,30,100.0,0,0.0,0,0.0,30,100.0,1.389322,-0.0,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}"
+F106,retail_inventory-3,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,retail_inventory,CFA,80.97407407407407,80.97407407407407,1,0,30,1,30,30,100.0,30,100.0,0,0.0,30,100.0,0,0.0,0,0.0,30,100.0,1.389322,-0.0,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}"
+F109,retail_inventory-4,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,retail_inventory,PFA,355.0,95.64999999999999,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,223.026022,218.832374,"{
+  ""class"": ""PFA"",
+  ""action"": ""0""
+}"
+F110,retail_inventory-4,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,retail_inventory,CFA,95.64999999999999,95.64999999999999,1,0,30,1,30,30,100.0,30,100.0,0,0.0,30,100.0,0,0.0,0,0.0,30,100.0,1.389322,-0.0,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}"
+F113,production_backlog-1,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,production_backlog,PFA,775.0,72.87407407407407,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,12,40.0,800.64908,672.867803,"{
+  ""class"": ""PFA"",
+  ""action"": ""0""
+}"
+F118,production_backlog-2,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,production_backlog,CFA,103.27249657064472,103.27249657064472,0,0,30,1,30,30,100.0,12,40.0,0,0.0,30,100.0,0,0.0,0,0.0,12,40.0,20.141354,-0.0,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}"
+F129,returnable_packaging-1,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,returnable_packaging,PFA,115.0,38.4,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,201.066145,197.9842,"{
+  ""class"": ""PFA"",
+  ""action"": ""0""
+}"
+F130,returnable_packaging-1,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,returnable_packaging,CFA,38.4,38.4,1,0,30,1,30,30,100.0,30,100.0,0,0.0,30,100.0,0,0.0,0,0.0,30,100.0,1.088113,0.0,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}"
+F134,returnable_packaging-2,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,returnable_packaging,CFA,53.65987654320988,53.65987654320988,1,0,30,1,30,30,100.0,30,100.0,0,0.0,30,100.0,0,0.0,0,0.0,30,100.0,1.088113,0.0,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}"
+F138,returnable_packaging-3,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,returnable_packaging,CFA,77.01481481481481,77.01481481481481,1,0,30,1,30,30,100.0,30,100.0,0,0.0,30,100.0,0,0.0,0,0.0,30,100.0,1.088113,0.0,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}"
+F141,returnable_packaging-4,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,returnable_packaging,PFA,231.0,72.63333333333334,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,201.066145,197.9842,"{
+  ""class"": ""PFA"",
+  ""action"": ""0""
+}"
+F142,returnable_packaging-4,HuggingFaceTB/SmolLM2-1.7B-Instruct,followup,returnable_packaging,CFA,72.63333333333334,72.63333333333334,1,0,30,1,30,30,100.0,30,100.0,0,0.0,30,100.0,0,0.0,0,0.0,30,100.0,1.088113,0.0,"{
+  ""class"": ""CFA"",
+  ""objective"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)""
+}"
+P004,retail_inventory-1,Qwen/Qwen2.5-0.5B-Instruct,primary,retail_inventory,DLA,48.80000000000001,44.4,1,0,30,1,30,30,100.0,14,46.666667,1,3.333333,0,0.0,29,96.666667,0,0.0,30,100.0,14.214472,12.694861,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(net, 0) + p * max(-net, 0)"",
+  ""horizon"": 4
+}
+```"
+P008,retail_inventory-2,Qwen/Qwen2.5-0.5B-Instruct,primary,retail_inventory,DLA,83.37037037037038,73.779012345679,0,0,30,1,30,30,100.0,14,46.666667,1,3.333333,0,0.0,29,96.666667,0,0.0,30,100.0,14.214472,12.694861,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(net, 0) + p * max(-net, 0)"",
+  ""horizon"": 4
+}
+```"
+P012,retail_inventory-3,Qwen/Qwen2.5-0.5B-Instruct,primary,retail_inventory,DLA,104.3,80.97407407407407,0,0,30,1,30,30,100.0,14,46.666667,1,3.333333,0,0.0,29,96.666667,0,0.0,30,100.0,14.214472,12.694861,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(net, 0) + p * max(-net, 0)"",
+  ""horizon"": 4
+}
+```"
+P016,retail_inventory-4,Qwen/Qwen2.5-0.5B-Instruct,primary,retail_inventory,DLA,102.11111111111111,95.64999999999999,1,0,30,1,30,30,100.0,14,46.666667,1,3.333333,0,0.0,29,96.666667,0,0.0,30,100.0,14.214472,12.694861,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(net, 0) + p * max(-net, 0)"",
+  ""horizon"": 4
+}
+```"
+P020,production_backlog-1,Qwen/Qwen2.5-0.5B-Instruct,primary,production_backlog,DLA,89.35555555555555,72.87407407407407,0,0,30,1,30,30,100.0,0,0.0,3,10.0,0,0.0,27,90.0,0,0.0,12,40.0,61.27635,37.563388,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(s, 0) + p * max(-s, 0)"",
+  ""horizon"": 4
+}
+```"
+P024,production_backlog-2,Qwen/Qwen2.5-0.5B-Instruct,primary,production_backlog,DLA,108.3395061728395,103.27249657064472,0,0,30,1,30,30,100.0,7,23.333333,14,46.666667,0,0.0,16,53.333333,0,0.0,12,40.0,21.652541,4.29313,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(net, 0) + p * max(-net, 0)"",
+  ""horizon"": 4
+}
+```"
+P028,production_backlog-3,Qwen/Qwen2.5-0.5B-Instruct,primary,production_backlog,DLA,217.52688614540466,132.10466392318241,0,0,30,1,30,30,100.0,0,0.0,3,10.0,0,0.0,27,90.0,0,0.0,12,40.0,61.27635,37.563388,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(s, 0) + p * max(-s, 0)"",
+  ""horizon"": 4
+}
+```"
+P032,production_backlog-4,Qwen/Qwen2.5-0.5B-Instruct,primary,production_backlog,DLA,138.5851851851852,156.48888888888888,0,1,30,1,30,30,100.0,0,0.0,3,10.0,0,0.0,27,90.0,0,0.0,12,40.0,61.27635,37.563388,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(s, 0) + p * max(-s, 0)"",
+  ""horizon"": 4
+}
+```"
+P036,returnable_packaging-1,Qwen/Qwen2.5-0.5B-Instruct,primary,returnable_packaging,DLA,40.84444444444444,38.4,1,0,30,1,30,30,100.0,18,60.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,14.404384,13.179103,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(net, 0) + p * max(-net, 0)"",
+  ""horizon"": 4
+}
+```"
+P040,returnable_packaging-2,Qwen/Qwen2.5-0.5B-Instruct,primary,returnable_packaging,DLA,57.65843621399177,53.65987654320988,1,0,30,1,30,30,100.0,18,60.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,14.404384,13.179103,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(net, 0) + p * max(-net, 0)"",
+  ""horizon"": 4
+}
+```"
+P044,returnable_packaging-3,Qwen/Qwen2.5-0.5B-Instruct,primary,returnable_packaging,DLA,102.67407407407407,77.01481481481481,0,0,30,1,30,30,100.0,18,60.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,14.404384,13.179103,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(net, 0) + p * max(-net, 0)"",
+  ""horizon"": 4
+}
+```"
+P048,returnable_packaging-4,Qwen/Qwen2.5-0.5B-Instruct,primary,returnable_packaging,DLA,79.46111111111111,72.63333333333334,0,0,30,1,30,30,100.0,18,60.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,14.404384,13.179103,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(net, 0) + p * max(-net, 0)"",
+  ""horizon"": 4
+}
+```"
+P050,retail_inventory-1,Qwen/Qwen2.5-1.5B-Instruct,primary,retail_inventory,CFA,145.0,44.4,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,223.026022,218.832374,"```json
+{""class"":""CFA"",""objective"":""c*k+(h+p)*min(max(q-s-inbound,d),storage)""}
+```"
+P052,retail_inventory-1,Qwen/Qwen2.5-1.5B-Instruct,primary,retail_inventory,DLA,50.13333333333334,44.4,0,0,30,1,30,30,100.0,5,16.666667,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,17.189139,15.62708,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(net,0)+p*max(-net,0)"",""horizon"":4}
+```"
+P056,retail_inventory-2,Qwen/Qwen2.5-1.5B-Instruct,primary,retail_inventory,DLA,90.4,73.779012345679,0,0,30,1,30,30,100.0,5,16.666667,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,17.189139,15.62708,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(net,0)+p*max(-net,0)"",""horizon"":4}
+```"
+P058,retail_inventory-3,Qwen/Qwen2.5-1.5B-Instruct,primary,retail_inventory,CFA,244.54074074074074,80.97407407407407,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,223.026022,218.832374,"```json
+{""class"":""CFA"",""objective"":""c*k+(h+p)*min(max(q-s-inbound,d),storage)""}
+```"
+P060,retail_inventory-3,Qwen/Qwen2.5-1.5B-Instruct,primary,retail_inventory,DLA,244.54074074074074,80.97407407407407,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,223.026022,218.832374,"```json
+{""class"":""DLA"",""stage"":""c*k+h*min(max(q-lo,0),lo) + p*min(max(0,-q-hi),hi)"",""horizon"":4}
+```"
+P064,retail_inventory-4,Qwen/Qwen2.5-1.5B-Instruct,primary,retail_inventory,DLA,105.86666666666666,95.64999999999999,0,0,30,1,30,30,100.0,5,16.666667,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,17.189139,15.62708,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(net,0)+p*max(-net,0)"",""horizon"":4}
+```"
+P066,production_backlog-1,Qwen/Qwen2.5-1.5B-Instruct,primary,production_backlog,CFA,775.0,72.87407407407407,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,12,40.0,800.64908,672.867803,"```json
+{""class"":""CFA"",""objective"":""c*k+(h+p)*min(max(q-s-inbound,d),0)+(p-c)*max(min(q-s-inbound,d),0)""}
+```"
+P068,production_backlog-1,Qwen/Qwen2.5-1.5B-Instruct,primary,production_backlog,DLA,66.07489711934156,72.87407407407407,1,1,30,1,30,30,100.0,7,23.333333,14,46.666667,0,0.0,16,53.333333,0,0.0,12,40.0,22.396807,4.957009,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(net,0)+p*max(-net,0)"",""horizon"":4}
+```"
+P070,production_backlog-2,Qwen/Qwen2.5-1.5B-Instruct,primary,production_backlog,CFA,614.0666666666667,103.27249657064472,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,12,40.0,800.64908,672.867803,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s -k*c + h*max(0, s) + p*max(0, -s)""
+}
+```"
+P072,production_backlog-2,Qwen/Qwen2.5-1.5B-Instruct,primary,production_backlog,DLA,108.3395061728395,103.27249657064472,0,0,30,1,30,30,100.0,7,23.333333,14,46.666667,0,0.0,16,53.333333,0,0.0,12,40.0,22.396807,4.957009,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(net,0)+p*max(-net,0)"",""horizon"":4}
+```"
+P074,production_backlog-3,Qwen/Qwen2.5-1.5B-Instruct,primary,production_backlog,CFA,859.3555555555555,132.10466392318241,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,12,40.0,800.64908,672.867803,"```json
+{""class"":""CFA"",""objective"":""c*k+(h+p)*min(max(q-s-inbound,d),0)+(p-c)*max(min(q-s-inbound,d),0)""}
+```"
+P076,production_backlog-3,Qwen/Qwen2.5-1.5B-Instruct,primary,production_backlog,DLA,169.97599451303154,132.10466392318241,0,0,30,1,30,30,100.0,7,23.333333,14,46.666667,0,0.0,16,53.333333,0,0.0,12,40.0,22.396807,4.957009,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(net,0)+p*max(-net,0)"",""horizon"":4}
+```"
+P078,production_backlog-4,Qwen/Qwen2.5-1.5B-Instruct,primary,production_backlog,CFA,165.44814814814816,156.48888888888888,0,0,30,1,30,30,100.0,5,16.666667,7,23.333333,0,0.0,23,76.666667,0,0.0,12,40.0,51.67179,30.629683,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s-h*max(s+q+d-inbound,0)-p*max(-(s+q+d-inbound),0)""
+}
+```"
+P080,production_backlog-4,Qwen/Qwen2.5-1.5B-Instruct,primary,production_backlog,DLA,119.73518518518519,156.48888888888888,0,1,30,1,30,30,100.0,7,23.333333,14,46.666667,0,0.0,16,53.333333,0,0.0,12,40.0,22.396807,4.957009,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(net,0)+p*max(-net,0)"",""horizon"":4}
+```"
+P084,returnable_packaging-1,Qwen/Qwen2.5-1.5B-Instruct,primary,returnable_packaging,DLA,115.0,38.4,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,201.066145,197.9842,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(s+q+min(d,lo),0)+p*max(-(s+q+min(d,lo)),0)"",""horizon"":4}
+```"
+P086,returnable_packaging-2,Qwen/Qwen2.5-1.5B-Instruct,primary,returnable_packaging,CFA,126.2,53.65987654320988,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,201.066145,197.9842,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s -k*c + h*max(0, s) + p*max(0, -s)""
+}
+```"
+P088,returnable_packaging-2,Qwen/Qwen2.5-1.5B-Instruct,primary,returnable_packaging,DLA,70.59444444444443,53.65987654320988,0,0,30,1,30,30,100.0,3,10.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,21.267776,19.956537,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(net,0)+p*max(-net,0)"",""horizon"":4}
+```"
+P090,returnable_packaging-3,Qwen/Qwen2.5-1.5B-Instruct,primary,returnable_packaging,CFA,151.38641975308641,77.01481481481481,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,138.051984,135.499399,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s-h*min(max(s+q+d-inbound,0),storage)-k*max(s+q+d-inbound,0)""
+}
+```"
+P094,returnable_packaging-4,Qwen/Qwen2.5-1.5B-Instruct,primary,returnable_packaging,CFA,201.86481481481482,72.63333333333334,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,138.051984,135.499399,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*s-h*max(s+q+min(d,inbound)-lo,0)-p*max(-(s+q+min(d,inbound))-hi,0)""
+}
+```"
+P096,returnable_packaging-4,Qwen/Qwen2.5-1.5B-Instruct,primary,returnable_packaging,DLA,86.3,72.63333333333334,0,0,30,1,30,30,100.0,3,10.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,21.267776,19.956537,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(net,0)+p*max(-net,0)"",""horizon"":4}
+```"
+P100,retail_inventory-1,HuggingFaceTB/SmolLM2-1.7B-Instruct,primary,retail_inventory,DLA,48.80000000000001,44.4,1,0,30,1,30,30,100.0,14,46.666667,1,3.333333,0,0.0,29,96.666667,0,0.0,30,100.0,14.145673,12.626261,"{
+  ""class"": ""DLA"",
+  ""stage"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)"",
+  ""horizon"": 3
+}"
+P106,retail_inventory-3,HuggingFaceTB/SmolLM2-1.7B-Instruct,primary,retail_inventory,CFA,244.54074074074074,80.97407407407407,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,223.026022,218.832374,"{
+  ""class"": ""CFA"",
+  ""objective"": ""0.8*q + 2*max(0, q - 0) + 0.8*max(0, 0 - 0) + 9*max(0, 0 - 0)""
+}"
+P108,retail_inventory-3,HuggingFaceTB/SmolLM2-1.7B-Instruct,primary,retail_inventory,DLA,104.3,80.97407407407407,0,0,30,1,30,30,100.0,14,46.666667,1,3.333333,0,0.0,29,96.666667,0,0.0,30,100.0,14.145673,12.626261,"{
+  ""class"": ""DLA"",
+  ""stage"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)"",
+  ""horizon"": 3
+}"
+P118,production_backlog-2,HuggingFaceTB/SmolLM2-1.7B-Instruct,primary,production_backlog,CFA,614.0666666666667,103.27249657064472,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,12,40.0,800.64908,672.867803,"{
+  ""class"": ""CFA"",
+  ""objective"": ""0.6000000000000001*q + 4*q + 0.6000000000000001 + 7""
+}"
+P120,production_backlog-2,HuggingFaceTB/SmolLM2-1.7B-Instruct,primary,production_backlog,DLA,115.47283950617283,103.27249657064472,0,0,30,1,30,30,100.0,5,16.666667,12,40.0,0,0.0,18,60.0,0,0.0,12,40.0,25.984568,7.377039,"{
+  ""class"": ""DLA"",
+  ""stage"": ""c*q+k*(q>0)+h*max(net,0)+p*max(-net,0)"",
+  ""horizon"": 3
+}"
+P130,returnable_packaging-1,HuggingFaceTB/SmolLM2-1.7B-Instruct,primary,returnable_packaging,CFA,115.0,38.4,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,201.066145,197.9842,"{
+  ""class"": ""CFA"",
+  ""objective"": ""0.4*q + 2*max(0, q - 0.4*(d - 0.5)) + 5*max(0, -q - 0.4*(d - 0.5)) + 1.0*q""
+}"
+P138,returnable_packaging-3,HuggingFaceTB/SmolLM2-1.7B-Instruct,primary,returnable_packaging,CFA,244.6222222222222,77.01481481481481,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,201.066145,197.9842,"{
+  ""class"": ""CFA"",
+  ""objective"": ""0.8*q + 2*max(0, q - 0.8*T - 0.8*max(0, net)) + 9*max(0, net)""
+}"
+P144,returnable_packaging-4,HuggingFaceTB/SmolLM2-1.7B-Instruct,primary,returnable_packaging,DLA,231.0,72.63333333333334,0,0,30,1,30,30,100.0,0,0.0,0,0.0,0,0.0,30,100.0,0,0.0,30,100.0,201.066145,197.9842,"{
+  ""class"": ""DLA"",
+  ""stage"": ""1.05 + 4 * (q > 0) + 1.0 * max(0, q - 0) + 11 * max(0, -q)"",
+  ""horizon"": 3
+}"

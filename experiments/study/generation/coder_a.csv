@@ -1,0 +1,73 @@
+id,label,reason
+R01,UNCLEAR,Gives cost fragments and a stock update but only says to minimize expected total cost.
+R02,UNCLEAR,The cost threshold requires actual demand and a preselected q whose magnitude is never given.
+R03,UNCLEAR,"Uses an undefined q and realized demand, then returns the smaller cost rather than its order."
+R04,UNCLEAR,Both costs depend on an undefined q. Their minimum gives no corresponding quantity.
+R05,UNCLEAR,Mentions enumeration but never defines the total score to minimize. The partial ordering term divides by zero at q=0.
+R06,UNCLEAR,Updates stock against forecasts and sums costs indexed by period without choosing an order.
+R07,PFA,Draws an integer directly from zero to a stock-dependent cap. The subsequent backlog formula uses the wrong sign.
+R08,PFA,Draws q directly from a forecast-based distribution or a bounded range. The later positive-cost branch leaves minimization unspecified.
+R09,UNCLEAR,"Returns a minimum of two cost amounts without identifying the order, and q is undefined."
+R10,CFA,"Loops over bounded q and stores the order with the highest current cost, reversing minimization and leaving max_cost uninitialized."
+R11,UNCLEAR,Lists conditional costs using an undefined q and cuts off without selecting a quantity.
+R12,OTHER,Minimizes a bounded linear objective over five separate orders. No stock transition links the decision periods.
+R13,UNCLEAR,Repeats nearly identical scenario costs and truncates before any order selection.
+R14,UNCLEAR,"Compares costs between periods, leaving the quantity within each period unspecified."
+R15,CFA,"Stores the q with greatest forecast-based current cost, reversing the stated goal and treating both stock signs as shortages."
+R16,UNCLEAR,Takes the minimum of a cost and zero using undefined q and current demand. Neither branch selects an order.
+R17,UNCLEAR,Gives a stock identity and cost components but never specifies which order to pick from the combinations.
+R18,CFA,"Defines a current score for each bounded q and an argmin loop, but the cost list is never populated and the return is inside the period loop."
+R19,UNCLEAR,"Tests cost against 12 with an undefined q and actual demand, then returns zero or the cost amount."
+R20,PFA,Gives an explicit threshold choosing zero or a capped residual. The threshold and residual depend circularly on q and use unseen demand.
+R21,PFA,"Orders the smaller of capacity and available storage every period, regardless of forecast or cost."
+R22,UNCLEAR,The quantity selector is an empty placeholder and the recursive call lacks a stopping condition.
+R23,CFA,"The prose explicitly selects the cheapest candidate using the weighted period costs, but the code accumulates all scores and returns a sum."
+R24,PFA,"Repeatedly assigns zero or capacity minus net stock. The rule uses demand and q itself, with contradictory zero-stock cases."
+R25,UNCLEAR,Sums ordering costs or breaks out of the loop without choosing q. The example value of five supplies no general rule.
+R26,PFA,"Uses the capacity and free-space minimum directly, calling this maximum allowable order a minimum."
+R27,UNCLEAR,Totals costs and defines forecast and receipt helpers but never decides how much to order.
+R28,OTHER,Minimizes a multi-period score over a single q. It passes q as an arrivals array and specifies no future order path.
+R29,UNCLEAR,"The negative-stock case returns zero, but the general case recurses and calls an unspecified order selector."
+R30,PFA,"Explicitly switches between the capped quantity and zero, but tests q against the cap before assigning it."
+R31,UNCLEAR,"Updates net stock and evaluates its cost, then prints a q that was never assigned."
+R32,UNCLEAR,Tracks maximum net stock and sums period costs without any order variable or selection.
+R33,UNCLEAR,Calls the same function recursively on identical inputs and returns its name without assigning a quantity.
+R34,CFA,"Keeps the lowest current forecast-based score over bounded orders, using all arrivals and an uninitialized comparison value."
+R35,PFA,Uses cost and stock thresholds to assign capacity or zero. Later steps override prior choices using post-demand stock.
+R36,UNCLEAR,"Mentions the stock versus forecast difference and gives only an upper bound, without specifying how the difference determines q."
+R37,UNCLEAR,Enumerates cost expressions involving forecast and net stock but omits an order selection.
+R38,PFA,Sets q to zero or the lesser of zero and a positive cost. Both branches yield zero despite circular cost inputs.
+R39,UNCLEAR,Calculates example costs for successive q values but cuts off before any choice or selection step.
+R40,PFA,"Draws an order at random under a computed limit, although a recursive call may never return that limit."
+R41,PFA,Returns zero at a stock threshold and otherwise draws a bounded random quantity. The period index is missing.
+R42,CFA,"Compares bounded orders by current forecast cost, keeping the highest instead of lowest. The period index and initial score are missing."
+R43,PFA,Randomly picks among three explicit quantities with equal probabilities. Two branches give zero when the forecast symbols agree.
+R44,PFA,Returns a capacity-clipped residual after a negative-stock check. The residual relies on a potentially nonterminating recursive call.
+R45,UNCLEAR,Derives several cost expressions but ends with a feasible interval and no choice within it.
+R46,UNCLEAR,States a goal of positive stock in more periods without specifying how candidate orders are selected.
+R47,UNCLEAR,The cost routine ignores its q input and the example q of three supplies no general decision.
+R48,CFA,Explicitly minimizes a forecast-weighted cost proxy over q. The stated weights and unit costs do not clearly vary with the candidate.
+R49,UNCLEAR,Compares total cost with unmet demand for an input q rather than choosing among order quantities.
+R50,UNCLEAR,"Compares ordering with not ordering, but the candidate q is neither an input nor specified anywhere."
+R51,UNCLEAR,"Gives a feasible interval and a no-action case based on net stock, then only says to minimize cost for the remaining cases."
+R52,PFA,"Specifies a threshold for zero or the capped order, using q and demand prematurely. The last instruction gives no candidate comparison."
+R53,CFA,Checks a range of q for the lowest period cost. The proxy divides by q and the claimed optimum of five is assumed.
+R54,PFA,Determines units delivered by direct capacity formulas. They use observed demand and may reference an uninitialized delivery amount.
+R55,UNCLEAR,"Sums costs across q and adjusts demand, with no selection of an order."
+R56,UNCLEAR,The self-referential cost has no base state and divides by zero. It calls the minimum cost value the order without identifying its quantity.
+R57,UNCLEAR,Returns cost times net stock using an undefined q and current demand without selecting an order.
+R58,PFA,Chooses zero or the capacity-clipped maximum by a cost threshold that already needs q and actual demand.
+R59,PFA,Takes the capacity and remaining-space minimum each period. The subsequent net-stock equation mixes two forecast terms.
+R60,PFA,"Sets allocated q to the minimum of supply, capacity and demand. Demand is fixed at zero and the loop can exit before assigning q."
+R61,PFA,Directly takes the lower of capacity and remaining space. The cost model charges shortages on positive inventory.
+R62,PFA,Clips net stock between zero and capacity. Net stock already includes unknown q and realized demand.
+R63,PFA,Specifies a three-way random choice in which two branches yield exactly the same capped quantity.
+R64,UNCLEAR,Computes many duplicate cost expressions for input q and truncates without selecting a quantity.
+R65,UNCLEAR,Derives a linear score for a given q but never selects an order from the feasible interval.
+R66,PFA,Uses a cost threshold of five for zero versus a capped residual. Cost needs q and realized demand and can yield fractional orders.
+R67,PFA,Branches on adjusted net stock and returns a capacity-clipped quantity. It uses actual demand and reads q before assignment.
+R68,PFA,Switches between zero and a capped residual at a cost of two. Both cost and residual use net stock containing q and demand.
+R69,PFA,Explicitly targets the smallest order that leaves nonnegative net stock. The code leaves demand and q undefined.
+R70,CFA,"Tests possible orders and updates on lower net stock as a proxy, starting at zero. The update direction can prevent reaching nonnegative stock."
+R71,PFA,The quantity step takes the capacity and remaining-space minimum with zero arrivals. The later costs do not affect that choice.
+R72,UNCLEAR,Clips an externally supplied q without specifying how to choose it. The example omits this required input.

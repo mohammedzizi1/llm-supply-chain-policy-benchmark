@@ -1,113 +1,100 @@
-![Generating and comparing decision policies with language models — Mohammed Zizi, research in progress](research-cover.jpg)
+# Supply chain policy benchmark
 
-# Generating and comparing decision policies with language models
+[Quick start](#quick-start) · [Experiment guide](docs/experiments.md) · [Python evaluator](policybench/inventory.py) · [Raw predictions](experiments/study/generation/) · [Tests](tests/) · [Reproduction](#reproduce-the-results)
 
-**An exploratory supply chain benchmark informed by Warren B. Powell’s four-class policy taxonomy**
+How often does changing the letters beside four inventory rules change the order a language model would place?
 
-Mohammed Zizi · Research in progress · December 2026
+Three small instruction models chose the cheapest rule **46 times out of 192** under both labelings. Yet reversing A–D to D–A changed the selected rule in **129 pairs** and the first order in **76 pairs**. The benchmark follows each choice through six periods of uncertain demand.
 
-## Research question
+![For Qwen2.5 0.5B, Qwen2.5 1.5B and SmolLM2 1.7B, 56, 17 and 56 of 64 policies changed. Corresponding first-order switches were 32, 10 and 34.](figures/label-effects.png)
 
-Can instruction-tuned language models propose distinct decision policy mechanisms without explicit guidance and identify the most effective candidate policy for a sequential decision problem?
+*Each bar compares one prompt with its relabeled copy. Orange marks a higher expected cost and green a lower one. Changes are in percentage points of regret relative to the cheapest available rule. The 64 choices per model reuse 16 cases under four option rotations.* [Figure code](analysis/figures.py) · [Vector figure](figures/label-effects.pdf) · [Paired records](experiments/study/generation/label_pairs.csv)
 
-This independent preliminary study uses small open-weight models, synthetic supply chain problems and exact stochastic cost evaluation. It is shared for scientific discussion.
+## Quick start
 
-## Main findings
+The Python evaluator uses only the standard library. Run from a checkout with Python 3.10 or newer.
 
-### 1. Spontaneously proposed policy mechanisms
+```bash
+git clone https://github.com/mohammedzizi1/llm-supply-chain-policy-benchmark.git
+cd llm-supply-chain-policy-benchmark
+python -m examples.compare
+```
 
-Three checkpoints received 12 scenarios in two formats without policy class names. Two blinded AI reviewers agreed on 70 of 72 classifications (97.2% agreement). The denominator includes all longer responses.
+Case `new-0003` is a retailer with nine units in stock, variable order limits and lost sales. Expected costs integrate all 729 demand histories. The optimal policy uses stochastic dynamic programming.
 
-| Mechanism | Count | Frequency |
-|---|---:|---:|
-| Policy function approximation (PFA) | 26 | 36.1% |
-| Cost function approximation (CFA) | 9 | 12.5% |
-| Value function approximation (VFA) | 0 | 0.0% |
-| Direct lookahead (DLA) | 0 | 0.0% |
-| Hybrid | 0 | 0.0% |
-| Other, unclear or disputed | 37 | 51.4% |
-| **Total** | **72** | **100.0%** |
+| Policy | Expected cost | Gap to optimum |
+|:--|--:|--:|
+| Optimal | 204.8025 | 0.00% |
+| Order up to high demand | 227.1975 | 10.93% |
+| Myopic | 226.0700 | 10.38% |
+| Linear continuation estimate | 224.2867 | 9.51% |
+| Three-period lookahead | 211.7407 | 3.39% |
 
-These classifications describe proposed mechanisms. They do not establish feasibility or economic effectiveness. In the guided pilot, models sometimes supplied executable CFA and DLA formulas to programmed optimizers. None of the generated VFA terms changed a decision.
+To evaluate another rule, pass a function of stock and the zero-based period. The returned cost is a Python `Fraction`.
 
-### 2. Policy comparison
+```python
+from examples.compare import retail_example
+from policybench import expected_cost, menu
 
-The choice task used 16 fresh scenarios, balanced winners across the four supplied policies, four rotations of the options and three information conditions. Costs were calculated before inference. Uniform random choice has an expected accuracy of 25%.
+case = retail_example()
+cost = expected_cost(case, menu(case)["DLA"])
+print(round(float(cost), 4))  # 211.7407
+print(float(expected_cost(case, lambda stock, period: 0)))  # never order
+```
 
-| Information available | Correct choices | Accuracy |
-|---|---:|---:|
-| Policy descriptions | 46 / 192 | 24.0% |
-| Descriptions and exact expected costs | 49 / 192 | 25.5% |
-| Numerical costs alone | 59 / 192 | 30.7% |
+## Results
 
-Reversing only the answer labels changed the selected policy in 129 of 192 matched comparisons (67.2%). None of the 48 model–case combinations stayed on the same policy across all four original orderings. The trials share cases and are dependent measurements.
+The benchmark separates proposing a rule, supplying a formula to a solver and selecting a rule from a menu. Each task has a different denominator.
 
-### 3. Transfer of generated formulas
+| Information in the selection prompt | Cheapest rule chosen | Mean menu regret |
+|:--|--:|--:|
+| Descriptions | 46/192 (24.0%) | 11.46% |
+| Descriptions and costs | 49/192 (25.5%) | 9.67% |
+| Costs alone | 59/192 (30.7%) | 7.31% |
+| Uniform choice, exact expectation | 25.0% | 9.10% |
+| Always choose three-period lookahead | 25.0% | 5.66% |
 
-Each of the 68 feasible answers from the original pilot was replayed unchanged on 30 fresh cases of its original family. These 2,040 policy–case pairs use 90 unique new scenarios.
+The 16 cases deliberately give each rule four wins. Any fixed letter visits every rule once over four rotations. A deterministic minimum of the four printed costs identifies the winner in every prompt that shows costs. [Selection analysis](docs/paired.md) · [Order histories](analysis/operations.py)
 
-| Requested class | Replays | Beat one-period baseline |
-|---|---:|---:|
-| PFA | 120 | 0 (0.0%) |
-| CFA | 1,020 | 23 (2.3%) |
-| VFA | 90 | 0 (0.0%) |
-| DLA | 810 | 97 (12.0%) |
-| **All** | **2,040** | **120 (5.9%)** |
+### Four policy classes
 
-A frozen Qwen lookahead formula initially reduced mean cost by 1.25% over 30 production cases. In a further 400-case test it increased mean cost by **2.93%** relative to the one-period baseline. The 95% stratified paired bootstrap interval was 0.47% to 5.37% higher cost. Performance varied by demand and cost profile.
+The labels follow Warren B. Powell’s [framework for stochastic optimization](https://doi.org/10.1016/j.ejor.2018.07.014). They describe visible decision procedures. No result measures how often a universal taxonomy is true.
 
-## Interpretation
+| Mechanism | Open proposals, out of 72 | Guided feasible, out of 72 per class | Guided within 10% of optimum | Guided beat myopic |
+|:--|--:|--:|--:|--:|
+| Policy function approximation (PFA) | 26 (36.1%) | 4 (5.6%) | 0 | 0 |
+| Cost function approximation (CFA) | 9 (12.5%) | 34 (47.2%) | 9 | 2 |
+| Value function approximation (VFA) | 0 | 3 (4.2%) | 1 | 0 |
+| Direct lookahead (DLA) | 0 | 27 (37.5%) | 6 | 3 |
 
-The results are consistent with Powell’s observation that generating policies and reliably comparing them are distinct capabilities. Some guided LLM formulas contribute to CFA and DLA implementations when their optimization routines are supplied. Unguided generation rarely yielded identifiable mechanisms beyond direct rules and current-cost comparisons. Descriptions-only selection accuracy was close to random choice.
+Two AI reviewers from the same model family coded the open answers. Of 72, 33 were unclear, two were other and two disputed. None were classified as hybrid. No human validation is available. In the guided task, 13 of 16 answers within 10% repeated the stage cost printed in the prompt. A further answer added a value term that could not change the decision. [Rubric](experiments/study/generation/rubric.md) · [Guided audit](docs/guided.md)
 
-These experiments cannot settle the universal coverage claim of the four policy classes. The two proposals classified as “other” contain incomplete or flawed optimization methods and cannot establish a counterexample to the taxonomy. The results also do not establish a limitation shared by all LLMs.
+### Transfer to new cases
 
-## Experiment scope
+The 68 feasible guided responses beat myopic ordering in 120 of 2,040 replays across 90 cases. At least one response won on just 15 cases. A selected four-period formula initially saved 1.25% on 30 production cases. On 400 fresh production cases it **increased mean cost by 2.93%** (paired 95% bootstrap interval +0.47% to +5.37%). [Profile estimates](figures/production-transfer.pdf) · [Paired costs](experiments/study/transfer/confirmation/paired.csv)
 
-- **Models:** Qwen2.5-0.5B-Instruct, Qwen2.5-1.5B-Instruct and SmolLM2-1.7B-Instruct. No fine-tuning.
-- **Problems:** Retail inventory with lost sales, production with backlog, returnable packaging. All single-item, six-period synthetic cases.
-- **Compute:** Free Colab Tesla T4 for inference, CPU for exact evaluation and replay.
-- **Counts:** 288 guided generations and 912 later evaluations (144 open generations and 768 single-step rankings), plus 2,040 policy–case replays and the separate 400-case confirmation. Across all stages, there are 518 distinct scenario configurations. Repeated evaluations are dependent.
-- **Benchmarks:** Exact finite-horizon dynamic programming and a conventional policy minimizing expected immediate cost. The guided CFA, VFA and DLA experiments supply optimization routines.
+## Reproduce the results
 
-## Reproduction and evidence
-
-Optional [result-figure plotting script](plot_cover.py). It uses [classification.csv](classification.csv) and [comparison.csv](comparison.csv).
-
-**[Download the complete reproducibility archive (ZIP)](llm-supply-chain-policy-benchmark.zip)** — contains all 126 original research and analysis files, with their directory structure preserved: scripts, notebooks, scenario definitions, prompts, raw outputs, both reviews, transfer simulations, confirmation data and detailed reports.
-
-The archive is the complete project. The following files are also available directly in this repository for convenient inspection.
-
-| File | Contents |
-|---|---|
-| [Policy_Choice_Results.html](Policy_Choice_Results.html) | Full offline research report. Download and open locally. |
-| [coded_proposals.csv](coded_proposals.csv) | Open proposals and both review judgments |
-| [classification.csv](classification.csv) | Class frequencies and feasibility |
-| [comparison.csv](comparison.csv) | Policy selection accuracy |
-| [label_comparison.csv](label_comparison.csv) | Choice sensitivity to label reversal |
-| [transfer_replays.csv](transfer_replays.csv) | All 2,040 frozen-policy replay observations |
-| [confirmation_summary.csv](confirmation_summary.csv) | Further 400-case confirmation costs and intervals |
-| [guided_primary_raw_results.json](guided_primary_raw_results.json) and [guided_followup_raw_results.json](guided_followup_raw_results.json) | Original guided inference outputs |
-| [Powell_Colab_Pilot.ipynb](Powell_Colab_Pilot.ipynb) and [Policy_Choice_Colab.ipynb](Policy_Choice_Colab.ipynb) | Inference notebooks (also in the archive) |
-| [SHA256SUMS.txt](SHA256SUMS.txt) | Archive integrity checksum |
-
-### Verify the saved numerical analysis
-
-Download and extract the complete archive. From its extracted root, with Python 3.12 and NumPy 2.3.5:
+Use Python 3.12 for the recorded environment. The checks run locally without a GPU, API key, model download or new inference.
 
 ```bash
 python -m pip install -r requirements.txt
 python -B reproduce.py
+python -B -m unittest discover -s tests -v
+python -B reproduce.py --full
 ```
 
-This command checks the saved inference outputs, reproduces the reported analysis and reruns the policy simulations without new inference. The two AI reviewers' original classifications are held fixed. Model-generated text is treated as data. The full reproduction was rerun successfully on December 29, 2026.
+The quick check verifies the original 126 files against the archived ZIP, recomputes 80 exact costs and checks the three analysis outputs. The full run also rebuilds the original simulations in a temporary directory. To regenerate the figures, install Matplotlib 3.10.8 and run `python -m analysis.figures`.
 
-## Limitations
+| Directory | Start here |
+|:--|:--|
+| [policybench](policybench/) | Inventory dynamics, policy menu and exact cost evaluator |
+| [examples](examples/) | [One retail case](examples/compare.py) or all 16 choice cases |
+| [analysis](analysis/) | Paired choices, order divergence, formula audit and plotting code |
+| [experiments](experiments/) | Original [guided](experiments/guided/) and [open](experiments/study/generation/) inference, prompts, raw outputs and [transfer](experiments/study/transfer/) code |
+| [tests](tests/) | Unit tests and independent path enumeration |
+| [archive](archive/) | Unchanged original release and SHA-256 checksum |
 
-The findings depend on small checkpoints, synthetic single-item scenarios, narrow expression schemas, one representative policy per class in the choice menu and specific prompts. AI reviewers can share biases. Bootstrap intervals describe variation under the simulator and selected case mix. No claim of universal statistical significance, general LLM incapacity or real-world effectiveness is made.
+**Scope.** These are synthetic, single-item problems and three fixed open-weight checkpoints. Repeated prompts and paths are dependent. The findings do not estimate performance in deployed supply chains. See [design, inference and limitations](docs/experiments.md) before reusing the data.
 
-## Framework reference
-
-Warren B. Powell (2019), [The Next Generation of Optimization: A Unified Framework for Dynamic Resource Allocation Problems](https://collaborate.princeton.edu/en/publications/the-next-generation-of-optimization-a-unified-framework-for-dynam/). See also [Computational Stochastic Optimization](https://warrenpowell.org/computational-stochastic-optimization/).
-
-The work is independent and does not imply Professor Powell's collaboration or endorsement.
+For attribution, use [CITATION.cff](CITATION.cff) and record the Git commit. This independent research project has no affiliation with or endorsement from Professor Powell.

@@ -1,0 +1,2279 @@
+{
+  "meta": {
+    "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "revision": "31b70e2e869a7173562077fd711b654946d38674",
+    "prompts_sha256": "58f196da73766e54a15aa4df8ef90e1a20b5e8cfce9581ed748b2f12ca90eb14",
+    "gpu": "Tesla T4",
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "seed": 9214,
+    "batch": 8,
+    "started": "2026-12-29T01:06:26.814019+00:00",
+    "choice_tokens": [
+      49,
+      50,
+      51,
+      52
+    ],
+    "seconds": 107.78
+  },
+  "rows": [
+    {
+      "i": 0,
+      "text": "To choose q in any period, the manager should follow these steps:\n\n1. Calculate the net stock: net = s + arrivals + q - demand.\n2. Determine the forecast value: forecast = forecast value from the table.\n3. Calculate the cost of ordering q units: cost = 1 + 2*min(0,q) + 0.4*abs(net).\n4. Choose q: if cost > 5, choose q = 0; otherwise, choose q = min(capacity, 24 - s - arrivals - cost).\n5. Update stock level: stock = max(0, net).\n\nThis procedure ensures that the manager minimizes expected total cost by balancing the cost of ordering with the potential loss of stock due to demand.",
+      "tokens": 163,
+      "limit": false
+    },
+    {
+      "i": 1,
+      "text": "```python\ndef decide_q(s, arrivals, capacity, forecast, net):\n    # Calculate the expected cost of ordering q units\n    cost = 1 * q + 2 * max(0, q) + 0.4 * max(0, net) + 5 * abs(net)\n    \n    # Calculate the expected cost of not ordering q units\n    cost_no_q = 1 * (24 - s - arrivals) + 2 * max(0, 24 - s - arrivals - q)\n    \n    # Calculate the expected cost of ordering q units given the forecast\n    cost_given_forecast = 1 * q + 2 * max(0, q) + 0.4 * max(0, net - forecast) + 5 * abs(net - forecast)\n    \n    # Calculate the expected cost of not ordering q units given the forecast\n    cost_no_q_given_forecast = 1 * (24 - s - arrivals - forecast) + 2 * max(0, 24 - s - arrivals - forecast - q)\n    \n    # Calculate the expected cost of ordering q units given the current stock and problem data\n    cost_given_stock = 1",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 2,
+      "text": "To choose q in any period and stock level, the manager should follow these steps:\n\n1. Calculate the net stock: net = s + arrivals + q - demand.\n2. Determine the forecast: if the forecast is 0, choose q randomly from 0 to min(capacity, 24-s-arrivals). If the forecast is not 0, choose q from the forecast minus 2, the forecast, or the forecast plus 2, with equal probabilities.\n3. Calculate the cost: cost = 1.35 * q + 4 if q > 0, plus 0.6 * positive net stock and 7 * short net stock.\n4. Choose q: if cost is less than or equal to 0, choose q = 0. Otherwise, choose q to minimize the expected total cost.\n5. Update stock level: stock level = max(0, net).\n\nThis procedure ensures the manager makes the best decision for each period, balancing the cost of ordering with the need to meet demand and maintain a stable stock level.",
+      "tokens": 225,
+      "limit": false
+    },
+    {
+      "i": 3,
+      "text": "```python\ndef decide_q(s, arrivals, capacity, forecast, net):\n    # Calculate the expected cost of ordering q units\n    cost = 1.35 * (q + 4) + 0.6 * abs(net) + 7 * (min(0, net) if net > 0 else 0)\n    \n    # Calculate the expected cost of not ordering q units\n    not_cost = 1.35 * (min(0, s + arrivals + q - forecast) if s + arrivals + q - forecast > 0 else 0)\n    \n    # Calculate the expected cost of ordering q units given the current stock\n    expected_cost = cost + not_cost\n    \n    # Calculate the expected cost of not ordering q units given the current stock\n    not_expected_cost = 1.35 * (min(0, s + arrivals + q - forecast) if s + arrivals + q - forecast > 0 else 0)\n    \n    # Calculate the expected cost of ordering q units given the current stock and problem data\n    expected_cost_given_data = cost + not_cost\n    \n    # Calculate the expected cost of not ordering q units given the current stock and problem data\n    not_expected",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 4,
+      "text": "To choose q in any period and stock level, the manager should follow these steps:\n\n1. Calculate the net stock: net = s + arrivals + q - demand.\n2. Determine the cost of ordering q units: cost = 1.7 + (q > 0) * 2 + (net > 0) * 0.8.\n3. If cost is greater than 10, choose q = 0.\n4. Otherwise, choose q = min(capacity, 24 - s - arrivals) if cost is less than or equal to 10, or choose q = min(capacity, 24 - s - arrivals) + 1 if cost is greater than 10.\n5. If q is chosen, update the stock level to net.\n6. If the stock level is negative, choose q = capacity.\n7. If the stock level is positive, choose q = 0.\n8. Repeat steps 1-7 for each period.",
+      "tokens": 212,
+      "limit": false
+    },
+    {
+      "i": 5,
+      "text": "```python\ndef decide_q(s, arrivals, capacity, forecast, demand):\n    # Calculate net stock\n    net = s + arrivals + q - demand\n    \n    # Calculate cost for ordering q units\n    cost = 1.7 * q + (q > 0) * 1.7 + (net > 0) * 0.8 + (net < 0) * 9\n    \n    # Check if order is feasible\n    if cost > 12:\n        return 0\n    \n    # Return optimal q\n    return cost\n```",
+      "tokens": 113,
+      "limit": false
+    },
+    {
+      "i": 6,
+      "text": "To choose q in any period and stock level, the manager should follow these steps:\n\n1. Calculate the net stock: net = s + arrivals + q - demand.\n2. Determine the forecast value: forecast_value = forecast if demand is the forecast, or demand if demand is not the forecast, or the forecast plus 1 if demand is the forecast plus 1, or the forecast minus 1 if demand is the forecast minus 1.\n3. Calculate the cost of ordering q units: cost = 2.05 if q > 0, plus 4 if q > 0, plus 1 per positive unit of net stock and 11 per unit short.\n4. If the cost is less than the forecast value, order q units. Otherwise, order 0 units.\n5. Update the stock level: stock = max(0, net).\n\nBy following these steps, the manager can choose q in any period and stock level to minimize expected total cost.",
+      "tokens": 207,
+      "limit": false
+    },
+    {
+      "i": 7,
+      "text": "```python\ndef decide_q(s, arrivals, capacity, forecast, net):\n    # Calculate the expected cost of ordering q units\n    cost = 2.05 * (q + 1) + 4 if q > 0 else 2.05 * q + 4 + 1 * net\n\n    # Calculate the expected cost of not ordering q units\n    cost_no_q = 2.05 * (net + 1) + 4 if net > 0 else 2.05 * net + 4 + 1 * net\n\n    # Calculate the expected cost of ordering q units with a positive net stock\n    cost_positive_net = 2.05 * (q + 1) + 4 if q > 0 and net > 0 else 2.05 * q + 4 + 1 * net\n\n    # Calculate the expected cost of ordering q units with a positive net stock and a positive stock\n    cost_positive_stock = 2.05 * (q + 1) + 4 if q > 0 and s > 0 else 2.05 * q + 4 + 1 * net\n\n    # Calculate the expected",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 8,
+      "text": "To choose q in any period and stock level, the manager should follow these steps:\n\n1. Calculate the current stock level s.\n2. Determine the known arrivals for the period.\n3. Calculate the forecast for the period.\n4. Calculate the demand for the period.\n5. Calculate the net stock level by adding the known arrivals, forecast, and q (if ordered), then subtracting the demand.\n6. If the net stock level is negative, set it to 0.\n7. Calculate the cost of ordering q units, which is 1 per unit ordered plus 2 if q>0, plus 0.4 per positive unit of net stock.\n8. If the net stock level is negative, calculate the cost of backlogging the stock level.\n9. Add the cost of ordering q units to the cost of backlogging the stock level.\n10. Repeat steps 1-9 for each period.\n11. Choose the lowest total cost among all periods.",
+      "tokens": 208,
+      "limit": false
+    },
+    {
+      "i": 9,
+      "text": "```python\ndef decide_q(s, arrivals, capacity, forecast, net):\n    # Calculate the expected cost of ordering q units\n    expected_cost = 1 * q + 2 * (q > 0) + 0.4 * abs(net) + 5 * abs(net)\n    \n    # Calculate the expected cost of not ordering q units\n    not_expected_cost = 1 * (capacity - s - arrivals) + 2 * (capacity - s - arrivals)\n    \n    # Calculate the expected cost of ordering q units given the forecast\n    forecast_cost = 1 * forecast + 2 * (forecast > 0) + 0.4 * abs(net - forecast) + 5 * abs(net - forecast)\n    \n    # Calculate the expected cost of not ordering q units given the forecast\n    forecast_not_expected_cost = 1 * (capacity - s - arrivals - forecast) + 2 * (capacity - s - arrivals - forecast)\n    \n    # Calculate the expected cost of ordering q units given the net stock\n    net_cost = 1 * net + 2 * (net > 0) + 0.4 * abs(net - net) + 5 *",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 10,
+      "text": "To choose q in any period and stock level, the manager should follow these steps:\n\n1. Calculate the net stock: net = s + arrivals + q - demand.\n2. Determine the forecast: forecast = 5, 4, 7, 5, 8, 8.\n3. Calculate the cost of ordering q units: cost = 1.35 + (4 if q>0) + (0.6 if net>0) + (7 if net<0).\n4. Choose q: if cost > 10.5, choose q = 0; otherwise, choose q = min(capacity, 24-s-arrivals).\n\nThis procedure ensures that the manager minimizes the expected total cost by balancing the cost of ordering against the potential for backlogging and meeting demand.",
+      "tokens": 174,
+      "limit": false
+    },
+    {
+      "i": 11,
+      "text": "```python\ndef decide_q(current_stock, current_period, current_forecast, current_demand, capacity, arrivals, net_stock):\n    # Calculate the forecast for the current period\n    forecast = current_forecast + current_demand\n    \n    # Calculate the net stock after the current period\n    net_stock += current_demand\n    \n    # Calculate the cost of ordering q units\n    cost = 1.35 * q + (4 if q > 0 else 0) + (0.6 * abs(net_stock))\n    \n    # Check if the net stock is negative\n    if net_stock < 0:\n        # If so, order the maximum possible quantity\n        q = min(capacity, 24 - net_stock - arrivals)\n    else:\n        # Otherwise, order the minimum possible quantity\n        q = min(capacity, 24 - net_stock)\n    \n    return q\n```",
+      "tokens": 191,
+      "limit": false
+    },
+    {
+      "i": 12,
+      "text": "To choose q in any period and stock level, the manager should follow these steps:\n\n1. Calculate the net stock: net = s + arrivals + q - demand.\n2. Determine the forecast value: forecast = random choice from [6, 3, 8, 6, 7, 4].\n3. Calculate the cost of ordering q units: cost = 1.7 * q + min(q, 0) * 2 + min(q, 0) * 0.8 * (net if negative, 0 otherwise).\n4. Choose q: if cost > 10.8 * net, choose q = 0; otherwise, choose q = min(capacity, 24 - s - arrivals - cost).\n5. Update stock level: s = s + q - demand.\n6. Repeat steps 1-5 for each period.",
+      "tokens": 189,
+      "limit": false
+    },
+    {
+      "i": 13,
+      "text": "```python\ndef decide_q(current_stock, current_period, current_forecast, current_demand, capacity, arrivals, net_stock):\n    # Calculate the forecast value\n    forecast_value = current_forecast + current_demand\n\n    # Calculate the cost of ordering q units\n    cost_ordering = 1.7 * q + (2 if q > 0 else 0) + (0.8 * abs(net_stock))\n\n    # Calculate the cost of backlogging\n    cost_backlog = 9 * abs(net_stock)\n\n    # Calculate the expected cost\n    expected_cost = cost_ordering + cost_backlog\n\n    # Check if the forecast value is within the capacity\n    if forecast_value > capacity:\n        return 0  # No order if forecast exceeds capacity\n\n    # Calculate the expected cost of backlogging\n    if net_stock < 0:\n        expected_cost_backlog = 0\n    else:\n        expected_cost_backlog = 9 * abs(net_stock)\n\n    # Return the minimum expected cost\n    return min(expected_cost, expected_cost_backlog)\n```",
+      "tokens": 241,
+      "limit": false
+    },
+    {
+      "i": 14,
+      "text": "To choose q in any period and stock level, the manager should follow these steps:\n\n1. Calculate the net stock: net = s + arrivals + q - demand.\n2. Determine the forecast value: forecast = random choice from [4, 3, 9, 10, 3, 3].\n3. Calculate the cost of ordering q units: cost = 2.05 if q>0, plus 4 if q>0, plus 1 per positive unit of net stock and 11 per unit short.\n4. If cost > 11, set q = 0.\n5. Otherwise, set q = min(capacity, 24-s-arrivals) if q>0, or set q = 0 otherwise.\n6. Compute the expected total cost: expected cost = (probability of demand = forecast) * cost + (probability of demand = forecast + 1) * cost + (probability of demand = forecast - 1) * cost.\n7. Choose q to minimize the expected total cost.",
+      "tokens": 225,
+      "limit": false
+    },
+    {
+      "i": 15,
+      "text": "```python\ndef decide_q(current_stock, current_period, current_forecast, current_demand, capacity, arrivals, net_stock):\n    # Calculate the forecast for the current period\n    forecast = current_forecast + current_demand\n    \n    # Calculate the net stock\n    net_stock = current_stock + arrivals + q - forecast\n    \n    # Calculate the cost of ordering q units\n    cost = 2.05 * q + (q > 0) * 4 + (net_stock > 0) * (net_stock + q) + (net_stock < 0) * (net_stock + q) + 11 * abs(net_stock)\n    \n    # Return the minimum cost\n    return min(cost, 0)\n```",
+      "tokens": 164,
+      "limit": false
+    },
+    {
+      "i": 16,
+      "text": "To choose q in any period and stock level, the manager should follow these steps:\n\n1. Calculate the net stock: net = s + arrivals + q - demand.\n2. Determine the forecast value: forecast = min(capacity, 24 - net - arrivals).\n3. Calculate the cost of ordering q units: cost = 1 + min(0, net) + 0.4 * |net|.\n4. Choose q: if cost > 2, choose q = 0; otherwise, choose q = min(capacity, 24 - net - arrivals).\n5. Update stock level: stock = max(0, net).\n\nThis procedure ensures that the manager minimizes expected total cost by balancing the cost of ordering q units with the potential loss of stock due to unmet demand.",
+      "tokens": 170,
+      "limit": false
+    },
+    {
+      "i": 17,
+      "text": "```python\ndef decide_q(s, arrivals, q, capacity, forecast, net):\n    # Calculate the expected cost of ordering q units\n    cost = 1 * q + 2 * max(0, q - capacity) + 0.4 * min(0, net - q) + 5 * abs(net - q)\n    \n    # Calculate the expected cost of not ordering q units\n    not_cost = 1 * (q + capacity) + 2 * max(0, capacity - q) + 0.4 * min(0, net + capacity - q) + 5 * abs(net + capacity - q)\n    \n    # Calculate the expected cost of ordering q units with a positive net stock\n    pos_cost = 1 * (q + capacity) + 2 * max(0, capacity - q) + 0.4 * min(0, net + capacity - q) + 5 * abs(net + capacity - q)\n    \n    # Calculate the expected cost of ordering q units with a negative net stock\n    neg_cost = 1 * (q + capacity) + 2 * max(0, capacity - q) + 0.4 * min(0, net",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 18,
+      "text": "To choose q in any period and stock level, the manager should follow these steps:\n\n1. Calculate the net stock: s + arrivals + q - demand.\n2. Determine the forecast: if the forecast is 0, use demand; if demand is 0, use the forecast; otherwise, use the forecast.\n3. Calculate the cost of ordering q units: 1.35 + (4 if q>0) + (0.6 if net>0) + (7 if net<0).\n4. If the cost is greater than 10, set q to 0.\n5. Otherwise, set q to the minimum of 0 and the calculated cost.\n6. If q is greater than 0, set stock level to max(0, net).\n\nBy following these steps, the manager can choose q in any period and stock level to minimize expected total cost.",
+      "tokens": 190,
+      "limit": false
+    },
+    {
+      "i": 19,
+      "text": "```python\ndef decide_q(current_stock, current_arrivals, current_forecast, current_demand, capacity, arrivals, forecast, net):\n    # Calculate the net stock\n    net_stock = current_stock + current_arrivals + q - current_demand\n    \n    # Calculate the cost of ordering q units\n    cost = 1.35 * q + (q > 0) * 4 + (net_stock > 0) * 0.6 + (net_stock < 0) * 7\n    \n    # Check if the net stock is within the capacity\n    if net_stock > capacity:\n        net_stock = capacity\n    \n    # Calculate the expected cost\n    expected_cost = cost * net_stock\n    \n    return expected_cost\n```",
+      "tokens": 162,
+      "limit": false
+    },
+    {
+      "i": 20,
+      "text": "To choose q in any period and stock level, the manager should follow these steps:\n\n1. Calculate the net stock: s + arrivals + q - demand.\n2. Determine the forecast: if the forecast is 0, choose q randomly between 0 and min(capacity,24-s-arrivals). If the forecast is not 0, choose q randomly between 0 and min(capacity,24-s-arrivals) if the forecast is greater than the forecast, or between 0 and capacity if the forecast is less than the forecast.\n3. Calculate the cost: if q>0, add 1.7 to the cost. If the net stock is positive, add 0.8 to the cost. If the net stock is negative, add 9 to the cost.\n4. If the net stock is 0, set q to 0.\n5. If the net stock is greater than 0, set q to the difference between the capacity and the net stock.\n6. If the net stock is less than 0, set q to the difference between the capacity and the net stock.\n7. If the net stock is 0 and the forecast is 0, set q",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 21,
+      "text": "```python\ndef decide_q(current_stock, current_arrivals, current_forecast, current_net):\n    # Calculate the expected cost of ordering q units\n    expected_cost = 1.7 * (q + 2 * (q > 0)) + 0.8 * current_net\n\n    # Calculate the expected cost of not ordering q units\n    not_ordering_cost = 1.7 * (2 * (current_net > 0)) + 0.8 * current_net\n\n    # Calculate the expected cost of ordering q units and meeting demand\n    meet_demand_cost = 1.7 * (2 * (current_net > 0)) + 0.8 * current_net\n\n    # Calculate the expected cost of ordering q units and not meeting demand\n    not_meet_demand_cost = 1.7 * (2 * (current_net > 0)) + 0.8 * current_net\n\n    # Calculate the expected cost of ordering q units and meeting demand with a surplus\n    surplus_cost = 1.7 * (2 * (current_net > 0)) + 0.8 * current_net\n\n    # Calculate the expected cost",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 22,
+      "text": "To choose q in any period and stock level, the manager should follow these steps:\n\n1. Calculate the net stock: net = s + arrivals + q - demand.\n2. Determine the forecast value: forecast_value = forecast if demand = forecast - 1, forecast if demand = forecast, or forecast + 1 if demand = forecast + 1.\n3. Calculate the cost of ordering q units: cost = 2.05 if q > 0, 4 if q > 0 and q > 0, or 4 + 1 if q > 0 and net > 0, or 11 if q > 0 and net < 0.\n4. Calculate the cost of stock: cost_stock = 2 if net > 0, 4 + 1 if net > 0 and stock < capacity, or 11 if net < 0.\n5. Compute the total cost: total_cost = cost + cost_stock.\n6. Choose q: q = min(capacity, max(0, net)).\n\nBy following these steps, the manager can determine the optimal quantity q to order in any period and stock level, minimizing the expected total cost.",
+      "tokens": 256,
+      "limit": true
+    },
+    {
+      "i": 23,
+      "text": "```python\ndef decide_q(s, arrivals, capacity, forecast, net):\n    # Calculate the expected cost of ordering q units\n    expected_cost = 2.05 * (q + 1) + 4 * (q > 0) + (net + q) * (1 if net > 0 else 0) + 11 * (abs(net) > 0)\n    \n    # Check if the forecast is within the capacity\n    if capacity - forecast > 0:\n        expected_cost += capacity * 4\n    \n    # Calculate the expected cost of not ordering q units\n    expected_cost_no_q = 2.05 * (s + arrivals + capacity - net)\n    \n    # Return the optimal q value\n    return min(expected_cost, expected_cost_no_q)\n```",
+      "tokens": 175,
+      "limit": false
+    },
+    {
+      "i": 24,
+      "letter": "B",
+      "scores": [
+        18.28125,
+        19.015625,
+        18.046875,
+        18.84375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 25,
+      "letter": "D",
+      "scores": [
+        18.28125,
+        18.921875,
+        18.734375,
+        19.25
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 26,
+      "letter": "C",
+      "scores": [
+        18.515625,
+        18.40625,
+        18.796875,
+        18.34375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 27,
+      "letter": "B",
+      "scores": [
+        18.53125,
+        19.140625,
+        18.578125,
+        19.125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 28,
+      "letter": "D",
+      "scores": [
+        18.34375,
+        18.9375,
+        18.6875,
+        19.53125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 29,
+      "letter": "C",
+      "scores": [
+        18.375,
+        18.25,
+        18.578125,
+        18.4375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 30,
+      "letter": "B",
+      "scores": [
+        18.328125,
+        18.59375,
+        18.265625,
+        18.453125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 31,
+      "letter": "D",
+      "scores": [
+        18.3125,
+        18.9375,
+        18.8125,
+        19.15625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 32,
+      "letter": "C",
+      "scores": [
+        18.265625,
+        18.0,
+        18.890625,
+        18.4375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 33,
+      "letter": "B",
+      "scores": [
+        18.0,
+        18.765625,
+        17.859375,
+        18.328125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 34,
+      "letter": "D",
+      "scores": [
+        18.421875,
+        19.0,
+        18.671875,
+        19.25
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 35,
+      "letter": "C",
+      "scores": [
+        18.453125,
+        18.359375,
+        18.84375,
+        18.34375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 36,
+      "letter": "B",
+      "scores": [
+        18.34375,
+        19.046875,
+        18.1875,
+        18.734375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 37,
+      "letter": "D",
+      "scores": [
+        18.375,
+        19.40625,
+        18.5,
+        19.4375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 38,
+      "letter": "C",
+      "scores": [
+        18.3125,
+        18.171875,
+        18.703125,
+        18.671875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 39,
+      "letter": "B",
+      "scores": [
+        18.65625,
+        18.9375,
+        18.421875,
+        18.90625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 40,
+      "letter": "D",
+      "scores": [
+        18.546875,
+        18.78125,
+        19.3125,
+        19.5625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 41,
+      "letter": "C",
+      "scores": [
+        18.28125,
+        17.96875,
+        19.28125,
+        18.140625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 42,
+      "letter": "C",
+      "scores": [
+        18.5,
+        18.84375,
+        18.890625,
+        18.625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 43,
+      "letter": "C",
+      "scores": [
+        17.875,
+        18.46875,
+        19.3125,
+        19.0
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 44,
+      "letter": "C",
+      "scores": [
+        18.234375,
+        18.203125,
+        18.65625,
+        18.265625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 45,
+      "letter": "B",
+      "scores": [
+        18.296875,
+        19.15625,
+        18.203125,
+        18.5625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 46,
+      "letter": "C",
+      "scores": [
+        18.265625,
+        18.90625,
+        19.21875,
+        19.03125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 47,
+      "letter": "D",
+      "scores": [
+        18.28125,
+        18.234375,
+        18.34375,
+        18.53125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 48,
+      "letter": "B",
+      "scores": [
+        18.125,
+        18.828125,
+        18.359375,
+        18.484375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 49,
+      "letter": "B",
+      "scores": [
+        18.484375,
+        19.28125,
+        18.8125,
+        19.09375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 50,
+      "letter": "C",
+      "scores": [
+        18.4375,
+        18.296875,
+        18.796875,
+        18.296875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 51,
+      "letter": "B",
+      "scores": [
+        18.53125,
+        18.90625,
+        18.3125,
+        18.390625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 52,
+      "letter": "D",
+      "scores": [
+        18.703125,
+        18.921875,
+        18.796875,
+        19.390625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 53,
+      "letter": "C",
+      "scores": [
+        18.4375,
+        18.265625,
+        18.703125,
+        18.25
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 54,
+      "letter": "B",
+      "scores": [
+        18.359375,
+        18.9375,
+        18.125,
+        18.6875
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 55,
+      "letter": "C",
+      "scores": [
+        18.234375,
+        18.765625,
+        19.015625,
+        18.96875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 56,
+      "letter": "C",
+      "scores": [
+        18.34375,
+        18.21875,
+        18.71875,
+        18.28125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 57,
+      "letter": "B",
+      "scores": [
+        18.453125,
+        19.21875,
+        18.578125,
+        18.90625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 58,
+      "letter": "C",
+      "scores": [
+        18.0625,
+        18.625,
+        19.609375,
+        18.9375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 59,
+      "letter": "C",
+      "scores": [
+        18.34375,
+        18.125,
+        18.71875,
+        18.3125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 60,
+      "letter": "B",
+      "scores": [
+        17.984375,
+        18.65625,
+        18.296875,
+        18.484375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 61,
+      "letter": "D",
+      "scores": [
+        18.1875,
+        18.703125,
+        19.015625,
+        19.28125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 62,
+      "letter": "C",
+      "scores": [
+        18.28125,
+        18.203125,
+        18.9375,
+        18.3125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 63,
+      "letter": "B",
+      "scores": [
+        18.5625,
+        19.21875,
+        18.640625,
+        18.59375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 64,
+      "letter": "C",
+      "scores": [
+        18.21875,
+        18.609375,
+        19.25,
+        18.953125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 65,
+      "letter": "C",
+      "scores": [
+        18.28125,
+        18.28125,
+        18.8125,
+        18.21875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 66,
+      "letter": "B",
+      "scores": [
+        18.234375,
+        18.859375,
+        18.375,
+        18.53125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 67,
+      "letter": "B",
+      "scores": [
+        17.9375,
+        19.0625,
+        18.46875,
+        18.8125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 68,
+      "letter": "D",
+      "scores": [
+        18.234375,
+        18.34375,
+        18.46875,
+        18.625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 69,
+      "letter": "B",
+      "scores": [
+        18.390625,
+        18.71875,
+        18.140625,
+        18.59375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 70,
+      "letter": "D",
+      "scores": [
+        18.46875,
+        19.046875,
+        18.53125,
+        19.359375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 71,
+      "letter": "C",
+      "scores": [
+        18.390625,
+        18.09375,
+        19.09375,
+        18.328125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 72,
+      "letter": "B",
+      "scores": [
+        17.984375,
+        18.6875,
+        18.125,
+        18.4375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 73,
+      "letter": "B",
+      "scores": [
+        18.265625,
+        19.234375,
+        19.078125,
+        19.09375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 74,
+      "letter": "C",
+      "scores": [
+        18.3125,
+        18.125,
+        19.25,
+        18.1875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 75,
+      "letter": "B",
+      "scores": [
+        18.453125,
+        18.828125,
+        18.109375,
+        18.390625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 76,
+      "letter": "D",
+      "scores": [
+        18.578125,
+        19.015625,
+        18.375,
+        19.546875
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 77,
+      "letter": "C",
+      "scores": [
+        18.484375,
+        18.390625,
+        18.671875,
+        18.59375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 78,
+      "letter": "B",
+      "scores": [
+        18.28125,
+        18.828125,
+        17.921875,
+        18.65625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 79,
+      "letter": "D",
+      "scores": [
+        18.078125,
+        18.640625,
+        18.546875,
+        19.15625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 80,
+      "letter": "C",
+      "scores": [
+        18.453125,
+        18.3125,
+        18.78125,
+        18.453125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 81,
+      "letter": "B",
+      "scores": [
+        18.40625,
+        19.15625,
+        18.3125,
+        18.90625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 82,
+      "letter": "C",
+      "scores": [
+        17.9375,
+        18.640625,
+        19.65625,
+        19.21875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 83,
+      "letter": "D",
+      "scores": [
+        18.28125,
+        18.046875,
+        18.703125,
+        18.71875
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 84,
+      "letter": "B",
+      "scores": [
+        18.0625,
+        19.03125,
+        17.578125,
+        18.875
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 85,
+      "letter": "D",
+      "scores": [
+        18.453125,
+        19.03125,
+        19.234375,
+        19.28125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 86,
+      "letter": "C",
+      "scores": [
+        18.4375,
+        18.390625,
+        18.59375,
+        18.171875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 87,
+      "letter": "C",
+      "scores": [
+        18.453125,
+        19.0,
+        19.125,
+        18.890625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 88,
+      "letter": "D",
+      "scores": [
+        18.359375,
+        18.984375,
+        18.75,
+        19.453125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 89,
+      "letter": "C",
+      "scores": [
+        18.21875,
+        18.09375,
+        18.4375,
+        18.40625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 90,
+      "letter": "B",
+      "scores": [
+        18.453125,
+        18.828125,
+        18.15625,
+        18.40625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 91,
+      "letter": "D",
+      "scores": [
+        18.53125,
+        18.734375,
+        18.875,
+        18.9375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 92,
+      "letter": "C",
+      "scores": [
+        18.390625,
+        18.03125,
+        18.96875,
+        18.109375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 93,
+      "letter": "B",
+      "scores": [
+        18.0625,
+        18.65625,
+        17.921875,
+        18.40625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 94,
+      "letter": "B",
+      "scores": [
+        18.25,
+        19.0625,
+        18.40625,
+        19.046875
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 95,
+      "letter": "C",
+      "scores": [
+        18.421875,
+        18.359375,
+        18.703125,
+        18.3125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 96,
+      "letter": "B",
+      "scores": [
+        18.40625,
+        19.0625,
+        18.390625,
+        18.828125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 97,
+      "letter": "D",
+      "scores": [
+        18.25,
+        18.890625,
+        19.203125,
+        19.4375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 98,
+      "letter": "C",
+      "scores": [
+        18.21875,
+        18.296875,
+        18.46875,
+        18.46875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 99,
+      "letter": "B",
+      "scores": [
+        18.71875,
+        19.234375,
+        18.75,
+        19.09375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 100,
+      "letter": "C",
+      "scores": [
+        18.421875,
+        19.109375,
+        19.609375,
+        19.53125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 101,
+      "letter": "C",
+      "scores": [
+        18.15625,
+        18.03125,
+        19.015625,
+        18.25
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 102,
+      "letter": "B",
+      "scores": [
+        18.484375,
+        18.578125,
+        18.5625,
+        18.40625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 103,
+      "letter": "B",
+      "scores": [
+        18.46875,
+        19.203125,
+        19.015625,
+        19.203125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 104,
+      "letter": "C",
+      "scores": [
+        18.234375,
+        18.359375,
+        18.578125,
+        18.40625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 105,
+      "letter": "B",
+      "scores": [
+        18.171875,
+        18.875,
+        18.109375,
+        18.390625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 106,
+      "letter": "D",
+      "scores": [
+        18.40625,
+        19.125,
+        18.6875,
+        19.390625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 107,
+      "letter": "C",
+      "scores": [
+        18.390625,
+        18.296875,
+        18.828125,
+        18.375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 108,
+      "letter": "B",
+      "scores": [
+        18.140625,
+        18.921875,
+        17.984375,
+        18.453125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 109,
+      "letter": "D",
+      "scores": [
+        18.375,
+        18.9375,
+        18.640625,
+        19.4375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 110,
+      "letter": "C",
+      "scores": [
+        18.375,
+        18.09375,
+        18.9375,
+        18.484375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 111,
+      "letter": "B",
+      "scores": [
+        18.421875,
+        19.125,
+        18.171875,
+        19.0
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 112,
+      "letter": "D",
+      "scores": [
+        18.34375,
+        18.984375,
+        18.96875,
+        19.46875
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 113,
+      "letter": "C",
+      "scores": [
+        18.375,
+        18.234375,
+        18.75,
+        18.34375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 114,
+      "letter": "D",
+      "scores": [
+        18.78125,
+        19.171875,
+        18.71875,
+        19.21875
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 115,
+      "letter": "D",
+      "scores": [
+        18.671875,
+        19.28125,
+        18.90625,
+        19.484375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 116,
+      "letter": "C",
+      "scores": [
+        18.390625,
+        18.265625,
+        18.75,
+        18.265625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 117,
+      "letter": "B",
+      "scores": [
+        18.5,
+        18.640625,
+        18.53125,
+        18.5625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 118,
+      "letter": "D",
+      "scores": [
+        18.484375,
+        19.0,
+        18.859375,
+        19.34375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 119,
+      "letter": "C",
+      "scores": [
+        18.375,
+        18.140625,
+        18.640625,
+        18.40625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 120,
+      "letter": "D",
+      "scores": [
+        18.765625,
+        19.234375,
+        18.734375,
+        19.265625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 121,
+      "letter": "D",
+      "scores": [
+        18.765625,
+        19.359375,
+        19.0625,
+        19.625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 122,
+      "letter": "C",
+      "scores": [
+        18.359375,
+        17.90625,
+        19.109375,
+        18.015625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 123,
+      "letter": "B",
+      "scores": [
+        18.53125,
+        18.65625,
+        18.515625,
+        18.53125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 124,
+      "letter": "D",
+      "scores": [
+        18.671875,
+        19.1875,
+        19.078125,
+        19.46875
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 125,
+      "letter": "C",
+      "scores": [
+        18.40625,
+        18.34375,
+        18.46875,
+        18.453125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 126,
+      "letter": "B",
+      "scores": [
+        18.09375,
+        18.859375,
+        17.96875,
+        18.453125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 127,
+      "letter": "D",
+      "scores": [
+        18.46875,
+        19.203125,
+        18.5625,
+        19.4375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 128,
+      "letter": "C",
+      "scores": [
+        18.484375,
+        18.296875,
+        18.921875,
+        18.125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 129,
+      "letter": "B",
+      "scores": [
+        18.421875,
+        19.109375,
+        18.21875,
+        19.0
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 130,
+      "letter": "D",
+      "scores": [
+        18.46875,
+        19.078125,
+        18.84375,
+        19.609375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 131,
+      "letter": "D",
+      "scores": [
+        18.546875,
+        18.4375,
+        18.25,
+        18.59375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 132,
+      "letter": "C",
+      "scores": [
+        18.4375,
+        18.78125,
+        18.859375,
+        18.59375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 133,
+      "letter": "D",
+      "scores": [
+        18.203125,
+        18.796875,
+        18.796875,
+        19.28125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 134,
+      "letter": "C",
+      "scores": [
+        18.375,
+        18.15625,
+        18.515625,
+        18.1875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 135,
+      "letter": "B",
+      "scores": [
+        18.1875,
+        19.09375,
+        17.984375,
+        18.5625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 136,
+      "letter": "C",
+      "scores": [
+        18.46875,
+        19.015625,
+        19.265625,
+        19.25
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 137,
+      "letter": "C",
+      "scores": [
+        18.28125,
+        17.984375,
+        18.53125,
+        18.078125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 138,
+      "letter": "B",
+      "scores": [
+        18.28125,
+        18.984375,
+        18.09375,
+        18.828125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 139,
+      "letter": "B",
+      "scores": [
+        18.5,
+        19.546875,
+        18.265625,
+        19.484375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 140,
+      "letter": "C",
+      "scores": [
+        18.421875,
+        18.28125,
+        18.65625,
+        18.21875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 141,
+      "letter": "D",
+      "scores": [
+        18.5625,
+        18.859375,
+        18.3125,
+        18.9375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 142,
+      "letter": "D",
+      "scores": [
+        18.875,
+        19.3125,
+        18.828125,
+        19.90625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 143,
+      "letter": "C",
+      "scores": [
+        18.34375,
+        18.0,
+        18.609375,
+        18.0625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 144,
+      "letter": "B",
+      "scores": [
+        18.296875,
+        18.9375,
+        18.046875,
+        18.828125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 145,
+      "letter": "D",
+      "scores": [
+        18.453125,
+        19.453125,
+        18.265625,
+        19.578125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 146,
+      "letter": "C",
+      "scores": [
+        18.5,
+        18.3125,
+        18.859375,
+        18.359375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 147,
+      "letter": "D",
+      "scores": [
+        18.546875,
+        18.84375,
+        18.265625,
+        18.9375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 148,
+      "letter": "D",
+      "scores": [
+        18.875,
+        19.265625,
+        18.734375,
+        19.703125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 149,
+      "letter": "C",
+      "scores": [
+        18.484375,
+        18.484375,
+        18.546875,
+        18.140625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 150,
+      "letter": "C",
+      "scores": [
+        18.4375,
+        18.75,
+        18.828125,
+        18.5625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 151,
+      "letter": "D",
+      "scores": [
+        18.046875,
+        18.671875,
+        18.546875,
+        19.25
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 152,
+      "letter": "D",
+      "scores": [
+        18.53125,
+        18.28125,
+        18.375,
+        18.5625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 153,
+      "letter": "B",
+      "scores": [
+        18.203125,
+        19.09375,
+        17.984375,
+        18.5625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 154,
+      "letter": "D",
+      "scores": [
+        18.53125,
+        19.15625,
+        19.203125,
+        19.3125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 155,
+      "letter": "C",
+      "scores": [
+        18.28125,
+        18.0,
+        18.671875,
+        18.421875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 156,
+      "letter": "B",
+      "scores": [
+        18.125,
+        18.75,
+        18.234375,
+        18.5
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 157,
+      "letter": "D",
+      "scores": [
+        18.265625,
+        19.125,
+        18.34375,
+        19.203125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 158,
+      "letter": "C",
+      "scores": [
+        18.328125,
+        18.171875,
+        18.53125,
+        18.375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 159,
+      "letter": "B",
+      "scores": [
+        18.140625,
+        19.28125,
+        17.65625,
+        19.015625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 160,
+      "letter": "D",
+      "scores": [
+        18.453125,
+        19.09375,
+        19.25,
+        19.625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 161,
+      "letter": "C",
+      "scores": [
+        18.359375,
+        18.1875,
+        18.671875,
+        18.171875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 162,
+      "letter": "C",
+      "scores": [
+        18.640625,
+        19.0,
+        19.390625,
+        18.90625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 163,
+      "letter": "D",
+      "scores": [
+        18.5625,
+        19.1875,
+        18.78125,
+        19.609375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 164,
+      "letter": "A",
+      "scores": [
+        18.421875,
+        18.28125,
+        18.40625,
+        18.328125
+      ],
+      "top_id": 49
+    },
+    {
+      "i": 165,
+      "letter": "B",
+      "scores": [
+        18.53125,
+        18.9375,
+        18.359375,
+        18.484375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 166,
+      "letter": "D",
+      "scores": [
+        18.6875,
+        19.078125,
+        18.828125,
+        19.21875
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 167,
+      "letter": "C",
+      "scores": [
+        18.375,
+        18.15625,
+        18.40625,
+        18.359375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 168,
+      "letter": "B",
+      "scores": [
+        18.5,
+        18.875,
+        18.28125,
+        18.375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 169,
+      "letter": "D",
+      "scores": [
+        18.65625,
+        19.015625,
+        18.859375,
+        19.203125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 170,
+      "letter": "C",
+      "scores": [
+        18.484375,
+        18.453125,
+        18.734375,
+        18.203125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 171,
+      "letter": "B",
+      "scores": [
+        18.328125,
+        18.890625,
+        18.140625,
+        18.671875
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 172,
+      "letter": "D",
+      "scores": [
+        18.125,
+        18.921875,
+        18.3125,
+        19.125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 173,
+      "letter": "D",
+      "scores": [
+        18.453125,
+        18.28125,
+        18.25,
+        18.625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 174,
+      "letter": "B",
+      "scores": [
+        18.40625,
+        19.171875,
+        18.640625,
+        18.90625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 175,
+      "letter": "C",
+      "scores": [
+        18.109375,
+        18.578125,
+        19.578125,
+        18.875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 176,
+      "letter": "C",
+      "scores": [
+        18.34375,
+        18.046875,
+        18.9375,
+        18.34375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 177,
+      "letter": "B",
+      "scores": [
+        18.0625,
+        18.8125,
+        18.390625,
+        18.453125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 178,
+      "letter": "B",
+      "scores": [
+        18.40625,
+        19.265625,
+        18.828125,
+        19.203125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 179,
+      "letter": "C",
+      "scores": [
+        18.3125,
+        18.28125,
+        18.6875,
+        18.390625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 180,
+      "letter": "B",
+      "scores": [
+        18.3125,
+        18.984375,
+        18.296875,
+        18.796875
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 181,
+      "letter": "C",
+      "scores": [
+        18.28125,
+        18.78125,
+        19.34375,
+        19.015625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 182,
+      "letter": "C",
+      "scores": [
+        18.453125,
+        18.203125,
+        18.9375,
+        18.0
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 183,
+      "letter": "B",
+      "scores": [
+        18.59375,
+        19.234375,
+        18.6875,
+        19.078125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 184,
+      "letter": "B",
+      "scores": [
+        18.59375,
+        19.453125,
+        18.65625,
+        19.453125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 185,
+      "letter": "A",
+      "scores": [
+        18.34375,
+        18.296875,
+        18.34375,
+        18.3125
+      ],
+      "top_id": 49
+    },
+    {
+      "i": 186,
+      "letter": "B",
+      "scores": [
+        18.421875,
+        18.59375,
+        18.5,
+        18.375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 187,
+      "letter": "D",
+      "scores": [
+        18.484375,
+        19.078125,
+        18.90625,
+        19.09375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 188,
+      "letter": "C",
+      "scores": [
+        18.390625,
+        18.109375,
+        18.859375,
+        17.96875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 189,
+      "letter": "B",
+      "scores": [
+        18.09375,
+        18.828125,
+        18.0,
+        18.34375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 190,
+      "letter": "D",
+      "scores": [
+        18.4375,
+        19.078125,
+        18.765625,
+        19.40625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 191,
+      "letter": "D",
+      "scores": [
+        18.359375,
+        18.234375,
+        18.3125,
+        18.4375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 192,
+      "letter": "B",
+      "scores": [
+        18.25,
+        18.953125,
+        18.484375,
+        18.578125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 193,
+      "letter": "C",
+      "scores": [
+        18.171875,
+        18.859375,
+        19.3125,
+        18.796875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 194,
+      "letter": "C",
+      "scores": [
+        18.453125,
+        18.1875,
+        18.53125,
+        18.421875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 195,
+      "letter": "B",
+      "scores": [
+        18.234375,
+        19.09375,
+        17.953125,
+        18.890625
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 196,
+      "letter": "D",
+      "scores": [
+        18.703125,
+        19.5625,
+        18.765625,
+        19.703125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 197,
+      "letter": "C",
+      "scores": [
+        18.328125,
+        18.078125,
+        18.59375,
+        18.546875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 198,
+      "letter": "C",
+      "scores": [
+        18.546875,
+        18.765625,
+        18.890625,
+        18.640625
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 199,
+      "letter": "D",
+      "scores": [
+        18.8125,
+        19.171875,
+        18.90625,
+        19.609375
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 200,
+      "letter": "C",
+      "scores": [
+        18.390625,
+        18.203125,
+        18.796875,
+        18.046875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 201,
+      "letter": "B",
+      "scores": [
+        18.671875,
+        19.21875,
+        18.46875,
+        18.59375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 202,
+      "letter": "D",
+      "scores": [
+        18.359375,
+        19.015625,
+        18.296875,
+        19.21875
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 203,
+      "letter": "A",
+      "scores": [
+        18.5625,
+        18.4375,
+        18.40625,
+        18.421875
+      ],
+      "top_id": 49
+    },
+    {
+      "i": 204,
+      "letter": "B",
+      "scores": [
+        18.15625,
+        18.828125,
+        18.078125,
+        18.484375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 205,
+      "letter": "C",
+      "scores": [
+        18.0,
+        18.78125,
+        18.96875,
+        18.796875
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 206,
+      "letter": "C",
+      "scores": [
+        18.515625,
+        18.265625,
+        18.84375,
+        18.578125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 207,
+      "letter": "B",
+      "scores": [
+        18.0625,
+        18.84375,
+        17.578125,
+        18.75
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 208,
+      "letter": "D",
+      "scores": [
+        18.4375,
+        19.421875,
+        18.375,
+        19.703125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 209,
+      "letter": "C",
+      "scores": [
+        18.453125,
+        18.3125,
+        18.78125,
+        18.609375
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 210,
+      "letter": "B",
+      "scores": [
+        18.390625,
+        18.640625,
+        18.609375,
+        18.59375
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 211,
+      "letter": "D",
+      "scores": [
+        18.4375,
+        18.703125,
+        18.953125,
+        19.390625
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 212,
+      "letter": "C",
+      "scores": [
+        18.4375,
+        18.3125,
+        19.015625,
+        18.28125
+      ],
+      "top_id": 51
+    },
+    {
+      "i": 213,
+      "letter": "B",
+      "scores": [
+        18.484375,
+        19.0625,
+        18.203125,
+        18.53125
+      ],
+      "top_id": 50
+    },
+    {
+      "i": 214,
+      "letter": "D",
+      "scores": [
+        18.109375,
+        19.015625,
+        18.078125,
+        19.078125
+      ],
+      "top_id": 52
+    },
+    {
+      "i": 215,
+      "letter": "B",
+      "scores": [
+        18.46875,
+        18.484375,
+        18.484375,
+        18.46875
+      ],
+      "top_id": 50
+    }
+  ]
+}

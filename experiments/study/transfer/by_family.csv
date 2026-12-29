@@ -1,0 +1,4 @@
+family,pairs,n_candidates,n_holdout_cases,feasible_n,feasible_pct,near_n,near_pct,win_n,win_pct,tie_n,tie_pct,loss_n,loss_pct,failure_n,failure_pct,myopic_near_n,myopic_near_pct,mean_gap_pct_feasible,mean_cost_change_pct_vs_myopic_feasible
+production_backlog,660,22,30,660,100.0,97,14.69697,114,17.272727,90,13.636364,456,69.090909,0,0.0,264,40.0,264.006118,212.555234
+retail_inventory,690,23,30,690,100.0,249,36.086957,6,0.869565,150,21.73913,534,77.391304,0,0.0,690,100.0,79.302177,76.938152
+returnable_packaging,690,23,30,690,100.0,202,29.275362,0,0.0,120,17.391304,570,82.608696,0,0.0,690,100.0,100.73882,98.632509

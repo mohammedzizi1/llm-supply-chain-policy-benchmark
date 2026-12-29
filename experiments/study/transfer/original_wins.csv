@@ -1,0 +1,26 @@
+id,source_case,model,phase,family,kind,source_cost,source_myopic,source_near,source_win,pairs,n_candidates,n_holdout_cases,feasible_n,feasible_pct,near_n,near_pct,win_n,win_pct,tie_n,tie_pct,loss_n,loss_pct,failure_n,failure_pct,myopic_near_n,myopic_near_pct,mean_gap_pct_feasible,mean_cost_change_pct_vs_myopic_feasible,raw
+F066,production_backlog-1,Qwen/Qwen2.5-1.5B-Instruct,followup,production_backlog,CFA,66.73333333333333,72.87407407407407,1,1,30,1,30,30,100.0,8,26.666667,8,26.666667,0,0.0,22,73.333333,0,0.0,12,40.0,47.439068,26.752861,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.4*h*max(q,0)-5*p*max(-q,0)""
+}
+```"
+F074,production_backlog-3,Qwen/Qwen2.5-1.5B-Instruct,followup,production_backlog,CFA,123.25802469135802,132.10466392318241,0,1,30,1,30,30,100.0,8,26.666667,8,26.666667,0,0.0,22,73.333333,0,0.0,12,40.0,47.439068,26.752861,"```json
+{
+  ""class"": ""CFA"",
+  ""objective"": ""-c*q-k*q+0.8*h*max(q,0)-9*p*max(-q,0)""
+}
+```"
+P032,production_backlog-4,Qwen/Qwen2.5-0.5B-Instruct,primary,production_backlog,DLA,138.5851851851852,156.48888888888888,0,1,30,1,30,30,100.0,0,0.0,3,10.0,0,0.0,27,90.0,0,0.0,12,40.0,61.27635,37.563388,"```json
+{
+  ""class"": ""DLA"",
+  ""stage"": ""c * q + k * (q > 0) + h * max(s, 0) + p * max(-s, 0)"",
+  ""horizon"": 4
+}
+```"
+P068,production_backlog-1,Qwen/Qwen2.5-1.5B-Instruct,primary,production_backlog,DLA,66.07489711934156,72.87407407407407,1,1,30,1,30,30,100.0,7,23.333333,14,46.666667,0,0.0,16,53.333333,0,0.0,12,40.0,22.396807,4.957009,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(net,0)+p*max(-net,0)"",""horizon"":4}
+```"
+P080,production_backlog-4,Qwen/Qwen2.5-1.5B-Instruct,primary,production_backlog,DLA,119.73518518518519,156.48888888888888,0,1,30,1,30,30,100.0,7,23.333333,14,46.666667,0,0.0,16,53.333333,0,0.0,12,40.0,22.396807,4.957009,"```json
+{""class"":""DLA"",""stage"":""c*k+h*max(net,0)+p*max(-net,0)"",""horizon"":4}
+```"

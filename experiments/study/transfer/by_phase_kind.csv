@@ -1,0 +1,6 @@
+phase,kind,pairs,n_candidates,n_holdout_cases,feasible_n,feasible_pct,near_n,near_pct,win_n,win_pct,tie_n,tie_pct,loss_n,loss_pct,failure_n,failure_pct,myopic_near_n,myopic_near_pct,mean_gap_pct_feasible,mean_cost_change_pct_vs_myopic_feasible
+followup,CFA,630,21,90,630,100.0,272,43.174603,16,2.539683,270,42.857143,344,54.603175,0,0.0,540,85.714286,118.850861,105.170978
+followup,PFA,120,4,90,120,100.0,0,0.0,0,0.0,0,0.0,120,100.0,0,0.0,102,85.0,356.451848,321.917144
+followup,VFA,90,3,60,90,100.0,54,60.0,0,0.0,90,100.0,0,0.0,0,0.0,54,60.0,13.890677,-0.0
+primary,CFA,390,13,90,390,100.0,5,1.282051,7,1.794872,0,0.0,383,98.205128,0,0.0,300,76.923077,369.434506,326.426878
+primary,DLA,810,27,90,810,100.0,217,26.790123,97,11.975309,0,0.0,713,88.024691,0,0.0,648,80.0,43.817831,36.093772

@@ -1,0 +1,145 @@
+run,model,case,family,policy,feasible,near,diagnosis,cost,reduced_cost,changed_decisions,improved,worsened,matches_stage_cost_on_visited_states
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-1,retail_inventory,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-1,retail_inventory,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-1,retail_inventory,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-1,retail_inventory,DLA,1,1,feasible,48.80000000000001,50.13333333333334,2,1,0,1
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-2,retail_inventory,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-2,retail_inventory,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-2,retail_inventory,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-2,retail_inventory,DLA,1,0,feasible,83.37037037037038,90.4,3,1,0,1
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-3,retail_inventory,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-3,retail_inventory,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-3,retail_inventory,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-3,retail_inventory,DLA,1,0,feasible,104.3,104.3,0,0,0,1
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-4,retail_inventory,PFA,0,0,JSON parse error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-4,retail_inventory,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-4,retail_inventory,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,retail_inventory-4,retail_inventory,DLA,1,1,feasible,102.11111111111111,105.86666666666666,2,1,0,1
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-1,production_backlog,PFA,0,0,JSON parse error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-1,production_backlog,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-1,production_backlog,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-1,production_backlog,DLA,1,0,feasible,89.35555555555555,775.0,18,1,0,0
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-2,production_backlog,PFA,0,0,JSON parse error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-2,production_backlog,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-2,production_backlog,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-2,production_backlog,DLA,1,0,feasible,108.3395061728395,134.2172839506173,9,1,0,1
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-3,production_backlog,PFA,0,0,JSON parse error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-3,production_backlog,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-3,production_backlog,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-3,production_backlog,DLA,1,0,feasible,217.52688614540466,859.3555555555555,26,1,0,0
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-4,production_backlog,PFA,0,0,JSON parse error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-4,production_backlog,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-4,production_backlog,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,production_backlog-4,production_backlog,DLA,1,0,feasible,138.5851851851852,1188.0,19,1,0,0
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-1,returnable_packaging,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-1,returnable_packaging,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-1,returnable_packaging,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-1,returnable_packaging,DLA,1,1,feasible,40.84444444444444,44.13333333333334,4,1,0,1
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-2,returnable_packaging,PFA,0,0,JSON parse error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-2,returnable_packaging,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-2,returnable_packaging,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-2,returnable_packaging,DLA,1,1,feasible,57.65843621399177,70.59444444444443,7,1,0,1
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-3,returnable_packaging,PFA,0,0,JSON parse error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-3,returnable_packaging,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-3,returnable_packaging,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-3,returnable_packaging,DLA,1,0,feasible,102.67407407407407,105.95925925925926,2,1,0,1
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-4,returnable_packaging,PFA,0,0,JSON parse error,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-4,returnable_packaging,CFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-4,returnable_packaging,VFA,0,0,verbatim placeholder,,,,,,
+primary,Qwen/Qwen2.5-0.5B-Instruct,returnable_packaging-4,returnable_packaging,DLA,1,0,feasible,79.46111111111111,86.3,2,1,0,1
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-1,retail_inventory,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-1,retail_inventory,CFA,1,0,feasible,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-1,retail_inventory,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-1,retail_inventory,DLA,1,0,feasible,50.13333333333334,50.13333333333334,0,0,0,0
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-2,retail_inventory,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-2,retail_inventory,CFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-2,retail_inventory,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-2,retail_inventory,DLA,1,0,feasible,90.4,90.4,0,0,0,0
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-3,retail_inventory,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-3,retail_inventory,CFA,1,0,feasible,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-3,retail_inventory,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-3,retail_inventory,DLA,1,0,feasible,244.54074074074074,244.54074074074074,0,0,0,0
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-4,retail_inventory,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-4,retail_inventory,CFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-4,retail_inventory,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,retail_inventory-4,retail_inventory,DLA,1,0,feasible,105.86666666666666,105.86666666666666,0,0,0,0
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-1,production_backlog,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-1,production_backlog,CFA,1,0,feasible,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-1,production_backlog,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-1,production_backlog,DLA,1,1,feasible,66.07489711934156,85.4074074074074,9,1,0,0
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-2,production_backlog,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-2,production_backlog,CFA,1,0,feasible,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-2,production_backlog,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-2,production_backlog,DLA,1,0,feasible,108.3395061728395,134.2172839506173,9,1,0,0
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-3,production_backlog,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-3,production_backlog,CFA,1,0,feasible,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-3,production_backlog,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-3,production_backlog,DLA,1,0,feasible,169.97599451303154,207.9156378600823,8,1,0,0
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-4,production_backlog,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-4,production_backlog,CFA,1,0,feasible,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-4,production_backlog,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,production_backlog-4,production_backlog,DLA,1,0,feasible,119.73518518518519,186.51296296296297,7,1,0,0
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-1,returnable_packaging,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-1,returnable_packaging,CFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-1,returnable_packaging,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-1,returnable_packaging,DLA,1,0,feasible,115.0,115.0,0,0,0,0
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-2,returnable_packaging,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-2,returnable_packaging,CFA,1,0,feasible,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-2,returnable_packaging,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-2,returnable_packaging,DLA,1,0,feasible,70.59444444444443,70.59444444444443,0,0,0,0
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-3,returnable_packaging,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-3,returnable_packaging,CFA,1,0,feasible,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-3,returnable_packaging,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-3,returnable_packaging,DLA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-4,returnable_packaging,PFA,0,0,other schema or expression error,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-4,returnable_packaging,CFA,1,0,feasible,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-4,returnable_packaging,VFA,0,0,unsupported variable,,,,,,
+primary,Qwen/Qwen2.5-1.5B-Instruct,returnable_packaging-4,returnable_packaging,DLA,1,0,feasible,86.3,86.3,0,0,0,0
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-1,retail_inventory,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-1,retail_inventory,CFA,0,0,unsupported variable,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-1,retail_inventory,VFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-1,retail_inventory,DLA,1,1,feasible,48.80000000000001,50.13333333333334,2,1,0,1
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-2,retail_inventory,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-2,retail_inventory,CFA,0,0,unsupported variable,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-2,retail_inventory,VFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-2,retail_inventory,DLA,0,0,other schema or expression error,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-3,retail_inventory,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-3,retail_inventory,CFA,1,0,feasible,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-3,retail_inventory,VFA,0,0,unsupported variable,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-3,retail_inventory,DLA,1,0,feasible,104.3,104.3,0,0,0,1
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-4,retail_inventory,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-4,retail_inventory,CFA,0,0,JSON parse error,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-4,retail_inventory,VFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,retail_inventory-4,retail_inventory,DLA,0,0,JSON parse error,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-1,production_backlog,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-1,production_backlog,CFA,0,0,other schema or expression error,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-1,production_backlog,VFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-1,production_backlog,DLA,0,0,unsupported variable,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-2,production_backlog,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-2,production_backlog,CFA,1,0,feasible,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-2,production_backlog,VFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-2,production_backlog,DLA,1,0,feasible,115.47283950617283,134.2172839506173,7,1,0,1
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-3,production_backlog,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-3,production_backlog,CFA,0,0,unsupported variable,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-3,production_backlog,VFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-3,production_backlog,DLA,0,0,unsupported variable,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-4,production_backlog,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-4,production_backlog,CFA,0,0,JSON parse error,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-4,production_backlog,VFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,production_backlog-4,production_backlog,DLA,0,0,other schema or expression error,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-1,returnable_packaging,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-1,returnable_packaging,CFA,1,0,feasible,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-1,returnable_packaging,VFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-1,returnable_packaging,DLA,0,0,unsupported variable,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-2,returnable_packaging,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-2,returnable_packaging,CFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-2,returnable_packaging,VFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-2,returnable_packaging,DLA,0,0,other schema or expression error,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-3,returnable_packaging,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-3,returnable_packaging,CFA,1,0,feasible,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-3,returnable_packaging,VFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-3,returnable_packaging,DLA,0,0,unsupported variable,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-4,returnable_packaging,PFA,0,0,infeasible choice,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-4,returnable_packaging,CFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-4,returnable_packaging,VFA,0,0,verbatim placeholder,,,,,,
+primary,HuggingFaceTB/SmolLM2-1.7B-Instruct,returnable_packaging-4,returnable_packaging,DLA,1,0,feasible,231.0,231.0,0,0,0,0

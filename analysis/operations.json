@@ -1,0 +1,113 @@
+{
+  "by_model": {
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct": {
+      "first_order_switches": 34,
+      "higher": 22,
+      "lower": 34,
+      "mean_absolute_change_pp": 9.072877545978066,
+      "mean_change_pp": -3.8046803286854503,
+      "mean_divergence_pct_by_period": [
+        53.125,
+        67.70833333333333,
+        70.83333333333333,
+        73.55324074074073,
+        75.5787037037037,
+        78.56224279835389
+      ],
+      "n": 64,
+      "unchanged": 8
+    },
+    "Qwen/Qwen2.5-0.5B-Instruct": {
+      "first_order_switches": 32,
+      "higher": 29,
+      "lower": 27,
+      "mean_absolute_change_pp": 10.479208564303814,
+      "mean_change_pp": -0.5154547942989304,
+      "mean_divergence_pct_by_period": [
+        50.0,
+        64.06249999999997,
+        68.22916666666666,
+        71.58564814814817,
+        74.28626543209876,
+        79.87397119341566
+      ],
+      "n": 64,
+      "unchanged": 8
+    },
+    "Qwen/Qwen2.5-1.5B-Instruct": {
+      "first_order_switches": 10,
+      "higher": 10,
+      "lower": 7,
+      "mean_absolute_change_pp": 3.0182265681573415,
+      "mean_change_pp": 1.2977192294085826,
+      "mean_divergence_pct_by_period": [
+        15.625,
+        20.833333333333336,
+        20.833333333333336,
+        21.875,
+        23.09027777777778,
+        23.55324074074074
+      ],
+      "n": 64,
+      "unchanged": 47
+    }
+  },
+  "excluding_reversed_ties": {
+    "first_order_switches": 76,
+    "higher": 60,
+    "lower": 67,
+    "mean_absolute_change_pp": 7.5585081036621835,
+    "mean_change_pp": -1.0302217870845143,
+    "mean_divergence_pct_by_period": [
+      40.0,
+      51.2280701754386,
+      53.5672514619883,
+      55.88693957115009,
+      57.88823911630929,
+      60.52848169807233
+    ],
+    "n": 190,
+    "unchanged": 63
+  },
+  "fixed_rule_regret_pct": {
+    "CFA": 15.26475252686671,
+    "DLA": 5.656417275142007,
+    "PFA": 8.558173474822649,
+    "VFA": 6.914711736454993
+  },
+  "overall": {
+    "first_order_switches": 76,
+    "higher": 61,
+    "lower": 68,
+    "mean_absolute_change_pp": 7.523437559479741,
+    "mean_change_pp": -1.0074719645252659,
+    "mean_divergence_pct_by_period": [
+      39.58333333333333,
+      50.86805555555556,
+      53.29861111111111,
+      55.67129629629629,
+      57.65174897119342,
+      60.66315157750343
+    ],
+    "n": 192,
+    "unchanged": 63
+  },
+  "paired_95pct": {
+    "absolute_pp": [
+      5.687336665683327,
+      9.446404689598523
+    ],
+    "any_order_pct": [
+      57.50160751028806,
+      63.87817215363512
+    ],
+    "first_order_pct": [
+      31.25,
+      47.395833333333336
+    ],
+    "signed_pp": [
+      -2.2611207482514066,
+      0.21372320383843624
+    ]
+  }
+}
